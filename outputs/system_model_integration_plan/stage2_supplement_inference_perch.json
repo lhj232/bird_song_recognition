@@ -1,0 +1,113 @@
+{
+  "env_tag": "perch",
+  "python": "3.10.20",
+  "executable": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\Scripts\\python.exe",
+  "audio": "1000308629.ogg",
+  "clip_seconds": 20,
+  "load_all_seconds": 3.53,
+  "torch": "2.1.1+cu118",
+  "cuda": true,
+  "models": {
+    "v5_m0_specaug": {
+      "loaded": true,
+      "ok": true,
+      "top1": "eurcoo",
+      "top1_conf": 0.2721,
+      "top5": [
+        "eurcoo",
+        "grywag",
+        "comkin1",
+        "crseag1",
+        "grnsan"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99999,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 257.5,
+      "total_ms": 257.8
+    },
+    "v5_fa2_lnrf": {
+      "loaded": true,
+      "ok": true,
+      "top1": "grnwar1",
+      "top1_conf": 0.2516,
+      "top5": [
+        "grnwar1",
+        "crseag1",
+        "comkin1",
+        "grywag",
+        "sbeowl1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 1.00005,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 94.3,
+      "total_ms": 94.7
+    },
+    "v6_fa2_randomcrop": {
+      "loaded": true,
+      "ok": true,
+      "top1": "labcro1",
+      "top1_conf": 0.2376,
+      "top5": [
+        "labcro1",
+        "vefnut1",
+        "crseag1",
+        "comkin1",
+        "blnmon1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99998,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 17.4,
+      "total_ms": 18.1
+    },
+    "perch_mlp_s42": {
+      "loaded": true,
+      "ok": true,
+      "top1": "crseag1",
+      "top1_conf": 0.0808,
+      "top5": [
+        "crseag1",
+        "brcful1",
+        "tibfly3",
+        "blnmon1",
+        "cregos1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 1.00002,
+      "n_windows": 7,
+      "device": "mix(onnx:cpu, head:cuda)",
+      "inference_ms": 294.6,
+      "total_ms": 677.9
+    },
+    "perch_fusion_s42": {
+      "loaded": true,
+      "ok": true,
+      "top1": "crseag1",
+      "top1_conf": 0.1399,
+      "top5": [
+        "crseag1",
+        "brcful1",
+        "grejun2",
+        "tibfly3",
+        "blnmon1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99995,
+      "n_windows": 7,
+      "device": "mix(onnx:cpu, mamba+head:cuda)",
+      "inference_ms": 295.8,
+      "total_ms": 330.4
+    }
+  },
+  "onnxruntime": "1.23.2"
+}

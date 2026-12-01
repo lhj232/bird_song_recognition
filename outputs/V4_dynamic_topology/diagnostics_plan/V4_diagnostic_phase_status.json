@@ -1,0 +1,63 @@
+{
+  "stage": "V4 DGCR pilot review + diagnostic planning",
+  "review": {
+    "status": "completed",
+    "eta0_exact": true,
+    "eta0_max_abs_diff": 0.0,
+    "energy_formula_max_diff": 0.0,
+    "interpolation_shape_ok": true,
+    "static_dynamic_comparable": false,
+    "static_edge_count": 494,
+    "dynamic_edge_count": 596,
+    "static_raw_degree_min": 4,
+    "static_raw_degree_max": 8,
+    "dynamic_raw_degree": 8
+  },
+  "pilot": {
+    "A42_f1": 0.38338457838915574,
+    "C42_f1": 0.3709936061385775,
+    "delta_pp": -1.2390972250578225,
+    "A42_acc": 0.5959100204498977,
+    "C42_acc": 0.5881390593047034,
+    "test_evaluated": false
+  },
+  "planned": {
+    "D0": {
+      "eta": 0.0,
+      "status": "reuse_existing_A42"
+    },
+    "D1": {
+      "eta": 0.05,
+      "status": "planned_not_started"
+    },
+    "D2": {
+      "eta": 0.1,
+      "status": "reuse_existing_C42"
+    },
+    "D3": {
+      "eta": 0.2,
+      "status": "planned_not_started"
+    },
+    "G1": {
+      "status": "blocked",
+      "reason": "static graph not edge/degree/weight matched"
+    },
+    "G2": {
+      "status": "blocked",
+      "reason": "depends on G1 fairness fix"
+    }
+  },
+  "authorization": {
+    "diagnostic_runs": "not_started",
+    "formal_three_seed": "not_authorized",
+    "test_evaluation": "not_authorized",
+    "low_snr": "not_authorized"
+  },
+  "protected": {
+    "V5_V6_V7_modified": false,
+    "V3_modified": false,
+    "dataset_modified": false,
+    "web_modified": false
+  },
+  "notes": "No training executed in this phase; review only."
+}

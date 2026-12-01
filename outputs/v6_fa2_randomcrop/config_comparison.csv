@@ -1,0 +1,15 @@
+﻿item,A,B
+model.type,m0,m0
+model.fa2,"{'channels': 8, 'kernel': 5, 'beta_init': 1.0, 'norm': 'fixed', 'pad_mode': 'replicate'}","{'channels': 8, 'kernel': 5, 'beta_init': 1.0, 'norm': 'fixed', 'pad_mode': 'replicate'}"
+data.crop,head,random（训练集，代码级）
+data.sample_rate,32000,32000
+data.clip_duration,5.0,5.0
+frontend,"{'type': 'logmel', 'n_mels': 128, 'n_fft': 1024, 'hop_length': 320, 'win_length': 1024, 'fmin': 0, 'fmax': 16000}","{'type': 'logmel', 'n_mels': 128, 'n_fft': 1024, 'hop_length': 320, 'win_length': 1024, 'fmin': 0, 'fmax': 16000}"
+specaugment,"{'enabled': True, 'time_masks': 2, 'time_width': 20, 'freq_masks': 2, 'freq_width': 16, 'fill': 'mean'}","{'enabled': True, 'time_masks': 2, 'time_width': 20, 'freq_masks': 2, 'freq_width': 16}"
+train.epochs,30,30
+train.optimizer,"{'type': 'adamw', 'learning_rate': 0.0005, 'weight_decay': 0.0001, 'backbone_lr_mult': 1.0}","{'type': 'adamw', 'learning_rate': 0.0005, 'weight_decay': 0.0001, 'backbone_lr_mult': 1.0}"
+train.loss,"{'type': 'focal', 'alpha': 0.25, 'gamma': 2.0}","{'type': 'focal', 'alpha': 0.25, 'gamma': 2.0}"
+init.checkpoint,experiments/v2_fixed_input_proj_20261121_152229/checkpoints/best.pt,experiments/v2_fixed_input_proj_20261121_152229/checkpoints/best.pt
+train_crop,head（固定 0）,random（0..L-n）
+val_crop,head,head
+script,scripts/v5/train_fa2.py,scripts/v5/train_fa2_randomcrop.py

@@ -1,0 +1,48 @@
+experiment:
+  name: v1_logmel_resnet18
+  description: V1最小闭环：LogMel前端 + ResNet18骨干网络的鸟声分类基线
+  output_root: experiments
+  random_seed: 42
+data:
+  raw_data_dir: data_raw/birdclef2024
+  metadata_csv: data_raw/birdclef2024/train_metadata.csv
+  audio_subdir: train_audio
+  filename_column: filename
+  label_column: primary_label
+  sample_rate: 32000
+  clip_duration: 5.0
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42
+  dataloader:
+    batch_size: 32
+    num_workers: 4
+    shuffle_train: true
+    pin_memory: true
+frontend:
+  type: logmel
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+backbone:
+  type: resnet18
+  pretrained: false
+  in_channels: 1
+  num_classes: -1
+train:
+  epochs: 30
+  device: cuda
+  optimizer:
+    type: adamw
+    learning_rate: 0.001
+    weight_decay: 0.0001
+  scheduler:
+    type: cosine_annealing
+  gradient_clip_norm: 5.0
+  checkpoint_save_interval_epochs: 5
+  log_interval_steps: 10

@@ -1,0 +1,94 @@
+{
+  "arch": "m0+lnrf",
+  "exp_name": "V5_FA2_RANDCROP",
+  "fa2": {
+    "channels": 8,
+    "kernel": 5,
+    "beta_init": 1.0,
+    "norm": "fixed",
+    "pad_mode": "replicate"
+  },
+  "logmel_stats": {
+    "mean": -23.422598,
+    "std": 20.91564,
+    "source": "outputs/v5_fa2_audit/train_logmel_stats_full.json"
+  },
+  "pipeline": "raw_decode",
+  "train_crop": "head",
+  "val_crop": "head",
+  "epochs": 30,
+  "seed": 42,
+  "exp_dir": "outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936",
+  "params": 507248,
+  "lnrf_params": 58,
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "sha256_train": "f8b9c3ef6b4cc6271c0092d72a84a3c256f234754adf290abb5727ecc002db6a",
+    "sha256_val": "f3ab67b710b9fd951f47ab5af44886c49a5fc3bd9a7bbeea22635aaaee3b735e",
+    "intersection": 0,
+    "pipeline": "raw_decode",
+    "train_crop": "random",
+    "val_crop": "head"
+  },
+  "init_checkpoint_sha256": "346c2133661d8f17c2050f5eb2f1a9ad7bc528db5a7777aa447f71ecd8c716c0",
+  "specaugment": {
+    "enabled": true,
+    "time_masks": 2,
+    "time_width": 20,
+    "freq_masks": 2,
+    "freq_width": 16,
+    "fill": "mean"
+  },
+  "rng_alignment": {
+    "cpu_after_align_sha_min": 42,
+    "cpu_after_align_head": [
+      42,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cuda_states": 1,
+    "dataloader_generator_seed": 42,
+    "note": "构造后恢复为 A′ 构造后的 CPU 状态；此后不再调用 manual_seed"
+  },
+  "best_epoch": 28,
+  "best_val_f1_182": 0.37512028138543085,
+  "train_seconds": 1004.1651821136475,
+  "epoch_seconds_median": 30.985835075378418,
+  "gpu_peak_mem_MB": 610.185546875,
+  "best_row": {
+    "epoch": 28.0,
+    "train_loss": 0.2091667594696027,
+    "val_loss": 0.427408025829823,
+    "val_accuracy": 0.5652351738241309,
+    "val_f1_macro": 0.3751202813854308,
+    "val_f1_macro_174": 0.3923671908744162,
+    "val_f1_weighted": 0.562763497238656,
+    "val_roc_auc_174": 0.9546778615260452,
+    "val_roc_auc_n_classes": 174.0,
+    "train_seconds": 28.31452417373657,
+    "val_seconds": 2.506922483444214,
+    "seconds": 30.99955439567566,
+    "lr": 1.3695261579316502e-06
+  },
+  "best_ckpt_sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+  "last_ckpt_sha256": "f61c9880bc3a534e4db5d8dc008e2162f219ccaaf8f5f68bcbab0026ff96fa97",
+  "lnrf_diag_at_best": {
+    "epoch": 28.0,
+    "beta": 2.5323028564453125,
+    "wv_frobenius": 26.490652084350582,
+    "branch_ratio_mean": 0.4246859848499298,
+    "branch_ratio_median": 0.4030506610870361,
+    "branch_ratio_p95": 0.5316531598567963,
+    "local_weight_norm": 3.793200731277466,
+    "local_bias_norm": 1.8971067667007449,
+    "out_weight_norm": 2.5139589309692383,
+    "out_bias": 0.3715538084506988
+  },
+  "not_evaluated_test": true
+}

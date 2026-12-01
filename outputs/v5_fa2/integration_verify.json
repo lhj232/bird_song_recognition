@@ -1,0 +1,161 @@
+{
+  "models_api": {
+    "default_model": "v5_m0_specaug",
+    "models": [
+      {
+        "name": "v5_m0_specaug",
+        "display_name": "V5-M0-SpecAug（AudioMamba 基础对照）",
+        "loaded": true,
+        "load_error": null,
+        "device": "cuda",
+        "num_classes": 182,
+        "checkpoint_path": "D:\\Projects\\MambaBird\\outputs\\v5_raw_pipeline_ab\\runs\\v5_182cls_m0-specaug-headraw_s42_20261123_135156\\checkpoints\\best.pt",
+        "reported_metrics": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      },
+      {
+        "name": "v5_fa2_lnrf",
+        "display_name": "V5-FA2-LNRF（局部非线性频率残差）",
+        "loaded": true,
+        "load_error": null,
+        "device": "cuda",
+        "num_classes": 182,
+        "checkpoint_path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\best.pt",
+        "reported_metrics": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      }
+    ]
+  },
+  "load": {
+    "v5_m0_specaug": {
+      "load_ok": true,
+      "load_ms": 3295.459270477295,
+      "peak_mem_MB": 8.2734375,
+      "load_error": null,
+      "device": "cuda",
+      "num_classes": 182
+    },
+    "v5_fa2_lnrf": {
+      "load_ok": true,
+      "load_ms": 95.78967094421387,
+      "peak_mem_MB": 10.47705078125,
+      "load_error": null,
+      "device": "cuda",
+      "num_classes": 182
+    }
+  },
+  "strict": {
+    "v5_m0_specaug": {
+      "sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575",
+      "sha_match": true,
+      "params": 507190,
+      "n_keys": 52,
+      "missing": [],
+      "unexpected": [],
+      "cls": "SpecAugModel",
+      "mu": null,
+      "sig": null
+    },
+    "v5_fa2_lnrf": {
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "sha_match": true,
+      "params": 507248,
+      "n_keys": 59,
+      "missing": [],
+      "unexpected": [],
+      "cls": "M0LNRFModel",
+      "mu": -23.422597885131836,
+      "sig": 20.915639877319336
+    }
+  },
+  "single": {
+    "v5_m0_specaug": {
+      "elapsed_ms": 41.663169860839844,
+      "num_windows": 10,
+      "top5": [
+        {
+          "label": "asbfly",
+          "confidence": 0.6074398756027222
+        },
+        {
+          "label": "vehpar1",
+          "confidence": 0.08315327763557434
+        },
+        {
+          "label": "grewar3",
+          "confidence": 0.0767345279455185
+        },
+        {
+          "label": "grywag",
+          "confidence": 0.04911888390779495
+        },
+        {
+          "label": "zitcis1",
+          "confidence": 0.04553288593888283
+        }
+      ],
+      "finite": true,
+      "top1": {
+        "label": "asbfly",
+        "confidence": 0.6074398756027222
+      }
+    },
+    "v5_fa2_lnrf": {
+      "elapsed_ms": 43.58816146850586,
+      "num_windows": 10,
+      "top5": [
+        {
+          "label": "asbfly",
+          "confidence": 0.6156633496284485
+        },
+        {
+          "label": "vehpar1",
+          "confidence": 0.09720604121685028
+        },
+        {
+          "label": "grewar3",
+          "confidence": 0.05480225756764412
+        },
+        {
+          "label": "spepic1",
+          "confidence": 0.03501280024647713
+        },
+        {
+          "label": "grywag",
+          "confidence": 0.03314076364040375
+        }
+      ],
+      "finite": true,
+      "top1": {
+        "label": "asbfly",
+        "confidence": 0.6156633496284485
+      }
+    }
+  },
+  "compare": {
+    "n": 2,
+    "total_ms": 78.2005786895752,
+    "results": [
+      {
+        "model": "v5_m0_specaug",
+        "display_name": "V5-M0-SpecAug（AudioMamba 基础对照）",
+        "num_windows": 10,
+        "error": null
+      },
+      {
+        "model": "v5_fa2_lnrf",
+        "display_name": "V5-FA2-LNRF（局部非线性频率残差）",
+        "num_windows": 10,
+        "error": null
+      }
+    ]
+  },
+  "db": {
+    "reachable": false,
+    "error": "ConnectionDoesNotExistError: connection was closed in the middle of operation"
+  }
+}

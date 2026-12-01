@@ -1,0 +1,52 @@
+{
+  "complete": true,
+  "variant": "raw",
+  "truncate_db": null,
+  "n_ok": 10000,
+  "n_failed": 0,
+  "n_dims": 2,
+  "resolution": 32,
+  "dtype": "float16",
+  "crop": "head",
+  "sample_rate": 32000,
+  "clip_duration": 5.0,
+  "source_wave_cache": "outputs/wave_cache_v5_20cls",
+  "topology_cfg": {
+    "persistent_homology": {
+      "max_homology_dim": 1,
+      "homology_dims": [
+        0,
+        1
+      ],
+      "max_points": 150,
+      "metric": "euclidean",
+      "normalize_input": true,
+      "clip_infinite": true
+    },
+    "representation": {
+      "type": "persistence_image",
+      "resolution": 32,
+      "sigma": 0.15,
+      "birth_min": -2.5,
+      "birth_max": 2.5,
+      "persistence_min": 0.0,
+      "persistence_max": 3.5,
+      "weight_type": "linear",
+      "normalize_image": true
+    },
+    "topology_encoder": {
+      "embed_dim": 128,
+      "hidden_channels": [
+        32,
+        64
+      ],
+      "dropout_rate": 0.1
+    }
+  },
+  "mean_frac_clipped": 0.0,
+  "mean_bars": 257.6077,
+  "n_empty_pi": 0,
+  "limit": 0,
+  "wall_seconds": 314.8123984336853,
+  "note": "LogMel 单位为 dB(10*log10(power))，下限由 AmplitudeToDB 的 amin=1e-10 固定为 -100 dB；truncate_db 为**相对该样本最大值**的截断量"
+}

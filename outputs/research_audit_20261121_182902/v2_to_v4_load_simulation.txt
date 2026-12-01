@@ -1,0 +1,79 @@
+﻿使用的 backbone 键前缀: 'backbone.'（交接文档推断为 'backbone.'）
+V2 checkpoint: experiments\v2_logmel_audiomamba_20260622_153310\checkpoints\best.pt
+V2 state_dict 总键数 54；以 'backbone.' 为前缀 52；非 backbone 键 2（这些键不会被送入 AudioMamba）
+非 backbone 键完整列表:
+  frontend.mel_spectrogram.spectrogram.window
+  frontend.mel_spectrogram.mel_scale.fb
+backbone 子字典键完整列表:
+  mamba_layers.0.A_log	(256, 16)
+  mamba_layers.0.D	(256,)
+  mamba_layers.0.in_proj.weight	(512, 128)
+  mamba_layers.0.conv1d.weight	(256, 1, 4)
+  mamba_layers.0.conv1d.bias	(256,)
+  mamba_layers.0.x_proj.weight	(40, 256)
+  mamba_layers.0.dt_proj.weight	(256, 8)
+  mamba_layers.0.dt_proj.bias	(256,)
+  mamba_layers.0.out_proj.weight	(128, 256)
+  mamba_layers.1.A_log	(256, 16)
+  mamba_layers.1.D	(256,)
+  mamba_layers.1.in_proj.weight	(512, 128)
+  mamba_layers.1.conv1d.weight	(256, 1, 4)
+  mamba_layers.1.conv1d.bias	(256,)
+  mamba_layers.1.x_proj.weight	(40, 256)
+  mamba_layers.1.dt_proj.weight	(256, 8)
+  mamba_layers.1.dt_proj.bias	(256,)
+  mamba_layers.1.out_proj.weight	(128, 256)
+  mamba_layers.2.A_log	(256, 16)
+  mamba_layers.2.D	(256,)
+  mamba_layers.2.in_proj.weight	(512, 128)
+  mamba_layers.2.conv1d.weight	(256, 1, 4)
+  mamba_layers.2.conv1d.bias	(256,)
+  mamba_layers.2.x_proj.weight	(40, 256)
+  mamba_layers.2.dt_proj.weight	(256, 8)
+  mamba_layers.2.dt_proj.bias	(256,)
+  mamba_layers.2.out_proj.weight	(128, 256)
+  mamba_layers.3.A_log	(256, 16)
+  mamba_layers.3.D	(256,)
+  mamba_layers.3.in_proj.weight	(512, 128)
+  mamba_layers.3.conv1d.weight	(256, 1, 4)
+  mamba_layers.3.conv1d.bias	(256,)
+  mamba_layers.3.x_proj.weight	(40, 256)
+  mamba_layers.3.dt_proj.weight	(256, 8)
+  mamba_layers.3.dt_proj.bias	(256,)
+  mamba_layers.3.out_proj.weight	(128, 256)
+  layer_norms.0.weight	(128,)
+  layer_norms.0.bias	(128,)
+  layer_norms.1.weight	(128,)
+  layer_norms.1.bias	(128,)
+  layer_norms.2.weight	(128,)
+  layer_norms.2.bias	(128,)
+  layer_norms.3.weight	(128,)
+  layer_norms.3.bias	(128,)
+  final_norm.weight	(128,)
+  final_norm.bias	(128,)
+  classifier_head.weight	(182, 128)
+  classifier_head.bias	(182,)
+  _input_proj.weight	(128, 128)
+  _input_proj.bias	(128,)
+  input_proj.weight	(128, 128)
+  input_proj.bias	(128,)
+
+[仿真 A] 新建 AudioMamba（尚未前向，input_proj 不存在）→ load_state_dict(strict=False)
+  missing_keys   (0):
+    (空)
+  unexpected_keys(2):
+    _input_proj.weight
+    _input_proj.bias
+
+[仿真 B] 先 dummy 前向创建 input_proj → load_state_dict(strict=False)
+  missing_keys   (0):
+    (空)
+  unexpected_keys(2):
+    _input_proj.weight
+    _input_proj.bias
+  strict=True 加载: 失败 RuntimeError('Error(s) in loading state_dict for AudioMamba:\n\tUnexpected key(s) in state_dict: "_input_proj.weight", "_input_proj.bias". ')
+
+[V4 checkpoint 的 audio_encoder.* 与 V2 backbone.* 键集合对比]
+- experiments\v4_topology_fusion_baseline_20261027_200758\checkpoints\best.pt: audio_encoder.* 键数=96；仅 V2 有=[]；仅 V4 有=['layer_norms.4.bias', 'layer_norms.4.weight', 'layer_norms.5.bias', 'layer_norms.5.weight', 'layer_norms.6.bias', 'layer_norms.6.weight', 'layer_norms.7.bias', 'layer_norms.7.weight', 'mamba_layers.4.A_log', 'mamba_layers.4.D', 'mamba_layers.4.conv1d.bias', 'mamba_layers.4.conv1d.weight', 'mamba_layers.4.dt_proj.bias', 'mamba_layers.4.dt_proj.weight', 'mamba_layers.4.in_proj.weight', 'mamba_layers.4.out_proj.weight', 'mamba_layers.4.x_proj.weight', 'mamba_layers.5.A_log', 'mamba_layers.5.D', 'mamba_layers.5.conv1d.bias', 'mamba_layers.5.conv1d.weight', 'mamba_layers.5.dt_proj.bias', 'mamba_layers.5.dt_proj.weight', 'mamba_layers.5.in_proj.weight', 'mamba_layers.5.out_proj.weight', 'mamba_layers.5.x_proj.weight', 'mamba_layers.6.A_log', 'mamba_layers.6.D', 'mamba_layers.6.conv1d.bias', 'mamba_layers.6.conv1d.weight', 'mamba_layers.6.dt_proj.bias', 'mamba_layers.6.dt_proj.weight', 'mamba_layers.6.in_proj.weight', 'mamba_layers.6.out_proj.weight', 'mamba_layers.6.x_proj.weight', 'mamba_layers.7.A_log', 'mamba_layers.7.D', 'mamba_layers.7.conv1d.bias', 'mamba_layers.7.conv1d.weight', 'mamba_layers.7.dt_proj.bias', 'mamba_layers.7.dt_proj.weight', 'mamba_layers.7.in_proj.weight', 'mamba_layers.7.out_proj.weight', 'mamba_layers.7.x_proj.weight']；形状不一致=['_input_proj.bias', '_input_proj.weight', 'classifier_head.weight', 'final_norm.bias', 'final_norm.weight', 'input_proj.bias', 'input_proj.weight', 'layer_norms.0.bias', 'layer_norms.0.weight', 'layer_norms.1.bias', 'layer_norms.1.weight', 'layer_norms.2.bias', 'layer_norms.2.weight', 'layer_norms.3.bias', 'layer_norms.3.weight', 'mamba_layers.0.A_log', 'mamba_layers.0.D', 'mamba_layers.0.conv1d.bias', 'mamba_layers.0.conv1d.weight', 'mamba_layers.0.dt_proj.bias', 'mamba_layers.0.dt_proj.weight', 'mamba_layers.0.in_proj.weight', 'mamba_layers.0.out_proj.weight', 'mamba_layers.0.x_proj.weight', 'mamba_layers.1.A_log', 'mamba_layers.1.D', 'mamba_layers.1.conv1d.bias', 'mamba_layers.1.conv1d.weight', 'mamba_layers.1.dt_proj.bias', 'mamba_layers.1.dt_proj.weight', 'mamba_layers.1.in_proj.weight', 'mamba_layers.1.out_proj.weight', 'mamba_layers.1.x_proj.weight', 'mamba_layers.2.A_log', 'mamba_layers.2.D', 'mamba_layers.2.conv1d.bias', 'mamba_layers.2.conv1d.weight', 'mamba_layers.2.dt_proj.bias', 'mamba_layers.2.dt_proj.weight', 'mamba_layers.2.in_proj.weight', 'mamba_layers.2.out_proj.weight', 'mamba_layers.2.x_proj.weight', 'mamba_layers.3.A_log', 'mamba_layers.3.D', 'mamba_layers.3.conv1d.bias', 'mamba_layers.3.conv1d.weight', 'mamba_layers.3.dt_proj.bias', 'mamba_layers.3.dt_proj.weight', 'mamba_layers.3.in_proj.weight', 'mamba_layers.3.out_proj.weight', 'mamba_layers.3.x_proj.weight']
+- experiments\v4_topology_fusion_baseline_20261028_112422\checkpoints\best.pt: audio_encoder.* 键数=52；仅 V2 有=[]；仅 V4 有=[]；形状不一致=[]
+- experiments\v4_topology_fusion_topology_fusion_20261028_122959\checkpoints\best.pt: audio_encoder.* 键数=52；仅 V2 有=[]；仅 V4 有=[]；形状不一致=[]

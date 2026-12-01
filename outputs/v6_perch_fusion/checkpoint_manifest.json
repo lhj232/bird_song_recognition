@@ -1,0 +1,36 @@
+{
+  "generated": "2026-11-24 19:17",
+  "checkpoints": [
+    {
+      "name": "perch_mlp",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\checkpoints\\perch_mlp_seed42.pt",
+      "size_mb": 3.37,
+      "sha256": "50af54c9a4702bc0ad8dc3cb92c8b44ecfef59bb1af769752caefd8a1597af72",
+      "best_epoch": 23,
+      "n_params": 883382,
+      "val_avg_f1_182": 0.7710385838510108
+    },
+    {
+      "name": "perch_fusion",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\checkpoints\\perch_fusion_seed42.pt",
+      "size_mb": 1.83,
+      "sha256": "7d1f05a83e625b72b84c15830d62940e5b700a20a4b5c940ef24db54ce7011d7",
+      "best_epoch": 21,
+      "n_params": 477624,
+      "val_avg_f1_182": 0.775217637258836
+    },
+    {
+      "name": "perch_v2_onnx",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\third_party\\perch_v2_embedding_only.onnx",
+      "size_mb": 43.03,
+      "sha256": "26ec3494adc6aa693824f5cd08535f038d2cd390921da2515988d9794517ed4d",
+      "frozen": true
+    },
+    {
+      "name": "v5_fa2_best",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\best.pt",
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "frozen": true
+    }
+  ]
+}

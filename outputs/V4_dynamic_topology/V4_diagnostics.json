@@ -1,0 +1,63 @@
+{
+  "pilot": [
+    {
+      "arm": "A",
+      "seed": 42,
+      "params": 507190,
+      "best_epoch": 22,
+      "head_val_f1": 0.3338931834755668,
+      "val_accuracy": 0.5959100204498977,
+      "val_f1_macro": 0.38338457838915574,
+      "val_f1_weighted": 0.5762277222870422,
+      "train_min": 32.1,
+      "peak_mem_MB": 466.6,
+      "eval_sec": 68.20644903182983,
+      "test_evaluated": false
+    },
+    {
+      "arm": "C",
+      "seed": 42,
+      "params": 507190,
+      "best_epoch": 26,
+      "head_val_f1": 0.3187505926381723,
+      "val_accuracy": 0.5881390593047034,
+      "val_f1_macro": 0.3709936061385775,
+      "val_f1_weighted": 0.5667594261074652,
+      "train_min": 33.2,
+      "peak_mem_MB": 468.9,
+      "eval_sec": 71.52950477600098,
+      "test_evaluated": false
+    }
+  ],
+  "delta_C_minus_A_pp": {
+    "accuracy": -0.7770961145194266,
+    "f1_macro": -1.2390972250578225,
+    "f1_weighted": -0.9468296179577007,
+    "head_val_f1": -1.5142590837394498
+  },
+  "latency_increase_pct": 4.872055049545793,
+  "graph_diag_C": {
+    "n_samples": 32.0,
+    "T": 126.0,
+    "adjacent_edge_frac": 0.1723141074180603,
+    "nonadjacent_edge_frac": 0.8276858925819397,
+    "time_dist_mean": 5.921425819396973,
+    "time_dist_median": 4.0,
+    "time_dist_max": 114.0,
+    "degree_mean": 1.0,
+    "degree_std": 0.23145954310894012,
+    "edge_entropy_norm": 0.46911880373954773,
+    "cross_sample_graph_cosine": 0.5803160071372986,
+    "dynamic_static_jaccard": 0.4619479179382324,
+    "E_before_mean": 51.83056640625,
+    "E_after_mean": 43.9052848815918,
+    "E_drop_mean": 7.925280570983887,
+    "E_decreased_frac": 1.0,
+    "eta": 0.1,
+    "stride": 4.0,
+    "k": 8.0,
+    "lambda_dir": 0.0,
+    "mu_edge": 0.0
+  },
+  "notes": "single seed pilot; no test set; C worse than A on this seed; do not conclude DGCR effective"
+}

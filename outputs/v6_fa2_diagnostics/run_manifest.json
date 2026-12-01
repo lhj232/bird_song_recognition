@@ -1,0 +1,31 @@
+{
+  "generated": "2026-11-24 20:08",
+  "python": "3.10.20",
+  "platform": "Windows-10-10.0.26340-SP0",
+  "inputs": {
+    "v5_eval_seed42": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\eval\\predictions.npz",
+    "v5_eval_seed43": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\eval_seed43\\predictions.npz",
+    "v5_eval_seed44": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\eval_seed44\\predictions.npz",
+    "clean_manifest": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\provenance\\clean_split_manifest.csv"
+  },
+  "input_sha256": {
+    "predictions_seed42": "25e1ae765588762493f6cfdc36de3e21fddea443580f85b7c45a4ceedffba7de",
+    "predictions_seed43": "7a2b945fbb6832d20495f22d1a25a41a243065a8311cd17a23d8fe7823fa9808",
+    "predictions_seed44": "c6b709883705fe88c3d459372510439ac7775c4dec59d44176faaeff457fe45b",
+    "clean_manifest": "849820d8c99153d29c22c478d94208980c7031d93fd7e91c0b6b9c7e43ffbff8"
+  },
+  "scripts": {
+    "01_diagnose.py": "68723906de7f06e34544c222d3216443e78cc3f9b5aaaa5c4998a6739678947e",
+    "02_audio_cases.py": "1dcbb6b345516ac01c68cc01685639106361752190147521a6435a8109aeb033",
+    "03_reports.py": "3749850d2c6ff301b5e77c7c3ef2c149f1361b4b298be28ae404d9a93687c297"
+  },
+  "n_eval": 2444,
+  "n_classes_present": 174,
+  "operations": {
+    "training": "none",
+    "inference": "none",
+    "feature_extraction": "none",
+    "data_modification": "none"
+  },
+  "labels": "182 类空间，验证集实际出现 174 类"
+}

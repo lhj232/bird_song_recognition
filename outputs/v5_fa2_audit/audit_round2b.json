@@ -1,0 +1,71 @@
+{
+  "edge_multidraw": {
+    "norm=none,pad=zeros": {
+      "mean": 2.2917853974883107,
+      "std": 1.4408446077948502
+    },
+    "norm=none,pad=replicate": {
+      "mean": 2.263631786341002,
+      "std": 0.8054075343952751
+    },
+    "norm=fixed,pad=zeros": {
+      "mean": 2.0435169183463544,
+      "std": 1.1188992348860882
+    },
+    "norm=fixed,pad=replicate": {
+      "mean": 2.464351085287272,
+      "std": 1.289054109019427
+    },
+    "norm=layernorm,pad=zeros": {
+      "mean": 3.5176633759207108,
+      "std": 2.1925681143357005
+    },
+    "norm=layernorm,pad=replicate": {
+      "mean": 4.192609509251054,
+      "std": 2.428356431087786
+    }
+  },
+  "rng": {
+    "cuda_unaffected_by_construction": true,
+    "cpu_differs_without_align": true,
+    "specaug_equal_after_align": true
+  },
+  "absorption": {
+    "linear": 5.853332254446286e-07,
+    "nonlinear": 0.15876826643943787
+  },
+  "grads": [
+    {
+      "lnrf.out.weight": 0.03872355818748474,
+      "lnrf.beta": 0.0,
+      "lnrf.local.weight": 0.0
+    },
+    {
+      "lnrf.out.weight": 0.11547594517469406,
+      "lnrf.beta": 6.117580778663978e-05,
+      "lnrf.local.weight": 0.00017631662194617093
+    },
+    {
+      "lnrf.out.weight": 0.1628407984972,
+      "lnrf.beta": 4.216980596538633e-05,
+      "lnrf.local.weight": 0.00018185855878982693
+    }
+  ],
+  "deltas": [
+    {
+      "lnrf.out.weight": 0.0014142115833237767,
+      "lnrf.beta": 5.960464477539063e-08,
+      "lnrf.local.weight": 1.2503677737640828e-07
+    },
+    {
+      "lnrf.out.weight": 0.0010223370045423508,
+      "lnrf.beta": 0.0003720521926879883,
+      "lnrf.local.weight": 0.002349016023799777
+    },
+    {
+      "lnrf.out.weight": 0.0011381440563127398,
+      "lnrf.beta": 5.549192428588867e-05,
+      "lnrf.local.weight": 0.002564294496551156
+    }
+  ]
+}

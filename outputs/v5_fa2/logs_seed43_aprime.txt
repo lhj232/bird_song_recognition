@@ -1,0 +1,411 @@
+实验目录: outputs\v5_fa2\runs\seed43_aprime_root\v5_182cls_m0-specaug-headraw_s43_20261123_170016
+crop=head epochs=30 workers=4 seed=43
+[划分] train 19567 / val 2445 | 交集 0 | 管线=原始解码 | 训练裁剪=head 验证裁剪=head
+[V2 初始化] sha256=346c2133661d8f17… 载入 48 张量
+参数量: 507,190
+[优化器自检] AdamW 覆盖 50/50 个参数张量；缺失 0；param_groups=[50]
+[优化器] 1 组，覆盖 507,190/507,190
+参数量: {'total': 507190, 'trainable': 507190, 'group:backbone': 507190}
+[梯度自检] 首个 batch 反向后无梯度的参数: 无
+    backbone.input_proj.weight: grad_norm=5.742e-01
+    backbone.mamba_layers.0.in_proj.weight: grad_norm=1.723e-01
+    backbone.classifier_head.weight: grad_norm=6.123e-01
+  [E0] step 50/611 loss=1.0085
+  [E0] step 100/611 loss=0.9997
+  [E0] step 150/611 loss=0.7488
+  [E0] step 200/611 loss=0.7779
+  [E0] step 250/611 loss=0.7936
+  [E0] step 300/611 loss=0.7463
+  [E0] step 350/611 loss=0.8550
+  [E0] step 400/611 loss=0.8003
+  [E0] step 450/611 loss=0.7251
+  [E0] step 500/611 loss=0.5790
+  [E0] step 550/611 loss=0.7656
+  [E0] step 600/611 loss=0.6363
+[参数更新自检] 关键参数 训练前 -> 第1个epoch后 L2（是否变化）:
+    backbone.input_proj.weight: 9.36344 -> 9.49681  changed=True
+    backbone.mamba_layers.0.in_proj.weight: 21.52201 -> 21.95575  changed=True
+    backbone.classifier_head.weight: 7.76241 -> 8.79316  changed=True
+[参数更新自检] 第1个epoch后完全未变化的可训练参数: 无
+[Epoch 0] train_loss=0.7640 val_loss=0.5767 val_acc=0.4160 F1(182)=0.1758 F1(174)=0.1839 AUC(174)=0.9139 86s(tr 62s/va 25s) *best*
+  [E1] step 50/611 loss=0.5256
+  [E1] step 100/611 loss=0.5062
+  [E1] step 150/611 loss=0.4990
+  [E1] step 200/611 loss=0.6629
+  [E1] step 250/611 loss=0.5429
+  [E1] step 300/611 loss=0.5607
+  [E1] step 350/611 loss=0.4509
+  [E1] step 400/611 loss=0.6313
+  [E1] step 450/611 loss=0.6581
+  [E1] step 500/611 loss=0.6172
+  [E1] step 550/611 loss=0.4685
+  [E1] step 600/611 loss=0.5134
+[Epoch 1] train_loss=0.5628 val_loss=0.5252 val_acc=0.4556 F1(182)=0.2138 F1(174)=0.2237 AUC(174)=0.9285 53s(tr 49s/va 4s) *best*
+  [E2] step 50/611 loss=0.4648
+  [E2] step 100/611 loss=0.4485
+  [E2] step 150/611 loss=0.3912
+  [E2] step 200/611 loss=0.6555
+  [E2] step 250/611 loss=0.5550
+  [E2] step 300/611 loss=0.4758
+  [E2] step 350/611 loss=0.5400
+  [E2] step 400/611 loss=0.3773
+  [E2] step 450/611 loss=0.4494
+  [E2] step 500/611 loss=0.6017
+  [E2] step 550/611 loss=0.5140
+  [E2] step 600/611 loss=0.5819
+[Epoch 2] train_loss=0.5009 val_loss=0.4887 val_acc=0.4834 F1(182)=0.2529 F1(174)=0.2646 AUC(174)=0.9383 58s(tr 54s/va 4s) *best*
+  [E3] step 50/611 loss=0.5370
+  [E3] step 100/611 loss=0.3966
+  [E3] step 150/611 loss=0.4275
+  [E3] step 200/611 loss=0.3010
+  [E3] step 250/611 loss=0.4585
+  [E3] step 300/611 loss=0.5832
+  [E3] step 350/611 loss=0.4025
+  [E3] step 400/611 loss=0.4420
+  [E3] step 450/611 loss=0.4584
+  [E3] step 500/611 loss=0.4567
+  [E3] step 550/611 loss=0.3756
+  [E3] step 600/611 loss=0.4414
+[Epoch 3] train_loss=0.4584 val_loss=0.4723 val_acc=0.4867 F1(182)=0.2644 F1(174)=0.2765 AUC(174)=0.9474 58s(tr 54s/va 4s) *best*
+  [E4] step 50/611 loss=0.4186
+  [E4] step 100/611 loss=0.3160
+  [E4] step 150/611 loss=0.4478
+  [E4] step 200/611 loss=0.5481
+  [E4] step 250/611 loss=0.3313
+  [E4] step 300/611 loss=0.4914
+  [E4] step 350/611 loss=0.3502
+  [E4] step 400/611 loss=0.4673
+  [E4] step 450/611 loss=0.2516
+  [E4] step 500/611 loss=0.4981
+  [E4] step 550/611 loss=0.3381
+  [E4] step 600/611 loss=0.4627
+[Epoch 4] train_loss=0.4226 val_loss=0.4749 val_acc=0.4990 F1(182)=0.2708 F1(174)=0.2832 AUC(174)=0.9420 58s(tr 54s/va 4s) *best*
+  [E5] step 50/611 loss=0.3358
+  [E5] step 100/611 loss=0.4152
+  [E5] step 150/611 loss=0.3581
+  [E5] step 200/611 loss=0.4330
+  [E5] step 250/611 loss=0.3184
+  [E5] step 300/611 loss=0.5161
+  [E5] step 350/611 loss=0.4400
+  [E5] step 400/611 loss=0.3194
+  [E5] step 450/611 loss=0.2765
+  [E5] step 500/611 loss=0.4151
+  [E5] step 550/611 loss=0.4218
+  [E5] step 600/611 loss=0.3908
+[Epoch 5] train_loss=0.3955 val_loss=0.4698 val_acc=0.4953 F1(182)=0.2837 F1(174)=0.2967 AUC(174)=0.9464 58s(tr 54s/va 4s) *best*
+  [E6] step 50/611 loss=0.2871
+  [E6] step 100/611 loss=0.2419
+  [E6] step 150/611 loss=0.2799
+  [E6] step 200/611 loss=0.4186
+  [E6] step 250/611 loss=0.4170
+  [E6] step 300/611 loss=0.4111
+  [E6] step 350/611 loss=0.2505
+  [E6] step 400/611 loss=0.4044
+  [E6] step 450/611 loss=0.3729
+  [E6] step 500/611 loss=0.3470
+  [E6] step 550/611 loss=0.6320
+  [E6] step 600/611 loss=0.4598
+[Epoch 6] train_loss=0.3711 val_loss=0.4618 val_acc=0.5178 F1(182)=0.3022 F1(174)=0.3161 AUC(174)=0.9455 58s(tr 54s/va 4s) *best*
+  [E7] step 50/611 loss=0.3969
+  [E7] step 100/611 loss=0.3005
+  [E7] step 150/611 loss=0.3454
+  [E7] step 200/611 loss=0.3624
+  [E7] step 250/611 loss=0.3555
+  [E7] step 300/611 loss=0.3330
+  [E7] step 350/611 loss=0.3981
+  [E7] step 400/611 loss=0.3123
+  [E7] step 450/611 loss=0.2850
+  [E7] step 500/611 loss=0.4376
+  [E7] step 550/611 loss=0.4589
+  [E7] step 600/611 loss=0.3000
+[Epoch 7] train_loss=0.3504 val_loss=0.4648 val_acc=0.5100 F1(182)=0.3055 F1(174)=0.3195 AUC(174)=0.9484 58s(tr 54s/va 4s) *best*
+  [E8] step 50/611 loss=0.2839
+  [E8] step 100/611 loss=0.2227
+  [E8] step 150/611 loss=0.3487
+  [E8] step 200/611 loss=0.4937
+  [E8] step 250/611 loss=0.3597
+  [E8] step 300/611 loss=0.3274
+  [E8] step 350/611 loss=0.2458
+  [E8] step 400/611 loss=0.3071
+  [E8] step 450/611 loss=0.2683
+  [E8] step 500/611 loss=0.3227
+  [E8] step 550/611 loss=0.2021
+  [E8] step 600/611 loss=0.3791
+[Epoch 8] train_loss=0.3284 val_loss=0.4556 val_acc=0.5272 F1(182)=0.3183 F1(174)=0.3329 AUC(174)=0.9490 58s(tr 54s/va 3s) *best*
+  [E9] step 50/611 loss=0.4529
+  [E9] step 100/611 loss=0.3486
+  [E9] step 150/611 loss=0.3190
+  [E9] step 200/611 loss=0.3176
+  [E9] step 250/611 loss=0.3149
+  [E9] step 300/611 loss=0.5055
+  [E9] step 350/611 loss=0.3322
+  [E9] step 400/611 loss=0.4364
+  [E9] step 450/611 loss=0.2691
+  [E9] step 500/611 loss=0.2682
+  [E9] step 550/611 loss=0.3536
+  [E9] step 600/611 loss=0.3461
+[Epoch 9] train_loss=0.3105 val_loss=0.4578 val_acc=0.5207 F1(182)=0.3026 F1(174)=0.3165 AUC(174)=0.9485 58s(tr 54s/va 3s) 
+  [E10] step 50/611 loss=0.3635
+  [E10] step 100/611 loss=0.2611
+  [E10] step 150/611 loss=0.4009
+  [E10] step 200/611 loss=0.2448
+  [E10] step 250/611 loss=0.2016
+  [E10] step 300/611 loss=0.2210
+  [E10] step 350/611 loss=0.2596
+  [E10] step 400/611 loss=0.3799
+  [E10] step 450/611 loss=0.3236
+  [E10] step 500/611 loss=0.3324
+  [E10] step 550/611 loss=0.3007
+  [E10] step 600/611 loss=0.3827
+[Epoch 10] train_loss=0.2925 val_loss=0.4617 val_acc=0.5280 F1(182)=0.3252 F1(174)=0.3401 AUC(174)=0.9486 58s(tr 54s/va 4s) *best*
+  [E11] step 50/611 loss=0.1856
+  [E11] step 100/611 loss=0.2179
+  [E11] step 150/611 loss=0.2623
+  [E11] step 200/611 loss=0.1765
+  [E11] step 250/611 loss=0.3524
+  [E11] step 300/611 loss=0.3886
+  [E11] step 350/611 loss=0.2747
+  [E11] step 400/611 loss=0.2048
+  [E11] step 450/611 loss=0.2609
+  [E11] step 500/611 loss=0.2125
+  [E11] step 550/611 loss=0.2814
+  [E11] step 600/611 loss=0.3509
+[Epoch 11] train_loss=0.2757 val_loss=0.4508 val_acc=0.5354 F1(182)=0.3260 F1(174)=0.3409 AUC(174)=0.9480 58s(tr 54s/va 4s) *best*
+  [E12] step 50/611 loss=0.1217
+  [E12] step 100/611 loss=0.1545
+  [E12] step 150/611 loss=0.3100
+  [E12] step 200/611 loss=0.1938
+  [E12] step 250/611 loss=0.2966
+  [E12] step 300/611 loss=0.2947
+  [E12] step 350/611 loss=0.2955
+  [E12] step 400/611 loss=0.3600
+  [E12] step 450/611 loss=0.1983
+  [E12] step 500/611 loss=0.2706
+  [E12] step 550/611 loss=0.3017
+  [E12] step 600/611 loss=0.2026
+[Epoch 12] train_loss=0.2593 val_loss=0.4486 val_acc=0.5399 F1(182)=0.3388 F1(174)=0.3544 AUC(174)=0.9480 58s(tr 54s/va 4s) *best*
+  [E13] step 50/611 loss=0.2333
+  [E13] step 100/611 loss=0.1248
+  [E13] step 150/611 loss=0.1531
+  [E13] step 200/611 loss=0.2555
+  [E13] step 250/611 loss=0.2409
+  [E13] step 300/611 loss=0.3076
+  [E13] step 350/611 loss=0.1442
+  [E13] step 400/611 loss=0.2657
+  [E13] step 450/611 loss=0.2063
+  [E13] step 500/611 loss=0.2352
+  [E13] step 550/611 loss=0.2395
+  [E13] step 600/611 loss=0.2516
+[Epoch 13] train_loss=0.2449 val_loss=0.4553 val_acc=0.5309 F1(182)=0.3232 F1(174)=0.3381 AUC(174)=0.9478 58s(tr 54s/va 4s) 
+  [E14] step 50/611 loss=0.1471
+  [E14] step 100/611 loss=0.1808
+  [E14] step 150/611 loss=0.2811
+  [E14] step 200/611 loss=0.1932
+  [E14] step 250/611 loss=0.2505
+  [E14] step 300/611 loss=0.1138
+  [E14] step 350/611 loss=0.1273
+  [E14] step 400/611 loss=0.2360
+  [E14] step 450/611 loss=0.2075
+  [E14] step 500/611 loss=0.1190
+  [E14] step 550/611 loss=0.2880
+  [E14] step 600/611 loss=0.2291
+[Epoch 14] train_loss=0.2305 val_loss=0.4545 val_acc=0.5415 F1(182)=0.3354 F1(174)=0.3508 AUC(174)=0.9496 58s(tr 54s/va 4s) 
+  [E15] step 50/611 loss=0.2449
+  [E15] step 100/611 loss=0.2957
+  [E15] step 150/611 loss=0.2912
+  [E15] step 200/611 loss=0.2658
+  [E15] step 250/611 loss=0.1597
+  [E15] step 300/611 loss=0.2222
+  [E15] step 350/611 loss=0.1684
+  [E15] step 400/611 loss=0.2554
+  [E15] step 450/611 loss=0.1458
+  [E15] step 500/611 loss=0.1659
+  [E15] step 550/611 loss=0.1236
+  [E15] step 600/611 loss=0.3119
+[Epoch 15] train_loss=0.2148 val_loss=0.4513 val_acc=0.5382 F1(182)=0.3307 F1(174)=0.3459 AUC(174)=0.9490 58s(tr 54s/va 4s) 
+  [E16] step 50/611 loss=0.1916
+  [E16] step 100/611 loss=0.2038
+  [E16] step 150/611 loss=0.1410
+  [E16] step 200/611 loss=0.1940
+  [E16] step 250/611 loss=0.2189
+  [E16] step 300/611 loss=0.1854
+  [E16] step 350/611 loss=0.2114
+  [E16] step 400/611 loss=0.0801
+  [E16] step 450/611 loss=0.1981
+  [E16] step 500/611 loss=0.1869
+  [E16] step 550/611 loss=0.3338
+  [E16] step 600/611 loss=0.2031
+[Epoch 16] train_loss=0.2017 val_loss=0.4571 val_acc=0.5358 F1(182)=0.3202 F1(174)=0.3349 AUC(174)=0.9493 58s(tr 54s/va 4s) 
+  [E17] step 50/611 loss=0.2111
+  [E17] step 100/611 loss=0.0722
+  [E17] step 150/611 loss=0.2415
+  [E17] step 200/611 loss=0.1013
+  [E17] step 250/611 loss=0.1210
+  [E17] step 300/611 loss=0.3110
+  [E17] step 350/611 loss=0.0722
+  [E17] step 400/611 loss=0.2250
+  [E17] step 450/611 loss=0.2245
+  [E17] step 500/611 loss=0.1769
+  [E17] step 550/611 loss=0.2267
+  [E17] step 600/611 loss=0.1235
+[Epoch 17] train_loss=0.1917 val_loss=0.4557 val_acc=0.5391 F1(182)=0.3246 F1(174)=0.3395 AUC(174)=0.9501 58s(tr 54s/va 4s) 
+  [E18] step 50/611 loss=0.1514
+  [E18] step 100/611 loss=0.0759
+  [E18] step 150/611 loss=0.2033
+  [E18] step 200/611 loss=0.2514
+  [E18] step 250/611 loss=0.1990
+  [E18] step 300/611 loss=0.1556
+  [E18] step 350/611 loss=0.1172
+  [E18] step 400/611 loss=0.2233
+  [E18] step 450/611 loss=0.2649
+  [E18] step 500/611 loss=0.2148
+  [E18] step 550/611 loss=0.1229
+  [E18] step 600/611 loss=0.2474
+[Epoch 18] train_loss=0.1811 val_loss=0.4591 val_acc=0.5436 F1(182)=0.3286 F1(174)=0.3437 AUC(174)=0.9503 58s(tr 54s/va 4s) 
+  [E19] step 50/611 loss=0.1024
+  [E19] step 100/611 loss=0.1851
+  [E19] step 150/611 loss=0.1991
+  [E19] step 200/611 loss=0.1697
+  [E19] step 250/611 loss=0.2094
+  [E19] step 300/611 loss=0.2423
+  [E19] step 350/611 loss=0.1659
+  [E19] step 400/611 loss=0.1843
+  [E19] step 450/611 loss=0.2380
+  [E19] step 500/611 loss=0.1353
+  [E19] step 550/611 loss=0.3429
+  [E19] step 600/611 loss=0.1512
+[Epoch 19] train_loss=0.1725 val_loss=0.4611 val_acc=0.5391 F1(182)=0.3243 F1(174)=0.3392 AUC(174)=0.9506 58s(tr 54s/va 4s) 
+  [E20] step 50/611 loss=0.0783
+  [E20] step 100/611 loss=0.1383
+  [E20] step 150/611 loss=0.2562
+  [E20] step 200/611 loss=0.1265
+  [E20] step 250/611 loss=0.2622
+  [E20] step 300/611 loss=0.2498
+  [E20] step 350/611 loss=0.2210
+  [E20] step 400/611 loss=0.3378
+  [E20] step 450/611 loss=0.0839
+  [E20] step 500/611 loss=0.1649
+  [E20] step 550/611 loss=0.1223
+  [E20] step 600/611 loss=0.2219
+[Epoch 20] train_loss=0.1638 val_loss=0.4633 val_acc=0.5509 F1(182)=0.3376 F1(174)=0.3532 AUC(174)=0.9482 58s(tr 54s/va 4s) 
+  [E21] step 50/611 loss=0.2727
+  [E21] step 100/611 loss=0.1032
+  [E21] step 150/611 loss=0.1751
+  [E21] step 200/611 loss=0.1687
+  [E21] step 250/611 loss=0.1485
+  [E21] step 300/611 loss=0.1486
+  [E21] step 350/611 loss=0.0605
+  [E21] step 400/611 loss=0.1688
+  [E21] step 450/611 loss=0.1668
+  [E21] step 500/611 loss=0.0821
+  [E21] step 550/611 loss=0.1957
+  [E21] step 600/611 loss=0.2841
+[Epoch 21] train_loss=0.1530 val_loss=0.4609 val_acc=0.5476 F1(182)=0.3448 F1(174)=0.3607 AUC(174)=0.9482 58s(tr 54s/va 4s) *best*
+  [E22] step 50/611 loss=0.1063
+  [E22] step 100/611 loss=0.1170
+  [E22] step 150/611 loss=0.2668
+  [E22] step 200/611 loss=0.0948
+  [E22] step 250/611 loss=0.1124
+  [E22] step 300/611 loss=0.1580
+  [E22] step 350/611 loss=0.1262
+  [E22] step 400/611 loss=0.2395
+  [E22] step 450/611 loss=0.1345
+  [E22] step 500/611 loss=0.1451
+  [E22] step 550/611 loss=0.0931
+  [E22] step 600/611 loss=0.2054
+[Epoch 22] train_loss=0.1530 val_loss=0.4566 val_acc=0.5501 F1(182)=0.3321 F1(174)=0.3474 AUC(174)=0.9501 58s(tr 54s/va 4s) 
+  [E23] step 50/611 loss=0.1559
+  [E23] step 100/611 loss=0.1793
+  [E23] step 150/611 loss=0.1019
+  [E23] step 200/611 loss=0.1928
+  [E23] step 250/611 loss=0.1661
+  [E23] step 300/611 loss=0.1377
+  [E23] step 350/611 loss=0.1734
+  [E23] step 400/611 loss=0.0564
+  [E23] step 450/611 loss=0.1780
+  [E23] step 500/611 loss=0.1318
+  [E23] step 550/611 loss=0.1871
+  [E23] step 600/611 loss=0.1483
+[Epoch 23] train_loss=0.1444 val_loss=0.4628 val_acc=0.5391 F1(182)=0.3200 F1(174)=0.3347 AUC(174)=0.9503 58s(tr 54s/va 4s) 
+  [E24] step 50/611 loss=0.1839
+  [E24] step 100/611 loss=0.1366
+  [E24] step 150/611 loss=0.1462
+  [E24] step 200/611 loss=0.1133
+  [E24] step 250/611 loss=0.0771
+  [E24] step 300/611 loss=0.0922
+  [E24] step 350/611 loss=0.1722
+  [E24] step 400/611 loss=0.1557
+  [E24] step 450/611 loss=0.1425
+  [E24] step 500/611 loss=0.1893
+  [E24] step 550/611 loss=0.1600
+  [E24] step 600/611 loss=0.1708
+[Epoch 24] train_loss=0.1388 val_loss=0.4601 val_acc=0.5497 F1(182)=0.3408 F1(174)=0.3565 AUC(174)=0.9503 58s(tr 54s/va 4s) 
+  [E25] step 50/611 loss=0.2125
+  [E25] step 100/611 loss=0.1569
+  [E25] step 150/611 loss=0.1694
+  [E25] step 200/611 loss=0.1477
+  [E25] step 250/611 loss=0.1377
+  [E25] step 300/611 loss=0.1987
+  [E25] step 350/611 loss=0.1497
+  [E25] step 400/611 loss=0.0912
+  [E25] step 450/611 loss=0.1579
+  [E25] step 500/611 loss=0.1075
+  [E25] step 550/611 loss=0.2324
+  [E25] step 600/611 loss=0.2370
+[Epoch 25] train_loss=0.1333 val_loss=0.4592 val_acc=0.5530 F1(182)=0.3416 F1(174)=0.3573 AUC(174)=0.9504 58s(tr 54s/va 4s) 
+  [E26] step 50/611 loss=0.1813
+  [E26] step 100/611 loss=0.1336
+  [E26] step 150/611 loss=0.1738
+  [E26] step 200/611 loss=0.2432
+  [E26] step 250/611 loss=0.0728
+  [E26] step 300/611 loss=0.2178
+  [E26] step 350/611 loss=0.1092
+  [E26] step 400/611 loss=0.1456
+  [E26] step 450/611 loss=0.1606
+  [E26] step 500/611 loss=0.1155
+  [E26] step 550/611 loss=0.1577
+  [E26] step 600/611 loss=0.1101
+[Epoch 26] train_loss=0.1334 val_loss=0.4604 val_acc=0.5550 F1(182)=0.3494 F1(174)=0.3655 AUC(174)=0.9498 58s(tr 54s/va 4s) *best*
+  [E27] step 50/611 loss=0.2220
+  [E27] step 100/611 loss=0.1465
+  [E27] step 150/611 loss=0.0395
+  [E27] step 200/611 loss=0.1626
+  [E27] step 250/611 loss=0.2143
+  [E27] step 300/611 loss=0.1745
+  [E27] step 350/611 loss=0.1400
+  [E27] step 400/611 loss=0.0673
+  [E27] step 450/611 loss=0.1472
+  [E27] step 500/611 loss=0.0638
+  [E27] step 550/611 loss=0.0884
+  [E27] step 600/611 loss=0.2449
+[Epoch 27] train_loss=0.1292 val_loss=0.4616 val_acc=0.5554 F1(182)=0.3459 F1(174)=0.3619 AUC(174)=0.9493 58s(tr 54s/va 4s) 
+  [E28] step 50/611 loss=0.0548
+  [E28] step 100/611 loss=0.1495
+  [E28] step 150/611 loss=0.0876
+  [E28] step 200/611 loss=0.1218
+  [E28] step 250/611 loss=0.0872
+  [E28] step 300/611 loss=0.1792
+  [E28] step 350/611 loss=0.1357
+  [E28] step 400/611 loss=0.1261
+  [E28] step 450/611 loss=0.1228
+  [E28] step 500/611 loss=0.2746
+  [E28] step 550/611 loss=0.1569
+  [E28] step 600/611 loss=0.1235
+[Epoch 28] train_loss=0.1275 val_loss=0.4609 val_acc=0.5575 F1(182)=0.3510 F1(174)=0.3672 AUC(174)=0.9494 58s(tr 54s/va 4s) *best*
+  [E29] step 50/611 loss=0.0872
+  [E29] step 100/611 loss=0.1028
+  [E29] step 150/611 loss=0.1650
+  [E29] step 200/611 loss=0.1390
+  [E29] step 250/611 loss=0.1170
+  [E29] step 300/611 loss=0.1682
+  [E29] step 350/611 loss=0.1299
+  [E29] step 400/611 loss=0.1416
+  [E29] step 450/611 loss=0.1686
+  [E29] step 500/611 loss=0.1217
+  [E29] step 550/611 loss=0.1871
+  [E29] step 600/611 loss=0.1518
+[Epoch 29] train_loss=0.1300 val_loss=0.4610 val_acc=0.5571 F1(182)=0.3511 F1(174)=0.3672 AUC(174)=0.9494 58s(tr 54s/va 4s) *best*
+训练完成：best epoch=29 best val f1_macro=0.3511；训练耗时 29.4 min；显存峰值 467 MB
+
+完成：best epoch=29 F1(182)=0.3511 用时 29.4 min
+best.pt sha256 = 2d6cdbca2cce39a59ba4462608b9c708340378e073979494a577d68c98fb4a80

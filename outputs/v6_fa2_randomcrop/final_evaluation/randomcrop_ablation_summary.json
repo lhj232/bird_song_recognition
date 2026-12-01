@@ -1,0 +1,176 @@
+{
+  "n_val": 2444,
+  "n_classes_present": 174,
+  "n_boot": 2000,
+  "n_boot_auc": 500,
+  "protocol": {
+    "sr": 32000,
+    "clip_s": 5.0,
+    "n_mels": 128,
+    "n_fft": 1024,
+    "hop": 320,
+    "win": 1024,
+    "windows": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "agg": "softmax 概率算术平均",
+    "specaug": "off (eval)",
+    "decode": "原始 OGG 在线解码"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "dF1_pp": 3.2782,
+      "dF1_ci_lo": 1.2053,
+      "dF1_ci_hi": 5.448,
+      "dAcc_pp": 1.0204,
+      "dAcc_ci_lo": -0.3682,
+      "dAcc_ci_hi": 2.4141,
+      "dAUC_pp": 0.614,
+      "dAUC_ci_lo": 0.246,
+      "dAUC_ci_hi": 0.9854,
+      "dWF1_pp": 1.4295,
+      "dCE_drop": 0.0518,
+      "p_B_better_f1": 0.998,
+      "p_B_better_acc": 0.9335,
+      "p_B_better_auc": 1.0
+    },
+    {
+      "seed": 43,
+      "dF1_pp": 3.0922,
+      "dF1_ci_lo": 1.0106,
+      "dF1_ci_hi": 5.2944,
+      "dAcc_pp": 1.5386,
+      "dAcc_ci_lo": 0.0409,
+      "dAcc_ci_hi": 2.9869,
+      "dAUC_pp": 0.1152,
+      "dAUC_ci_lo": -0.3075,
+      "dAUC_ci_hi": 0.5053,
+      "dWF1_pp": 1.3589,
+      "dCE_drop": 0.004,
+      "p_B_better_f1": 0.9965,
+      "p_B_better_acc": 0.9755,
+      "p_B_better_auc": 0.702
+    },
+    {
+      "seed": 44,
+      "dF1_pp": 1.3062,
+      "dF1_ci_lo": -0.7444,
+      "dF1_ci_hi": 3.3297,
+      "dAcc_pp": 1.8721,
+      "dAcc_ci_lo": 0.491,
+      "dAcc_ci_hi": 3.2324,
+      "dAUC_pp": 0.3686,
+      "dAUC_ci_lo": 0.0151,
+      "dAUC_ci_hi": 0.7246,
+      "dWF1_pp": 1.6426,
+      "dCE_drop": 0.035,
+      "p_B_better_f1": 0.9015,
+      "p_B_better_acc": 0.9955,
+      "p_B_better_auc": 0.976
+    }
+  ],
+  "cross_seed": [
+    {
+      "metric": "Macro-F1(182)",
+      "mean_pp": 2.559,
+      "std_pp": 1.089,
+      "min_pp": 1.306,
+      "max_pp": 3.278,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 4.071,
+      "p_value": 0.0554,
+      "note": "n=3，检验效力有限；p 值为配对 t 检验（df=2）"
+    },
+    {
+      "metric": "Accuracy",
+      "mean_pp": 1.477,
+      "std_pp": 0.429,
+      "min_pp": 1.02,
+      "max_pp": 1.872,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 5.961,
+      "p_value": 0.027,
+      "note": "n=3，检验效力有限；p 值为配对 t 检验（df=2）"
+    },
+    {
+      "metric": "Macro-AUC(174)",
+      "mean_pp": 0.366,
+      "std_pp": 0.249,
+      "min_pp": 0.115,
+      "max_pp": 0.614,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 2.541,
+      "p_value": 0.1262,
+      "note": "n=3，检验效力有限；p 值为配对 t 检验（df=2）"
+    }
+  ],
+  "criteria": {
+    "mean_dF1_pp": 2.816,
+    "n_positive": 3,
+    "w1_4_improved": true,
+    "head_delta_pp": 0.27223333333333266,
+    "verdict": "A",
+    "paired_t": 3.693,
+    "p_value": 0.0661,
+    "bootstrap_mean_note": "bootstrap 均值略低于点估计（+2.56 vs +2.81），CI 与 P(B>A) 见 paired_bootstrap_per_seed.csv"
+  },
+  "elapsed_s": 1478.5,
+  "cross_seed_point_estimates": [
+    {
+      "metric": "Macro-F1(182)",
+      "mean_pp": 2.816,
+      "std_pp": 1.32,
+      "min_pp": 1.292,
+      "max_pp": 3.616,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 3.693,
+      "p_value": 0.0661,
+      "note": "点估计差值（B−A）；n=3，df=2，检验效力有限"
+    },
+    {
+      "metric": "Accuracy",
+      "mean_pp": 1.473,
+      "std_pp": 0.431,
+      "min_pp": 1.023,
+      "max_pp": 1.882,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 5.919,
+      "p_value": 0.0274,
+      "note": "点估计差值（B−A）；n=3，df=2，检验效力有限"
+    },
+    {
+      "metric": "Macro-AUC(174)",
+      "mean_pp": 0.401,
+      "std_pp": 0.254,
+      "min_pp": 0.14,
+      "max_pp": 0.647,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 2.732,
+      "p_value": 0.1119,
+      "note": "点估计差值（B−A）；n=3，df=2，检验效力有限"
+    },
+    {
+      "metric": "Weighted-F1",
+      "mean_pp": 1.478,
+      "std_pp": 0.164,
+      "min_pp": 1.33,
+      "max_pp": 1.654,
+      "n_positive": 3,
+      "n_seeds": 3,
+      "paired_t": 15.638,
+      "p_value": 0.0041,
+      "note": "点估计差值（B−A）；n=3，df=2，检验效力有限"
+    }
+  ]
+}

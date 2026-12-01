@@ -1,0 +1,60 @@
+{
+  "mamba": {
+    "coloredlogs": {
+      "error": "PackageNotFoundError"
+    },
+    "flatbuffers": {
+      "error": "PackageNotFoundError"
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "26.0",
+      "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\packaging-26.0.dist-info"
+    },
+    "sympy": {
+      "name": "sympy",
+      "version": "1.14.0",
+      "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\sympy-1.14.0.dist-info"
+    },
+    "onnxruntime": {
+      "error": "PackageNotFoundError"
+    },
+    "pip": {
+      "name": "pip",
+      "version": "26.1.1",
+      "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\pip-26.1.1.dist-info"
+    }
+  },
+  "perch_env": {
+    "coloredlogs": {
+      "name": "coloredlogs",
+      "version": "15.0.1",
+      "location": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\lib\\site-packages\\coloredlogs-15.0.1.dist-info"
+    },
+    "flatbuffers": {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "location": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\lib\\site-packages\\flatbuffers-25.12.19.dist-info"
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "26.0",
+      "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\packaging-26.0.dist-info"
+    },
+    "sympy": {
+      "name": "sympy",
+      "version": "1.14.0",
+      "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\sympy-1.14.0.dist-info"
+    },
+    "onnxruntime": {
+      "name": "onnxruntime",
+      "version": "1.23.2",
+      "location": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\lib\\site-packages\\onnxruntime-1.23.2.dist-info"
+    },
+    "pip": {
+      "name": "pip",
+      "version": "23.0.1",
+      "location": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\lib\\site-packages\\pip-23.0.1.dist-info"
+    }
+  }
+}

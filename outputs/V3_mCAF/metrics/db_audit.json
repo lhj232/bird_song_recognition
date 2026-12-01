@@ -1,0 +1,39 @@
+{
+  "torchaudio_version": "2.1.1+cu118",
+  "amplitude_to_db": {
+    "signature": "AmplitudeToDB(stype='power', top_db=None)",
+    "ref": 1.0,
+    "amin": 1e-10,
+    "multiplier": 10.0,
+    "top_db": null,
+    "formula": "10*log10(clamp(x,min=1e-10))"
+  },
+  "random_power_test": {
+    "n": 200000,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "db_min": -100.0,
+    "db_max": 30.0,
+    "mine_min": -100.0,
+    "mine_max": 30.0,
+    "top_db": null,
+    "ref": 1.0,
+    "amin": 1e-10,
+    "multiplier": 10.0
+  },
+  "real_frontend_test": {
+    "shape": [
+      2,
+      1,
+      128,
+      501
+    ],
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "out_min": 7.170286178588867,
+    "out_max": 17.889698028564453,
+    "expected_min": 7.170286178588867,
+    "expected_max": 17.889698028564453,
+    "finite": true
+  }
+}

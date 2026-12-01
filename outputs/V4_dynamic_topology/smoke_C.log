@@ -1,0 +1,51 @@
+[优化器自检] AdamW 覆盖 50/50 个参数张量；缺失 0；param_groups=[50]
+参数量: {'total': 507190, 'trainable': 507190, 'group:backbone': 507190}
+[梯度自检] 首个 batch 反向后无梯度的参数: 无
+    backbone.input_proj.weight: grad_norm=9.533e-01
+    backbone.mamba_layers.0.in_proj.weight: grad_norm=3.116e-03
+    backbone.classifier_head.weight: grad_norm=9.887e-01
+[参数更新自检] 关键参数 训练前 -> 第1个epoch后 L2（是否变化）:
+    backbone.input_proj.weight: 6.53457 -> 6.54602  changed=True
+    backbone.mamba_layers.0.in_proj.weight: 13.06180 -> 13.08780  changed=True
+    backbone.classifier_head.weight: 7.76997 -> 7.86523  changed=True
+[参数更新自检] 第1个epoch后完全未变化的可训练参数: 无
+[Epoch 0] train_loss=1.2699 val_loss=1.2675 val_acc=0.0500 val_f1=0.0013 2s *best*
+[Epoch 1] train_loss=1.1133 val_loss=1.2594 val_acc=0.0400 val_f1=0.0006 2s 
+训练完成：best epoch=0 best val f1_macro=0.0013；训练耗时 0.1 min；显存峰值 136 MB
+{
+  "arm": "C",
+  "seed": 42,
+  "epochs": 2,
+  "batch": 8,
+  "n_train": 200,
+  "n_val": 100,
+  "params": 507190,
+  "best_epoch": 0,
+  "best_val_f1": 0.0012885665059578103,
+  "train_seconds": 3.674553871154785,
+  "peak_mem_MB": 135.53955078125,
+  "test_evaluated": false,
+  "graph_diag": {
+    "n_samples": 8.0,
+    "T": 126.0,
+    "adjacent_edge_frac": 0.20591318607330322,
+    "nonadjacent_edge_frac": 0.7940868139266968,
+    "time_dist_mean": 3.607884407043457,
+    "time_dist_median": 3.0,
+    "time_dist_max": 42.0,
+    "degree_mean": 1.0000001192092896,
+    "degree_std": 0.16990162432193756,
+    "edge_entropy_norm": 0.45460283756256104,
+    "cross_sample_graph_cosine": 0.7950804829597473,
+    "dynamic_static_jaccard": 0.7196344137191772,
+    "E_before_mean": 4.689139366149902,
+    "E_after_mean": 3.8567988872528076,
+    "E_drop_mean": 0.8323403000831604,
+    "E_decreased_frac": 1.0,
+    "eta": 0.1,
+    "stride": 4.0,
+    "k": 8.0,
+    "lambda_dir": 0.0,
+    "mu_edge": 0.0
+  }
+}

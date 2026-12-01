@@ -1,0 +1,64 @@
+# =============================================================================
+# V3 拓扑特征提取配置
+# 对应完整流水线：LogMel → Persistence Diagram → Persistence Image → Topology Embedding
+# =============================================================================
+
+topology:
+
+  # ── Step 1: 持续同调计算参数（persistent_homology.py）──
+  persistent_homology:
+    # 计算的最大同调维度（0=H0连通分量，1=H1拓扑环）
+    max_homology_dim: 1
+
+    # 需要用于后续计算的同调维度列表（与 max_homology_dim 对应）
+    homology_dims: [0, 1]
+
+    # 点云降采样后的最大点数。
+    # Ripser 时间复杂度约为 O(N^3)，150点在CPU上约0.1-1秒/样本
+    max_points: 150
+
+    # 距离度量（"euclidean" 对归一化后的频谱特征最稳定）
+    metric: "euclidean"
+
+    # 是否对点云进行标准化（强烈建议True）
+    normalize_input: true
+
+    # 是否将无穷死亡值替换为有限值（必须True才能正常计算持续图像）
+    clip_infinite: true
+
+  # ── Step 2: 拓扑表示方式（registry.py）──
+  representation:
+    type: "persistence_image"
+
+    # 输出图像边长（resolution × resolution）
+    resolution: 32
+
+    # 高斯核标准差（建议约为网格步长的1.5倍）
+    # 网格步长 ≈ (birth_max - birth_min) / resolution = 5.0 / 32 ≈ 0.156
+    # sigma ≈ 0.156 * 1.5 ≈ 0.15（当前默认值合理）
+    sigma: 0.15
+
+    # 出生值（birth）的覆盖范围（标准化后点云birth值通常在[-2.5, 2.5]）
+    birth_min: -2.5
+    birth_max: 2.5
+
+    # 持续时间（persistence = death - birth）的覆盖范围
+    persistence_min: 0.0
+    persistence_max: 3.5
+
+    # 权重函数类型：linear（推荐）/ constant / sqrt / quadratic
+    weight_type: "linear"
+
+    # 是否对图像值归一化到[0,1]
+    normalize_image: true
+
+  # ── Step 3: 拓扑编码器结构（topology_encoder.py）──
+  topology_encoder:
+    # 输出拓扑嵌入向量的维度（建议与声学骨干网络输出维度同量级）
+    embed_dim: 128
+
+    # CNN各层输出通道数
+    hidden_channels: [32, 64]
+
+    # 全连接层Dropout比率
+    dropout_rate: 0.1

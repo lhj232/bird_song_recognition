@@ -1,0 +1,120 @@
+﻿## 优化器构建/参数登记
+mambabird\trainer\base_trainer.py:9: 原代码使用 `torch.optim.lr_scheduler._LRScheduler` 作为类型标注，
+mambabird\trainer\base_trainer.py:119: self.optimizer = self._build_optimizer()
+mambabird\trainer\base_trainer.py:145: def _build_optimizer(self) -> torch.optim.Optimizer:
+mambabird\trainer\base_trainer.py:146: """根据配置构建优化器（V1仅支持AdamW，未来可扩展注册器模式）。"""
+mambabird\trainer\base_trainer.py:148: optimizer_type = opt_cfg.get("type", "adamw").lower()
+mambabird\trainer\base_trainer.py:150: if optimizer_type == "adamw":
+mambabird\trainer\base_trainer.py:151: return torch.optim.AdamW(
+mambabird\trainer\base_trainer.py:152: self.model.parameters(),
+mambabird\trainer\base_trainer.py:166: model_ids = {id(p) for p in self.model.parameters()}
+mambabird\trainer\base_trainer.py:167: opt_ids = {id(p) for g in self.optimizer.param_groups for p in g["params"]}
+mambabird\trainer\base_trainer.py:189: 【修复说明】返回类型标注由私有API `torch.optim.lr_scheduler._LRScheduler`
+mambabird\trainer\base_trainer.py:199: return torch.optim.lr_scheduler.CosineAnnealingLR(
+mambabird\trainer\base_trainer.py:238: torch.nn.utils.clip_grad_norm_(self.model.parameters(), grad_clip_norm)
+mambabird\trainer\base_trainer.py:316: model_ids = {id(p) for p in self.model.parameters()}
+mambabird\trainer\base_trainer.py:317: opt_ids = {id(p) for g in self.optimizer.param_groups for p in g["params"]}
+mambabird\trainer\topology_fusion_trainer.py:42: 其余方法（fit / save_checkpoint / _build_optimizer / _build_scheduler）
+mambabird\trainer\topology_fusion_trainer.py:168: torch.nn.utils.clip_grad_norm_(self.model.parameters(), grad_clip_norm)
+scripts\extract_topology_features.py:244: total_params = sum(p.numel() for p in encoder.parameters())
+scripts\validate_real_topology.py:502: total_params = sum(p.numel() for p in encoder.parameters())
+
+## 是否有预热前向(dummy/warm)
+
+
+## 调度器
+mambabird\trainer\base_trainer.py:9: 原代码使用 `torch.optim.lr_scheduler._LRScheduler` 作为类型标注，
+mambabird\trainer\base_trainer.py:121: self.scheduler = self._build_scheduler()
+mambabird\trainer\base_trainer.py:185: def _build_scheduler(self) -> Optional[Any]:
+mambabird\trainer\base_trainer.py:189: 【修复说明】返回类型标注由私有API `torch.optim.lr_scheduler._LRScheduler`
+mambabird\trainer\base_trainer.py:192: scheduler_cfg = self.train_config.get("scheduler", {})
+mambabird\trainer\base_trainer.py:193: scheduler_type = scheduler_cfg.get("type", None)
+mambabird\trainer\base_trainer.py:195: if scheduler_type is None:
+mambabird\trainer\base_trainer.py:197: if scheduler_type == "cosine_annealing":
+mambabird\trainer\base_trainer.py:199: return torch.optim.lr_scheduler.CosineAnnealingLR(
+mambabird\trainer\base_trainer.py:202: raise ValueError(f"未支持的学习率调度器类型: {scheduler_type}")
+mambabird\trainer\base_trainer.py:254: if self.scheduler is not None:
+mambabird\trainer\base_trainer.py:255: self.scheduler.step()
+mambabird\trainer\topology_fusion_trainer.py:42: 其余方法（fit / save_checkpoint / _build_optimizer / _build_scheduler）
+mambabird\trainer\topology_fusion_trainer.py:185: if self.scheduler is not None:
+mambabird\trainer\topology_fusion_trainer.py:186: self.scheduler.step()
+
+## 混合精度/梯度裁剪
+mambabird\trainer\base_trainer.py:15: 原配置文件中 mixed_precision: true 从未被实际使用，现实现自动混合精度
+mambabird\trainer\base_trainer.py:124: # 仅在CUDA可用且配置开启mixed_precision时启用，CPU上AMP收益有限且兼容性较差，
+mambabird\trainer\base_trainer.py:126: self.use_amp = bool(self.train_config.get("mixed_precision", False)) and self.device.type == "cuda"
+mambabird\trainer\base_trainer.py:127: self.grad_scaler = torch.cuda.amp.GradScaler(enabled=self.use_amp)
+mambabird\trainer\base_trainer.py:229: with torch.cuda.amp.autocast(enabled=self.use_amp):
+mambabird\trainer\base_trainer.py:238: torch.nn.utils.clip_grad_norm_(self.model.parameters(), grad_clip_norm)
+mambabird\trainer\base_trainer.py:284: with torch.cuda.amp.autocast(enabled=self.use_amp):
+mambabird\trainer\topology_fusion_trainer.py:159: with torch.amp.autocast("cuda", enabled=self.use_amp):
+mambabird\trainer\topology_fusion_trainer.py:168: torch.nn.utils.clip_grad_norm_(self.model.parameters(), grad_clip_norm)
+mambabird\trainer\topology_fusion_trainer.py:212: with torch.amp.autocast("cuda", enabled=self.use_amp):
+
+## 最佳模型选择
+mambabird\trainer\base_trainer.py:140: self.best_val_accuracy = 0.0
+mambabird\trainer\base_trainer.py:325: "best_val_accuracy": self.best_val_accuracy,
+mambabird\trainer\base_trainer.py:336: def save_checkpoint(self, epoch: int, is_best: bool = False) -> None:
+mambabird\trainer\base_trainer.py:342: is_best: 是否为当前验证集表现最优的模型（若是，额外保存为 best.pt）。
+mambabird\trainer\base_trainer.py:348: "best_val_accuracy": self.best_val_accuracy,
+mambabird\trainer\base_trainer.py:358: if is_best:
+mambabird\trainer\base_trainer.py:359: best_ckpt_path = self.checkpoint_dir / "best.pt"
+mambabird\trainer\base_trainer.py:393: is_best = val_metrics["accuracy"] > self.best_val_accuracy
+mambabird\trainer\base_trainer.py:394: if is_best:
+mambabird\trainer\base_trainer.py:395: self.best_val_accuracy = val_metrics["accuracy"]
+mambabird\trainer\base_trainer.py:397: if (epoch + 1) % save_interval == 0 or is_best or (epoch == total_epochs - 1):
+mambabird\trainer\base_trainer.py:398: self.save_checkpoint(epoch, is_best=is_best)
+mambabird\trainer\base_trainer.py:403: logger.info(f"训练完成。最优验证集准确率: {self.best_val_accuracy:.4f}")
+scripts\train_resnet.py:11: 4. 自动保存验证集表现最优的模型（best.pt）。
+scripts\train_resnet.py:105: checkpoint_path: best.pt 的文件路径。
+scripts\train_resnet.py:148: print(f"  最优模型路径: {experiment_dir / 'checkpoints' / 'best.pt'}")
+scripts\train_resnet.py:219: f"训练完成。训练过程中最优验证集准确率: {trainer.best_val_accuracy:.4f}"
+scripts\train_resnet.py:223: best_checkpoint_path = experiment_dir / "checkpoints" / "best.pt"
+scripts\train_resnet.py:225: logger.info("正在加载最优模型(best.pt)进行最终评估 ...")
+scripts\train_resnet.py:235: "未找到 best.pt，可能训练epoch数过少导致未触发最优模型保存逻辑。"
+scripts\train_topology_fusion.py:268: found_ckpts.extend(d.rglob("best.pt"))
+scripts\train_topology_fusion.py:312: logger.info(f"训练完成。最优验证集准确率: {trainer.best_val_accuracy:.4f}")
+scripts\train_topology_fusion.py:315: best_ckpt = experiment_dir / "checkpoints" / "best.pt"
+scripts\train_topology_fusion.py:317: logger.info("正在用 best.pt 进行最终评估 ...")
+
+## 随机种子
+mambabird\trainer\reproducibility.py:27: def set_seed(seed: int, deterministic: bool = True) -> None:
+mambabird\trainer\reproducibility.py:32: seed: 随机种子数值。
+mambabird\trainer\reproducibility.py:36: random.seed(seed)
+mambabird\trainer\reproducibility.py:37: np.random.seed(seed)
+mambabird\trainer\reproducibility.py:38: torch.manual_seed(seed)
+mambabird\trainer\reproducibility.py:39: torch.cuda.manual_seed_all(seed)
+scripts\cache_topology_features.py:68: SEED = 42
+scripts\cache_topology_features.py:217: torch.manual_seed(SEED)
+scripts\cache_topology_features.py:218: np.random.seed(SEED)
+scripts\cache_topology_features.py:220: torch.cuda.manual_seed_all(SEED)
+scripts\cache_topology_features.py:221: print(f"  随机种子已固定: {SEED}")
+scripts\debug_topology.py:525: np.random.seed(42)
+scripts\debug_topology.py:804: np.random.seed(42)
+scripts\train.py:29: from mambabird.trainer.reproducibility import save_git_commit_hash, set_seed  # noqa: E402
+scripts\train.py:89: random_seed = exp_cfg.get("random_seed", 42)
+scripts\train.py:90: set_seed(random_seed, deterministic=True)
+scripts\train.py:91: logger.info(f"已固定随机种子: {random_seed}")
+scripts\train_resnet.py:43: from mambabird.trainer.reproducibility import save_git_commit_hash, set_seed  # noqa: E402
+scripts\train_resnet.py:174: random_seed = exp_cfg.get("random_seed", 42)
+scripts\train_resnet.py:175: set_seed(random_seed, deterministic=True)
+scripts\train_resnet.py:176: logger.info(f"已固定随机种子: {random_seed}")
+scripts\train_topology_fusion.py:45: from mambabird.trainer.reproducibility import save_git_commit_hash, set_seed
+scripts\train_topology_fusion.py:210: random_seed = config["experiment"].get("random_seed", 42)
+scripts\train_topology_fusion.py:211: set_seed(random_seed, deterministic=True)
+scripts\train_topology_fusion.py:212: logger.info(f"随机种子: {random_seed}")
+scripts\validate_real_topology.py:39: RANDOM_SEED = 42
+scripts\validate_real_topology.py:122: seed: int = 42,
+scripts\validate_real_topology.py:154: rng = np.random.default_rng(seed)
+scripts\validate_real_topology.py:690: log(f"随机种子   : {RANDOM_SEED}")
+scripts\validate_real_topology.py:707: seed=RANDOM_SEED,
+
+## 加载权重
+mambabird\models\topology_fusion.py:276: missing, unexpected = audio_encoder.load_state_dict(
+mambabird\models\topology_fusion.py:277: backbone_state, strict=False
+scripts\cache_topology_features.py:252: pipeline.load_state_dict(torch.load(pipeline_state_path, map_location="cpu"))
+scripts\evaluate.py:101: model.load_state_dict(checkpoint["model_state_dict"])
+scripts\train_resnet.py:113: model.load_state_dict(checkpoint["model_state_dict"])
+scripts\train_topology_fusion.py:319: model.load_state_dict(checkpoint["model_state_dict"])
+
+## drop_last / shuffle

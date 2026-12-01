@@ -1,0 +1,23 @@
+[
+  {
+    "norm": "none",
+    "edge_over_mid_zeros": 1.7875201271542676,
+    "edge_over_mid_replicate": 2.672291544007126,
+    "padding_effect_rel": 1.7143554883882808,
+    "padding_effect_rel_std": 1.5490340942823821
+  },
+  {
+    "norm": "fixed",
+    "edge_over_mid_zeros": 2.2739662223895327,
+    "edge_over_mid_replicate": 3.2704876401435663,
+    "padding_effect_rel": 1.7083466377892003,
+    "padding_effect_rel_std": 1.2806293909082107
+  },
+  {
+    "norm": "layernorm",
+    "edge_over_mid_zeros": 3.611778386808927,
+    "edge_over_mid_replicate": 5.184782491128483,
+    "padding_effect_rel": 2.8676723298796754,
+    "padding_effect_rel_std": 2.259172087217799
+  }
+]

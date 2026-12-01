@@ -1,0 +1,40 @@
+{
+  "registered_models": [
+    "v5_fa2_lnrf",
+    "v5_m0_specaug"
+  ],
+  "default_model": "v5_fa2_lnrf",
+  "build_modes_in_service": [
+    "bird_sound_classifier",
+    "legacy_audiomamba",
+    "topology_fusion",
+    "v5_fa2",
+    "v5_m0"
+  ],
+  "has_predict": true,
+  "has_predict_compare": true,
+  "has_perch_build": false,
+  "has_fusion_build": true,
+  "window_seconds": "5.0",
+  "hop_seconds": "2.5",
+  "device": "auto",
+  "recognition_routes": [
+    [
+      "get",
+      "/history"
+    ],
+    [
+      "get",
+      "/{record_id}"
+    ],
+    [
+      "get",
+      "/{record_id}/analysis"
+    ],
+    [
+      "post",
+      "/predict"
+    ]
+  ],
+  "frontend_has_compare": true
+}

@@ -1,0 +1,237 @@
+{
+  "T1_load_all_seconds": 3.48,
+  "T1_models": [
+    {
+      "name": "v5_fa2_lnrf",
+      "loaded": true,
+      "weights_loaded": true,
+      "lazy": false,
+      "family": "mamba",
+      "device": "cuda",
+      "n_params": 507248,
+      "size_mb": 6.12,
+      "error": null
+    },
+    {
+      "name": "v5_m0_specaug",
+      "loaded": true,
+      "weights_loaded": true,
+      "lazy": false,
+      "family": "mamba",
+      "device": "cuda",
+      "n_params": 507190,
+      "size_mb": 6.11,
+      "error": null
+    },
+    {
+      "name": "v6_fa2_randomcrop",
+      "loaded": true,
+      "weights_loaded": true,
+      "lazy": false,
+      "family": "mamba",
+      "device": "cuda",
+      "n_params": 507248,
+      "size_mb": 6.12,
+      "error": null
+    },
+    {
+      "name": "perch_mlp_s42",
+      "loaded": true,
+      "weights_loaded": false,
+      "lazy": true,
+      "family": "perch",
+      "device": "lazy",
+      "n_params": 883382,
+      "size_mb": 3.37,
+      "error": null
+    },
+    {
+      "name": "perch_fusion_s42",
+      "loaded": true,
+      "weights_loaded": false,
+      "lazy": true,
+      "family": "fusion",
+      "device": "lazy",
+      "n_params": 984872,
+      "size_mb": 1.83,
+      "error": null
+    }
+  ],
+  "T2_single_inference": {
+    "v5_m0_specaug": {
+      "ok": true,
+      "num_windows": 95,
+      "top1": "insowl1",
+      "top1_conf": 0.2377,
+      "probs_len": 182,
+      "probs_sum": 1.0,
+      "inference_ms": 544.5,
+      "wall_ms": 545.2,
+      "family": "mamba",
+      "device": "cuda",
+      "weights_loaded": true
+    },
+    "v5_fa2_lnrf": {
+      "ok": true,
+      "num_windows": 95,
+      "top1": "sbeowl1",
+      "top1_conf": 0.3791,
+      "probs_len": 182,
+      "probs_sum": 1.0001,
+      "inference_ms": 394.1,
+      "wall_ms": 395.6,
+      "family": "mamba",
+      "device": "cuda",
+      "weights_loaded": true
+    },
+    "v6_fa2_randomcrop": {
+      "ok": true,
+      "num_windows": 95,
+      "top1": "sbeowl1",
+      "top1_conf": 0.4053,
+      "probs_len": 182,
+      "probs_sum": 1.0001,
+      "inference_ms": 319.3,
+      "wall_ms": 319.5,
+      "family": "mamba",
+      "device": "cuda",
+      "weights_loaded": true
+    },
+    "perch_mlp_s42": {
+      "ok": true,
+      "num_windows": 95,
+      "top1": "brfowl1",
+      "top1_conf": 0.3284,
+      "probs_len": 182,
+      "probs_sum": 1.0,
+      "inference_ms": 4324.6,
+      "wall_ms": 4702.4,
+      "family": "perch",
+      "device": "mix(onnx:cpu, head:cuda)",
+      "weights_loaded": true
+    },
+    "perch_fusion_s42": {
+      "ok": true,
+      "num_windows": 95,
+      "top1": "brfowl1",
+      "top1_conf": 0.3697,
+      "probs_len": 182,
+      "probs_sum": 1.0,
+      "inference_ms": 4388.1,
+      "wall_ms": 4425.5,
+      "family": "fusion",
+      "device": "mix(onnx:cpu, mamba+head:cuda)",
+      "weights_loaded": true
+    }
+  },
+  "T3_onnx_reuse": {
+    "creates_before": 1,
+    "creates_after": 1,
+    "same_session_object": true,
+    "cache_size": 1
+  },
+  "T4_fusion_mamba_sha": {
+    "adapter_sha": "aabcbd0bde930e66",
+    "file_sha": "aabcbd0bde930e66",
+    "match": true,
+    "is_A42_not_B42": true
+  },
+  "T5_fusion_requires_both_branches": {
+    "error_when_perch_missing": "RuntimeError: Fusion 需要 Perch ONNX 与 A42 Mamba 两路特征，当前缺少至少一路，拒绝降级为单分支预测",
+    "raised": true
+  },
+  "T6_lazy_reuse": {
+    "before": {
+      "weights_loaded": true,
+      "head_id": 2308927172336
+    },
+    "after": {
+      "weights_loaded": true,
+      "head_id": 2308927172336
+    },
+    "same_head": true,
+    "first_ms": 4367.7,
+    "second_ms": 4360.3
+  },
+  "T7_compare": {
+    "n": 5,
+    "status": "all_ok",
+    "wall_ms": 10066.2,
+    "items": [
+      {
+        "model": "v5_m0_specaug",
+        "ok": true,
+        "top1": "insowl1",
+        "ms": 497.9
+      },
+      {
+        "model": "v5_fa2_lnrf",
+        "ok": true,
+        "top1": "sbeowl1",
+        "ms": 319.8
+      },
+      {
+        "model": "v6_fa2_randomcrop",
+        "ok": true,
+        "top1": "sbeowl1",
+        "ms": 338.4
+      },
+      {
+        "model": "perch_mlp_s42",
+        "ok": true,
+        "top1": "brfowl1",
+        "ms": 4403.9
+      },
+      {
+        "model": "perch_fusion_s42",
+        "ok": true,
+        "top1": "brfowl1",
+        "ms": 4503.1
+      }
+    ]
+  },
+  "T8_failure_isolation": {
+    "status": "partial",
+    "ok_count": 4,
+    "failed": [
+      "perch_mlp_s42"
+    ]
+  },
+  "T9_backward_compat": {
+    "has_old_keys": true,
+    "extra_keys": [
+      "device",
+      "family",
+      "inference_ms",
+      "lazy",
+      "n_params",
+      "probs",
+      "size_mb",
+      "weights_loaded"
+    ],
+    "info_fields": [
+      "checkpoint_path",
+      "device",
+      "display_name",
+      "display_name_cn",
+      "eval_protocol",
+      "family",
+      "has_test_result",
+      "lazy",
+      "load_error",
+      "loaded",
+      "n_params",
+      "name",
+      "num_classes",
+      "size_mb",
+      "system_protocol",
+      "weights_loaded"
+    ]
+  },
+  "T10_performance": {
+    "full_audio_seconds": 1834885,
+    "compare_all_5_wall_ms": 10066.2,
+    "gpu_peak_mb": 153.1,
+    "cold_load_seconds": 3.48
+  }
+}

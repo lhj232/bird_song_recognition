@@ -1,0 +1,41 @@
+{
+  "generated": "2026-11-25 07:35",
+  "python": "3.10.20",
+  "torch": "2.1.1+cu118",
+  "cuda": "11.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "n_test": 2444,
+  "n_classes_present": 169,
+  "n_classes_target": 182,
+  "windows": 5,
+  "window_offsets_pct": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "sr": 32000,
+  "clip_samples": 160000,
+  "decode": "torchaudio.load(seek) 原始 OGG",
+  "specaug": "off (eval)",
+  "aggregation": "5 窗口 softmax 算术平均",
+  "bootstrap": 2000,
+  "bootstrap_auc": 500,
+  "load_seconds": 0.68,
+  "inference_seconds": 84.6,
+  "per_window_ms": 6.9,
+  "peak_gpu_mb": 244.7,
+  "models": [
+    "A42",
+    "B42",
+    "B43",
+    "B44"
+  ],
+  "checkpoint_sha256": {
+    "A42": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+    "B42": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+    "B43": "6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0",
+    "B44": "a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4"
+  }
+}

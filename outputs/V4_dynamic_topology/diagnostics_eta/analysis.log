@@ -1,0 +1,30 @@
+D0 0.0 historical acc 0.5959 f1 0.3834 wf1 0.5762 delta 0.0
+D1 0.05 new acc 0.5967 f1 0.3733 wf1 0.5736 delta -1.01
+D2 0.1 historical acc 0.5881 f1 0.371 wf1 0.5668 delta -1.24
+D3 0.2 new acc 0.5828 f1 0.3729 wf1 0.5645 delta -1.05
+{
+  "D1": {
+    "n_classes_improved": 51,
+    "n_classes_degraded": 51,
+    "high_support_improved": 18,
+    "high_support_degraded": 18,
+    "high_support_degraded_gt5pp": 9,
+    "mean_delta_high_support_pp": -0.12367263342467144
+  },
+  "D2": {
+    "n_classes_improved": 43,
+    "n_classes_degraded": 53,
+    "high_support_improved": 12,
+    "high_support_degraded": 22,
+    "high_support_degraded_gt5pp": 13,
+    "mean_delta_high_support_pp": -1.030890998108091
+  },
+  "D3": {
+    "n_classes_improved": 51,
+    "n_classes_degraded": 61,
+    "high_support_improved": 17,
+    "high_support_degraded": 24,
+    "high_support_degraded_gt5pp": 13,
+    "mean_delta_high_support_pp": -1.1832619284532016
+  }
+}

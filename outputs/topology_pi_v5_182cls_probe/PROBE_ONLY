@@ -1,0 +1,2 @@
+probe cache: n_ok=300 n_failed=0 probe_n=300
+此目录不会被 TopologyStore 加载（缺少 DONE / complete=False）

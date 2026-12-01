@@ -1,0 +1,100 @@
+{
+  "median": {
+    "sample_rate": 32000.0,
+    "channels": 1.0,
+    "frames": 726413.0,
+    "duration_s": 22.70040625,
+    "band_low": 0.1423721313765135,
+    "band_mid": 0.3436506874852785,
+    "band_high": 0.0980820355488116,
+    "band_vhigh": 0.0012893463286926,
+    "rms_db": -36.83618503361239,
+    "rms_std": 0.014049744233489,
+    "peak": 0.3581898808489309,
+    "clip_ratio": 0.0,
+    "silence_ratio": 0.0138760407030527,
+    "centroid_hz": 1891.96561794023,
+    "centroid_std": 793.0989210495837,
+    "bandwidth_hz": 1565.2866945303383,
+    "rolloff_hz": 3078.125,
+    "flatness": 2.993026100739371e-05,
+    "zcr": 0.1645246751237623,
+    "flux_mean": 0.1611935347318649,
+    "flux_std": 0.0686045363545417,
+    "thirds_low": 0.3282506915578171,
+    "thirds_mid": 0.3370794671927002,
+    "thirds_high": 0.2791602846156154,
+    "n_windows": 9.0,
+    "seg5_active_ratio": 0.3333333333333333,
+    "seg5_energy_cv": 0.5193606384383845,
+    "periodicity": 0.142967402935028,
+    "peak_count": 3.0,
+    "train_count": 222.0
+  },
+  "q75": {
+    "sample_rate": 32000.0,
+    "channels": 1.0,
+    "frames": 1423872.0,
+    "duration_s": 44.496,
+    "band_low": 0.6698482567311693,
+    "band_mid": 0.7175675988210574,
+    "band_high": 0.4179740654381803,
+    "band_vhigh": 0.0058324158508338,
+    "rms_db": -30.43250462194862,
+    "rms_std": 0.0293368119746446,
+    "peak": 0.6634723544130788,
+    "clip_ratio": 0.0,
+    "silence_ratio": 0.3055406132329209,
+    "centroid_hz": 3311.4682941990777,
+    "centroid_std": 1106.517038792062,
+    "bandwidth_hz": 2266.344141962524,
+    "rolloff_hz": 5171.875,
+    "flatness": 0.0002871843462344,
+    "zcr": 0.2403359375,
+    "flux_mean": 0.2016036957502365,
+    "flux_std": 0.0926976054906845,
+    "thirds_low": 0.4526017894930535,
+    "thirds_mid": 0.4488551269383505,
+    "thirds_high": 0.3813682300225292,
+    "n_windows": 17.0,
+    "seg5_active_ratio": 0.4285714285714285,
+    "seg5_energy_cv": 0.8610722105695092,
+    "periodicity": 0.2302290797233581,
+    "peak_count": 5.0,
+    "train_count": 399.0
+  },
+  "rules": {
+    "A": {
+      "n_all": 16,
+      "criteria": "silence 0.10-0.55, rms>median, flux_mean<=median, seg5_active>=0.5, periodicity>=0.25",
+      "sort": "periodicity desc, flatness asc"
+    },
+    "B": {
+      "n_all": 100,
+      "criteria": "centroid>=4000, band_high+vhigh>=sum(median), flux_std>=median",
+      "sort": "centroid desc, flux_std desc"
+    },
+    "C": {
+      "n_all": 66,
+      "criteria": "centroid<=1500, band_low>=median, periodicity>=0.35",
+      "sort": "periodicity desc, centroid asc"
+    },
+    "D": {
+      "n_all": 339,
+      "criteria": "peak_count>=q75(5), complexity>=q75(1.129)",
+      "sort": "complexity desc（最终必须人工频谱复核）"
+    },
+    "E": {
+      "n_all": 359,
+      "criteria": "flatness>=median, band_low>=median",
+      "sort": "flatness asc（取中等噪声程度，最终需人工复核）"
+    },
+    "F": {
+      "n_all": 105,
+      "criteria": "bird_position=tail, thirds_high>=0.55, thirds_low<=0.15",
+      "sort": "thirds_high desc"
+    }
+  },
+  "pool_after_exclusion": 2186,
+  "n_val": 2445
+}

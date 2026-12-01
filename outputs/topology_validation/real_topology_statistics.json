@@ -1,0 +1,54 @@
+[
+  {
+    "sample": 1,
+    "filename": "gargan/XC649121.ogg",
+    "label": "gargan",
+    "H0_num_bars": 150.0,
+    "H0_max_persistence": 7.61265,
+    "H0_mean_persistence": 2.988614,
+    "H0_total_persistence": 448.292053,
+    "H1_num_bars": 96.0,
+    "H1_max_persistence": 0.674961,
+    "H1_mean_persistence": 0.184253,
+    "H1_total_persistence": 17.688289
+  },
+  {
+    "sample": 2,
+    "filename": "vehpar1/XC497099.ogg",
+    "label": "vehpar1",
+    "H0_num_bars": 150.0,
+    "H0_max_persistence": 9.45051,
+    "H0_mean_persistence": 2.920042,
+    "H0_total_persistence": 438.006299,
+    "H1_num_bars": 95.0,
+    "H1_max_persistence": 0.86853,
+    "H1_mean_persistence": 0.175098,
+    "H1_total_persistence": 16.634266
+  },
+  {
+    "sample": 3,
+    "filename": "eaywag1/XC800547.ogg",
+    "label": "eaywag1",
+    "H0_num_bars": 150.0,
+    "H0_max_persistence": 8.428968,
+    "H0_mean_persistence": 2.819902,
+    "H0_total_persistence": 422.985269,
+    "H1_num_bars": 75.0,
+    "H1_max_persistence": 0.531086,
+    "H1_mean_persistence": 0.137255,
+    "H1_total_persistence": 10.294157
+  },
+  {
+    "sample": 4,
+    "filename": "blakit1/XC745869.ogg",
+    "label": "blakit1",
+    "H0_num_bars": 150.0,
+    "H0_max_persistence": 12.274519,
+    "H0_mean_persistence": 3.092393,
+    "H0_total_persistence": 463.85897,
+    "H1_num_bars": 115.0,
+    "H1_max_persistence": 0.740418,
+    "H1_mean_persistence": 0.179185,
+    "H1_total_persistence": 20.606297
+  }
+]

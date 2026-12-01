@@ -1,0 +1,13 @@
+﻿编号,组,音频文件名,真实鸟种,场景,时长(s),M0预测,M0置信度,FA2预测,FA2置信度,M0正确,FA2正确,预测一致,M0耗时(ms),FA2耗时(ms),窗口数
+S01,A,litegr/XC734480.ogg,litegr,清晰单一鸣叫（背景低）,34.2,gloibi,0.1006,gloibi,0.1094,False,False,True,20.4,9.7,13
+S02,A,grewar3/XC182937.ogg,grewar3,清晰单一鸣叫（极稀疏）,123.0,grewar3,0.5132,grewar3,0.5162,True,True,True,33.4,26.6,49
+S03,B,woosan/XC140651.ogg,woosan,短促高频（快速扫频）,8.2,ashpri1,0.7282,ashpri1,0.4342,False,False,True,3.0,8.4,3
+S04,B,comkin1/XC397189.ogg,comkin1,短促高频（稀疏脉冲）,6.7,comkin1,0.8594,comkin1,0.8268,True,True,True,5.6,6.9,2
+S05,C,lirplo/XC642220.ogg,lirplo,低频持续 + 周期性鸣叫,18.0,lirplo,0.4779,lirplo,0.4918,True,True,True,4.2,7.7,7
+S06,C,comsan/XC492978.ogg,comsan,低频为主（连续起伏）,20.9,comsan,0.4139,comsan,0.4806,True,True,True,4.0,7.8,8
+S07,D,bladro1/XC152449.ogg,bladro1,多声源重叠（两类成分）,29.9,bladro1,0.391,bladro1,0.4263,True,True,True,5.6,7.6,11
+S08,D,pursun3/XC653681.ogg,pursun3,多声源重叠（多谐波族）,22.6,lobsun2,0.3035,lobsun2,0.2607,False,False,True,4.6,6.8,9
+S09,E,piekin1/XC608939.ogg,piekin1,鸟鸣 + 宽带背景干扰（疑似雨/虫/风，未判定具体类型）,10.6,plapri1,0.2829,plapri1,0.3246,False,False,True,4.5,5.7,4
+S10,E,grywag/XC135337.ogg,grywag,鸟鸣 + 宽带背景干扰（疑似环境/虫声，未判定具体类型）,35.3,grywag,0.5395,grywag,0.5308,True,True,True,6.3,8.7,14
+S11,F,graher1/XC528653.ogg,graher1,鸟鸣位于后段,23.8,graher1,0.445,graher1,0.4372,True,True,True,4.2,4.3,9
+S12,F,comsan/XC721325.ogg,comsan,鸟鸣位于后段（单次）,18.5,comsan,0.5965,comsan,0.699,True,True,True,3.4,3.5,7

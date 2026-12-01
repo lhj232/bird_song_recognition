@@ -1,0 +1,19 @@
+﻿model,condition,accuracy_pct,macro_f1_pct,note
+M0,clean,71.82,71.36,20 classes; seed42; not 182
+M0,white20,63.11,63.57,20 classes; seed42; not 182
+M0,white10,51.84,51.69,20 classes; seed42; not 182
+M0,white5,40.98,41.19,20 classes; seed42; not 182
+M0,white0,29.0,28.99,20 classes; seed42; not 182
+M0,pink10,62.81,63.9,20 classes; seed42; not 182
+M1,clean,72.23,71.78,20 classes; seed42; not 182
+M1,white20,64.45,64.17,20 classes; seed42; not 182
+M1,white10,50.72,50.07,20 classes; seed42; not 182
+M1,white5,39.86,39.35,20 classes; seed42; not 182
+M1,white0,29.3,28.52,20 classes; seed42; not 182
+M1,pink10,63.73,64.18,20 classes; seed42; not 182
+M2,clean,72.13,71.67,20 classes; seed42; not 182
+M2,white20,63.83,63.75,20 classes; seed42; not 182
+M2,white10,52.56,52.82,20 classes; seed42; not 182
+M2,white5,42.62,43.24,20 classes; seed42; not 182
+M2,white0,28.59,29.3,20 classes; seed42; not 182
+M2,pink10,63.52,64.41,20 classes; seed42; not 182

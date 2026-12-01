@@ -1,0 +1,20 @@
+test_energy_decreases (test_contraction.TestContraction) ... ok
+test_energy_formula (test_contraction.TestContraction) ... ok
+test_eta_zero_identity (test_contraction.TestContraction) ... ok
+test_zero_input_finite (test_contraction.TestContraction) ... ok
+test_shape_and_stride (test_graph.TestFrameGraph) ... ok
+test_static_mode (test_graph.TestFrameGraph) ... ok
+test_symmetry_and_degree (test_graph.TestFrameGraph) ... ok
+test_topk_rows_and_nonnegative (test_graph.TestFrameGraph) ... ok
+test_zero_input_finite (test_graph.TestFrameGraph) ... ok
+test_batch_independence (test_model.TestV4Model) ... ok
+test_eta_zero_matches_baseline (test_model.TestV4Model) ... ok
+test_gradient (test_model.TestV4Model) ... ok
+test_param_count_same (test_model.TestV4Model) ... ok
+test_shape (test_model.TestV4Model) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.019s
+
+OK
+{"tests": 14, "failures": 0, "errors": 0, "skipped": 0, "ok": true}

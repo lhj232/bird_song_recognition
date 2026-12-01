@@ -1,0 +1,26 @@
+# 实验三：多模型全面对比实验
+# 目的：在同一数据集与同一前端/拓扑配置下，系统对比各类骨干网络的性能
+experiment:
+  name: "exp03_multi_backbone_compare"
+  description: "对比 ResNet / EfficientNet / MobileNet / ViT / AST / Mamba 的识别性能"
+
+  data_config: "configs/data/birdclef2024.yaml"
+  augmentation_config: "configs/data/augmentation.yaml"
+  frontend_config: "configs/frontend/mcaf.yaml"
+
+  backbone_candidates:
+    - "configs/backbone/cnn/resnet.yaml"
+    - "configs/backbone/cnn/efficientnet.yaml"
+    - "configs/backbone/cnn/mobilenet.yaml"
+    - "configs/backbone/transformer/vit.yaml"
+    - "configs/backbone/transformer/ast.yaml"
+    - "configs/backbone/mamba/mamba.yaml"
+
+  train_config: "configs/train/base_train.yaml"
+
+  metrics_to_record:
+    - "accuracy"
+    - "f1_score"
+    - "num_parameters"
+    - "training_time"
+    - "inference_latency"

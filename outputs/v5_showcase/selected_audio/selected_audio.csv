@@ -1,0 +1,13 @@
+﻿编号,组,音频文件名,入选理由,人工复核,场景标注
+S01,A,litegr/XC734480.ogg,periodicity=0.679、flux_mean 低于中位、seg5 活跃度达标（A 组放宽后排序第 3；前两名为 C 组候选/复杂样本）,5/10/17–22/25–30 s 有清晰重复的窄带鸣声（约 3.7–5.6 kHz），背景干净,清晰单一鸣叫（背景低）
+S02,A,grewar3/XC182937.ogg,periodicity=0.610、flux_mean 低于中位；频谱最干净（稀疏高信噪比哨音）,约每 5–8 s 一次纤细哨音（约 5.8–6.2 kHz），其余时段安静,清晰单一鸣叫（极稀疏）
+S03,B,woosan/XC140651.ogg,centroid=7825 Hz、band_high+vhigh 高于中位、flux_std 高于中位,7 次清晰下扫频（约 7.5→4.0 kHz），单次 <0.3 s，局部频率变化明显,短促高频（快速扫频）
+S04,B,comkin1/XC397189.ogg,centroid=8526 Hz（B 组最高）、band_high+vhigh 高,0.5–1.2 s 与 5.0–6.0 s 极短高频脉冲（约 4.5–6 kHz），背景近乎静音,短促高频（稀疏脉冲）
+S05,C,lirplo/XC642220.ogg,centroid=1019 Hz、band_low 高、periodicity=0.767（C 组最高）,0–1 kHz 持续低频带 + 约 5.5/8.8/12 s 周期性上扫哨音,低频持续 + 周期性鸣叫
+S06,C,comsan/XC492978.ogg,centroid=1039 Hz、band_low 高、periodicity=0.717,15–600 Hz 强而连续的低频带，带内能量随时间起伏，高频偶有零星成分,低频为主（连续起伏）
+S07,D,bladro1/XC152449.ogg,peak_count 与 complexity 均 ≥75 分位（仅提名，判定靠人工复核）,复核：≥2 类可分离成分——(i) 1.5/8/9.5/12.5/22/25/27 s 宽带短脉冲；(ii) 约 1.5 kHz 的窄带节奏（3–5 s）,多声源重叠（两类成分）
+S08,D,pursun3/XC653681.ogg,peak_count 与 complexity 均 ≥75 分位（仅提名）,复核：5–15 s 可见 ≥3 条平行谐波轨迹（频率间隔不同），另有贯穿性高频带,多声源重叠（多谐波族）
+S09,E,piekin1/XC608939.ogg,flatness ≥ 中位、band_low ≥ 中位（仅提名）,复核：贯穿全频带的宽带底噪 + 4–4.6 kHz 鸣声脉冲串（0.6–1.5 s、8–10.5 s）,鸟鸣 + 宽带背景干扰（疑似雨/虫/风，未判定具体类型）
+S10,E,grywag/XC135337.ogg,flatness ≥ 中位、band_low ≥ 中位（仅提名）,复核：贯穿性中低频底噪 + 约每 7 s 一次的 5–6.5 kHz 鸣声元素,鸟鸣 + 宽带背景干扰（疑似环境/虫声，未判定具体类型）
+S11,F,graher1/XC528653.ogg,bird_position=tail、thirds_high=0.983、thirds_low≈0,复核：0–15.5 s 基本无目标频带能量，16–20 s 出现明确高频鸣声（3.5–6 kHz）,鸟鸣位于后段
+S12,F,comsan/XC721325.ogg,bird_position=tail、thirds_high=0.994,复核：0–12 s 仅微弱底噪（4.5 s 一个短音），12.5–13.5 s 出现清晰 4.5–6 kHz 元素,鸟鸣位于后段（单次）

@@ -1,0 +1,136 @@
+{
+  "A": {
+    "run": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\runs\\logmel_sinkhorn_s42_20261127_154604_pilot",
+    "params": 507190,
+    "frontend_params": 0,
+    "frontend_stats": {
+      "mean": -23.218219757080078,
+      "std": 21.35597038269043,
+      "min": -100.0,
+      "max": 47.008811950683594,
+      "finite": true
+    },
+    "input_proj_stats": {
+      "mean": 1.1191015243530273,
+      "std": 15.9824857711792,
+      "min": -117.29360961914062,
+      "max": 187.41329956054688,
+      "finite": true
+    },
+    "band_mean_std": [
+      -23.218219757080078,
+      7.957260608673096
+    ],
+    "band_std_std": [
+      19.735883712768555,
+      1.950134515762329
+    ],
+    "val_frontend_stats": {
+      "mean": -25.100828170776367,
+      "std": 24.075708389282227,
+      "min": -100.0,
+      "max": 48.560279846191406,
+      "finite": true
+    },
+    "grad": {
+      "loss": 1.7703560590744019,
+      "frontend_grad_norm": null,
+      "backbone_grad_norm": 7.241575241088867,
+      "frontend_none": 0
+    }
+  },
+  "C": {
+    "run": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\runs\\mcaf_sinkhorn_s42_20261127_162451_pilot",
+    "params": 572854,
+    "frontend_params": 65664,
+    "frontend_stats": {
+      "mean": -16.43930435180664,
+      "std": 19.51258659362793,
+      "min": -100.0,
+      "max": 44.653602600097656,
+      "finite": true
+    },
+    "input_proj_stats": {
+      "mean": 0.483345627784729,
+      "std": 9.472368240356445,
+      "min": -66.09310150146484,
+      "max": 107.65100860595703,
+      "finite": true
+    },
+    "band_mean_std": [
+      -16.439306259155273,
+      2.9565820693969727
+    ],
+    "band_std_std": [
+      19.285295486450195,
+      0.4118489921092987
+    ],
+    "val_frontend_stats": {
+      "mean": -15.560770988464355,
+      "std": 21.20901107788086,
+      "min": -100.0,
+      "max": 46.94715881347656,
+      "finite": true
+    },
+    "grad": {
+      "loss": 1.5592584609985352,
+      "frontend_grad_norm": 0.05369821563363075,
+      "backbone_grad_norm": 6.07391881942749,
+      "frontend_none": 0
+    },
+    "filter": {
+      "rel_change_vs_init": 0.14273369312286377,
+      "row_sum_target": 4.0078125,
+      "row_err_vs_init": 1.9073486328125e-06,
+      "col_err": 4.76837158203125e-07,
+      "min": 3.495257260510698e-05,
+      "max": 0.9232932925224304,
+      "frac_lt_1e6": 0.0,
+      "eff_filters": 128.00000170657026,
+      "n_filters": 128,
+      "filter_max_min": 0.22892384231090546,
+      "filter_l1_cv": 8.478922808308198e-08
+    }
+  },
+  "B": {
+    "run": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\runs\\mcaf_free_s42_20261127_172551_pilot",
+    "params": 572854,
+    "frontend_params": 65664,
+    "frontend_stats": {
+      "mean": -15.439611434936523,
+      "std": 19.54375457763672,
+      "min": -100.0,
+      "max": 46.301780700683594
+    },
+    "val_frontend_stats": {
+      "mean": -14.524934768676758,
+      "std": 21.29111671447754,
+      "min": -100.0,
+      "max": 48.40495300292969
+    },
+    "input_proj_stats": {
+      "mean": 0.4963521957397461,
+      "std": 9.78612232208252,
+      "min": -84.65498352050781,
+      "max": 138.54783630371094
+    },
+    "grad": {
+      "loss": 1.7534754276275635,
+      "frontend_grad_norm": 0.05042469874024391,
+      "backbone_grad_norm": 6.520310401916504,
+      "frontend_none": 0
+    },
+    "filter": {
+      "rel_change_vs_init": 0.5134509801864624,
+      "row_err_vs_init": 3.6917428970336914,
+      "col_err": 0.5552656650543213,
+      "min": 7.887325045885518e-05,
+      "max": 1.1804373264312744,
+      "frac_lt_1e6": 0.0,
+      "eff_filters": 125.8109289661016,
+      "n_filters": 128,
+      "filter_max_min": 0.1626192033290863,
+      "filter_l1_cv": 0.18847967684268951
+    }
+  }
+}

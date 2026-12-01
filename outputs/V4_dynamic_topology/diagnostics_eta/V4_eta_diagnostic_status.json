@@ -1,0 +1,60 @@
+{
+  "stage": "V4 eta diagnostic D1/D3",
+  "runs": {
+    "D0": {
+      "status": "historical_reuse",
+      "eta": 0.0,
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot",
+      "f1_macro": 0.38338457838915574,
+      "test_evaluated": false
+    },
+    "D1": {
+      "status": "new_completed",
+      "eta": 0.05,
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_163911_eta005",
+      "f1_macro": 0.37325120199384565,
+      "test_evaluated": false
+    },
+    "D2": {
+      "status": "historical_reuse",
+      "eta": 0.1,
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot",
+      "f1_macro": 0.3709936061385775,
+      "test_evaluated": false
+    },
+    "D3": {
+      "status": "new_completed",
+      "eta": 0.2,
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_171419_eta020",
+      "f1_macro": 0.3728774566233942,
+      "test_evaluated": false
+    }
+  },
+  "only_variable_eta": true,
+  "G1_G2": {
+    "status": "not_started",
+    "reason": "static graph not fair-matched; requires new authorization"
+  },
+  "formal_three_seed": {
+    "status": "not_authorized"
+  },
+  "test_evaluation": {
+    "status": "not_authorized",
+    "accessed": false
+  },
+  "low_snr": {
+    "status": "not_authorized"
+  },
+  "conclusion": {
+    "D1_beats_D0": false,
+    "D3_beats_D0": false,
+    "stop_DGCR_extension": true,
+    "reason": "all eta settings below D0 Macro-F1; no dose-response; energy decreases monotonically with eta"
+  },
+  "protected": {
+    "V5_V6_V7_modified": false,
+    "V3_modified": false,
+    "dataset_modified": false,
+    "web_modified": false
+  }
+}

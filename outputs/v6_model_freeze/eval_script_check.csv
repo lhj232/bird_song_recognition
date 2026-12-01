@@ -1,0 +1,34 @@
+﻿script,requirement,found
+final_evaluation/01_unified_eval.py,torchaudio_load(原始OGG解码),False
+final_evaluation/01_unified_eval.py,32000Hz,True
+final_evaluation/01_unified_eval.py,5s=160000 samples,False
+final_evaluation/01_unified_eval.py,NW=5 窗口,True
+final_evaluation/01_unified_eval.py,五窗口偏移 round(k(L-n)/4),False
+final_evaluation/01_unified_eval.py,softmax 概率平均,True
+final_evaluation/01_unified_eval.py,eval 模式,False
+final_evaluation/01_unified_eval.py,no_grad,False
+final_evaluation/01_unified_eval.py,指标函数(与验证集同源),True
+final_evaluation/01_unified_eval.py,录音级 bootstrap,True
+final_evaluation/01_unified_eval.py,SpecAugment 关闭,True
+scripts/v5/run_fa2_eval.py,torchaudio_load(原始OGG解码),True
+scripts/v5/run_fa2_eval.py,32000Hz,False
+scripts/v5/run_fa2_eval.py,5s=160000 samples,False
+scripts/v5/run_fa2_eval.py,NW=5 窗口,True
+scripts/v5/run_fa2_eval.py,五窗口偏移 round(k(L-n)/4),True
+scripts/v5/run_fa2_eval.py,softmax 概率平均,True
+scripts/v5/run_fa2_eval.py,eval 模式,True
+scripts/v5/run_fa2_eval.py,no_grad,True
+scripts/v5/run_fa2_eval.py,指标函数(与验证集同源),True
+scripts/v5/run_fa2_eval.py,录音级 bootstrap,False
+scripts/v5/run_fa2_eval.py,SpecAugment 关闭,True
+scripts/v5/run_raw_pipeline_eval.py,torchaudio_load(原始OGG解码),True
+scripts/v5/run_raw_pipeline_eval.py,32000Hz,False
+scripts/v5/run_raw_pipeline_eval.py,5s=160000 samples,False
+scripts/v5/run_raw_pipeline_eval.py,NW=5 窗口,True
+scripts/v5/run_raw_pipeline_eval.py,五窗口偏移 round(k(L-n)/4),True
+scripts/v5/run_raw_pipeline_eval.py,softmax 概率平均,True
+scripts/v5/run_raw_pipeline_eval.py,eval 模式,True
+scripts/v5/run_raw_pipeline_eval.py,no_grad,True
+scripts/v5/run_raw_pipeline_eval.py,指标函数(与验证集同源),True
+scripts/v5/run_raw_pipeline_eval.py,录音级 bootstrap,False
+scripts/v5/run_raw_pipeline_eval.py,SpecAugment 关闭,True

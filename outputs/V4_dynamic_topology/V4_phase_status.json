@@ -1,0 +1,43 @@
+{
+  "stage": "V4 DGCR Phase 0-3",
+  "phase0_audit": "completed",
+  "phase1_modules": "completed",
+  "phase2_unit_tests": {
+    "status": "passed",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0
+  },
+  "phase3_pilot": {
+    "status": "completed",
+    "runs": [
+      "A_s42",
+      "C_s42"
+    ],
+    "test_evaluated": false
+  },
+  "formal_ablation": {
+    "status": "not_started",
+    "reason": "not authorized"
+  },
+  "test_evaluation": {
+    "status": "not_started",
+    "reason": "not authorized"
+  },
+  "low_snr": {
+    "status": "not_started",
+    "reason": "not authorized"
+  },
+  "protected": {
+    "V5_V6_V7_modified": false,
+    "V3_modified": false,
+    "dataset_modified": false,
+    "web_modified": false
+  },
+  "key_result": {
+    "A_val_f1": 0.38338457838915574,
+    "C_val_f1": 0.3709936061385775,
+    "delta_pp": -1.2390972250578225,
+    "conclusion": "C worse than A on single seed pilot; no evidence DGCR effective; do not start formal"
+  }
+}

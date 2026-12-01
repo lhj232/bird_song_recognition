@@ -1,0 +1,70 @@
+{
+  "formal_runs": {
+    "n": 9,
+    "ok": 9,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "test_flags": [
+      false
+    ]
+  },
+  "B_preserved": true,
+  "freeze": {
+    "C_s42": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 42,
+      "best_epoch": 25
+    },
+    "C_s43": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 43,
+      "best_epoch": 24
+    },
+    "C_s44": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 44,
+      "best_epoch": 25
+    }
+  },
+  "code_match": {
+    "research\\V3_mCAF\\models\\sinkhorn.py": true,
+    "research\\V3_mCAF\\models\\mcaf.py": true,
+    "research\\V3_mCAF\\scripts\\train_v3.py": true,
+    "research\\V3_mCAF\\scripts\\eval_v3.py": true
+  },
+  "data_code_match": {
+    "mambabird/data/preprocessing/audio_cleaning.py": true,
+    "mambabird/data/preprocessing/label_parser.py": true,
+    "mambabird/data/datasets/birdclef_dataset.py": true,
+    "mambabird/v5/random_crop.py": true
+  },
+  "eval_code_match": {
+    "research/V3_mCAF/scripts/eval_test_v3.py": true,
+    "research/V3_mCAF/scripts/eval_v3.py": true
+  },
+  "split": {
+    "n_test": 2447,
+    "overlap_train": 0,
+    "overlap_val": 0,
+    "names_sha": "cbb6e0cdcbe9c43a137850c4297082720790a6594e460791390dc97e3537bab9",
+    "labels_sha": "0406eddcbff345dc04f214a7c4f26bd3a92550e0d4e474310ae54232cdd136a2",
+    "class_order_sha": "4649309f0c01c5e2a847c18e12bc5d85d7ee1d432908cd378bbf86c4109b9b04"
+  },
+  "split_match_freeze": true,
+  "csv_stats_consistent": true,
+  "post_freeze_changed_core_files": [],
+  "post_freeze_changed_count": 0,
+  "all_ok": true
+}
+ALL_OK True

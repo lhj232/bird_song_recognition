@@ -1,0 +1,22 @@
+{
+  "dir": "D:\\Projects\\MambaBird\\outputs\\v5_topo_permutations_s42",
+  "train": {
+    "path": "outputs\\v5_topo_permutations_s42\\train_perm.json",
+    "split": "train",
+    "n": 19567,
+    "sha1": "e785355af10ac206dbee516730b20391306b3ea5",
+    "n_self_map": 0,
+    "n_cross_split": 0,
+    "seed": 42
+  },
+  "val": {
+    "path": "outputs\\v5_topo_permutations_s42\\val_perm.json",
+    "split": "val",
+    "n": 2445,
+    "sha1": "32823d51e199615deef57fb720804cb903f217bf",
+    "n_self_map": 0,
+    "n_cross_split": 0,
+    "seed": 43
+  },
+  "note": "样本 i 使用 mapping[i] 的 PI；音频与标签仍取样本 i"
+}

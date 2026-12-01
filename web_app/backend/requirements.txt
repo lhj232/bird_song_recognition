@@ -1,0 +1,27 @@
+# ===== Web 框架 =====
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.5.0
+email-validator>=2.1.0
+
+# ===== 数据库(PostgreSQL + SQLAlchemy 2.0 async)=====
+sqlalchemy>=2.0.25
+asyncpg>=0.29.0
+
+# ===== 认证(JWT + bcrypt)=====
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+# passlib 1.7.4 与 bcrypt>=4.1 不兼容,必须固定
+bcrypt==4.0.1
+
+# ===== 音频 / 数值处理 =====
+numpy>=1.24.0
+scipy>=1.10.0
+librosa>=0.10.1
+soundfile>=0.12.1
+pandas>=2.0.0
+pyyaml>=6.0
+
+# ===== 注意 =====
+# torch / torchaudio / mamba-ssm 沿用现有 mamba 环境,不在此重装。

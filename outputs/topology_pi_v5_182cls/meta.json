@@ -1,0 +1,74 @@
+{
+  "variant": "db70",
+  "truncate_db": 70.0,
+  "complete": true,
+  "probe_n": 0,
+  "n_requested": 24459,
+  "n_ok": 24459,
+  "n_failed": 0,
+  "n_wave_cache_total": 24459,
+  "n_dims": 2,
+  "resolution": 32,
+  "dtype": "float16",
+  "crop": "head",
+  "sample_rate": 32000,
+  "clip_duration": 5.0,
+  "num_samples_per_clip": 160000,
+  "source_wave_cache": "D:\\Projects\\MambaBird\\outputs\\wave_cache_v5_182cls",
+  "source_wave_cache_fingerprint": "43d72228f49034ee9f2e255ea8cb96fb8142da79",
+  "topology_cfg": {
+    "persistent_homology": {
+      "max_homology_dim": 1,
+      "homology_dims": [
+        0,
+        1
+      ],
+      "max_points": 150,
+      "metric": "euclidean",
+      "normalize_input": true,
+      "clip_infinite": true
+    },
+    "representation": {
+      "type": "persistence_image",
+      "resolution": 32,
+      "sigma": 0.15,
+      "birth_min": -2.5,
+      "birth_max": 2.5,
+      "persistence_min": 0.0,
+      "persistence_max": 3.5,
+      "weight_type": "linear",
+      "normalize_image": true
+    },
+    "topology_encoder": {
+      "embed_dim": 128,
+      "hidden_channels": [
+        32,
+        64
+      ],
+      "dropout_rate": 0.1
+    }
+  },
+  "frontend_cfg": {
+    "type": "logmel",
+    "n_mels": 128,
+    "n_fft": 1024,
+    "hop_length": 320,
+    "win_length": 1024,
+    "fmin": 0,
+    "fmax": 16000
+  },
+  "mean_frac_clipped": 0.11418949824195593,
+  "mean_bars": 251.9651253117462,
+  "sample_order_sha1": "44927da4430e89cfb9b2b340220d6f3b993bbe62",
+  "sample_order_note": "sha1(按 filename 字典序拼接的成功样本名)；index.json 的行号与该顺序一致",
+  "pi_value_range_sample": [
+    0.0,
+    1.0
+  ],
+  "wall_seconds": 175.7,
+  "workers": 6,
+  "integrity": {
+    "checked_rows": 256,
+    "problems": []
+  }
+}

@@ -1,0 +1,16 @@
+﻿demo,true,model,top1,conf,windows,ms
+demo1_rorpar.ogg,rorpar,v5_m0_specaug,rorpar,0.9902,3,263.8
+demo1_rorpar.ogg,rorpar,v5_fa2_lnrf,rorpar,0.991,3,86.8
+demo1_rorpar.ogg,rorpar,v6_fa2_randomcrop,rorpar,0.9954,3,12.2
+demo1_rorpar.ogg,rorpar,perch_mlp_s42,rorpar,0.9707,3,136.8
+demo1_rorpar.ogg,rorpar,perch_fusion_s42,rorpar,0.9497,3,131.7
+demo2_comsan.ogg,comsan,v5_m0_specaug,comsan,0.9985,2,21.4
+demo2_comsan.ogg,comsan,v5_fa2_lnrf,comsan,0.9991,2,9.2
+demo2_comsan.ogg,comsan,v6_fa2_randomcrop,comsan,0.9928,2,10.1
+demo2_comsan.ogg,comsan,perch_mlp_s42,comsan,0.9538,2,73.1
+demo2_comsan.ogg,comsan,perch_fusion_s42,comsan,0.9421,2,86.6
+demo3_woosan.ogg,woosan,v5_m0_specaug,woosan,0.9871,2,29.3
+demo3_woosan.ogg,woosan,v5_fa2_lnrf,woosan,0.9863,2,8.9
+demo3_woosan.ogg,woosan,v6_fa2_randomcrop,woosan,0.9694,2,9.5
+demo3_woosan.ogg,woosan,perch_mlp_s42,woosan,0.9745,2,71.5
+demo3_woosan.ogg,woosan,perch_fusion_s42,woosan,0.9762,2,84.1

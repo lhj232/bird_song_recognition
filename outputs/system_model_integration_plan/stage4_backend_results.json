@@ -1,0 +1,317 @@
+{
+  "A_single_models": {
+    "v5_m0_specaug": {
+      "status": 200,
+      "num_windows": 7,
+      "windows_len": 7,
+      "times": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          5.0,
+          10.0
+        ],
+        [
+          7.5,
+          12.5
+        ],
+        [
+          10.0,
+          15.0
+        ],
+        [
+          12.5,
+          17.5
+        ],
+        [
+          15.0,
+          20.0
+        ]
+      ],
+      "window_top5_len": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "probs_len": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99999,
+      "top1": "eurcoo",
+      "wall_ms": 374.4,
+      "windows_ok": true
+    },
+    "v5_fa2_lnrf": {
+      "status": 200,
+      "num_windows": 7,
+      "windows_len": 7,
+      "times": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          5.0,
+          10.0
+        ],
+        [
+          7.5,
+          12.5
+        ],
+        [
+          10.0,
+          15.0
+        ],
+        [
+          12.5,
+          17.5
+        ],
+        [
+          15.0,
+          20.0
+        ]
+      ],
+      "window_top5_len": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "probs_len": 182,
+      "probs_finite": true,
+      "probs_sum": 1.00005,
+      "top1": "grnwar1",
+      "wall_ms": 187.6,
+      "windows_ok": true
+    },
+    "v6_fa2_randomcrop": {
+      "status": 200,
+      "num_windows": 7,
+      "windows_len": 7,
+      "times": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          5.0,
+          10.0
+        ],
+        [
+          7.5,
+          12.5
+        ],
+        [
+          10.0,
+          15.0
+        ],
+        [
+          12.5,
+          17.5
+        ],
+        [
+          15.0,
+          20.0
+        ]
+      ],
+      "window_top5_len": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "probs_len": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99998,
+      "top1": "labcro1",
+      "wall_ms": 96.2,
+      "windows_ok": true
+    },
+    "perch_mlp_s42": {
+      "status": 200,
+      "num_windows": 7,
+      "windows_len": 7,
+      "times": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          5.0,
+          10.0
+        ],
+        [
+          7.5,
+          12.5
+        ],
+        [
+          10.0,
+          15.0
+        ],
+        [
+          12.5,
+          17.5
+        ],
+        [
+          15.0,
+          20.0
+        ]
+      ],
+      "window_top5_len": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "probs_len": 182,
+      "probs_finite": true,
+      "probs_sum": 1.00002,
+      "top1": "crseag1",
+      "wall_ms": 823.7,
+      "windows_ok": true
+    },
+    "perch_fusion_s42": {
+      "status": 200,
+      "num_windows": 7,
+      "windows_len": 7,
+      "times": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          2.5,
+          7.5
+        ],
+        [
+          5.0,
+          10.0
+        ],
+        [
+          7.5,
+          12.5
+        ],
+        [
+          10.0,
+          15.0
+        ],
+        [
+          12.5,
+          17.5
+        ],
+        [
+          15.0,
+          20.0
+        ]
+      ],
+      "window_top5_len": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "probs_len": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99995,
+      "top1": "crseag1",
+      "wall_ms": 410.6,
+      "windows_ok": true
+    }
+  },
+  "B_time_consistency": {
+    "v5_m0_specaug": true,
+    "v5_fa2_lnrf": true,
+    "v6_fa2_randomcrop": true,
+    "perch_mlp_s42": true,
+    "perch_fusion_s42": true
+  },
+  "C_combos": {
+    "M0+B42": {
+      "status": 200,
+      "n": 2,
+      "saved": false,
+      "ok": 2,
+      "each_has_windows": true,
+      "same_times": true
+    },
+    "B42+Perch": {
+      "status": 200,
+      "n": 2,
+      "saved": false,
+      "ok": 2,
+      "each_has_windows": true,
+      "same_times": true
+    },
+    "Perch+Fusion": {
+      "status": 200,
+      "n": 2,
+      "saved": false,
+      "ok": 2,
+      "each_has_windows": true,
+      "same_times": true
+    },
+    "M0+A42+B42": {
+      "status": 200,
+      "n": 3,
+      "saved": false,
+      "ok": 3,
+      "each_has_windows": true,
+      "same_times": true
+    },
+    "ALL5": {
+      "status": 200,
+      "n": 5,
+      "saved": false,
+      "ok": 5,
+      "each_has_windows": true,
+      "same_times": true
+    }
+  },
+  "D_unknown_in_combo": {
+    "status": 400,
+    "detail": "未知模型:not_exist"
+  },
+  "E_user_compare": {
+    "status": 200,
+    "saved": false,
+    "record_id": null
+  },
+  "E_admin_compare": {
+    "status": 200,
+    "saved": true,
+    "record_id": 58
+  }
+}

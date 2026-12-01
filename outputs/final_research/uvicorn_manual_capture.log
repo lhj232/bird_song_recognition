@@ -1,0 +1,124 @@
+2026-11-30 15:09:24,789 WARNING [backend.auth] JWT_SECRET_KEY 使用的是默认值,仅限本地开发。请设置环境变量 JWT_SECRET_KEY。
+2026-11-30 15:09:25,000 INFO [mambabird] 注册路由:auth
+D:\python_soft\miniconda\envs\mamba\lib\site-packages\pydantic\_internal\_fields.py:160: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+2026-11-30 15:09:25,042 INFO [mambabird] 注册路由:recognition
+2026-11-30 15:09:25,044 INFO [mambabird] 注册路由:stats
+2026-11-30 15:09:25,052 INFO [mambabird] 注册路由:species
+2026-11-30 15:09:25,060 INFO [mambabird] 注册路由:devices
+2026-11-30 15:09:25,065 INFO [mambabird] 注册路由(自动发现):audio
+2026-11-30 15:09:27,076 INFO [mambabird] 注册路由(自动发现):audio_features_api
+2026-11-30 15:09:27,078 INFO [backend.routers.audio_formats] [audio_formats] 已为 load_audio 增加格式相关错误提示
+2026-11-30 15:09:27,078 INFO [backend.routers.audio_formats] [audio_formats] 已启用音频格式: ['.flac', '.mp3', '.oga', '.ogg', '.wav'] | 探测={'libsndfile': '1.2.0', 'ogg': True, 'mp3': True, 'flac': True, 'wav': True, 'm4a': False, 'aac': False, 'opus': False}
+2026-11-30 15:09:27,079 INFO [mambabird] 注册路由(自动发现):audio_formats
+2026-11-30 15:09:27,084 INFO [mambabird] 注册路由(自动发现):audio_windows_api
+2026-11-30 15:09:27,091 INFO [mambabird] 注册路由(自动发现):bird_audio
+2026-11-30 15:09:27,095 INFO [mambabird] 注册路由(自动发现):model_features_api
+2026-11-30 15:09:27,098 INFO [mambabird] 注册路由(自动发现):models_meta
+2026-11-30 15:09:27,102 INFO [mambabird] 注册路由(自动发现):system
+2026-11-30 15:09:27,104 INFO [mambabird] 注册路由(自动发现):wabad
+INFO:     Started server process [9804]
+INFO:     Waiting for application startup.
+2026-11-30 15:09:27,106 INFO [mambabird] 连接数据库并建表:localhost:5432/mambabird
+2026-11-30 15:09:31,204 INFO [mambabird] 模型加载:调用 model_service.load_all()
+2026-11-30 15:09:31,204 INFO [mambabird]   模型 v5_fa2_lnrf        loaded=True device=cuda 
+2026-11-30 15:09:31,204 INFO [mambabird]   模型 v5_m0_specaug      loaded=True device=cuda 
+2026-11-30 15:09:31,204 INFO [mambabird]   模型 v6_fa2_randomcrop  loaded=True device=cuda 
+2026-11-30 15:09:31,204 INFO [mambabird]   模型 perch_mlp_s42      loaded=True device=lazy 
+2026-11-30 15:09:31,204 INFO [mambabird]   模型 perch_fusion_s42   loaded=True device=lazy 
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52393 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54222 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54222 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52351 - "OPTIONS /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52351 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52351 - "OPTIONS /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52351 - "OPTIONS /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65511 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52351 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62689 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62689 - "OPTIONS /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51182 - "OPTIONS /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62689 - "GET /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51182 - "GET /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62507 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51182 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51182 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62689 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63357 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63357 - "GET /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54419 - "GET /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59422 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54419 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54419 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63357 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62569 - "OPTIONS /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62569 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62569 - "OPTIONS /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62569 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "OPTIONS /api/audio/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59144 - "POST /api/audio/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /api/audio/analyze HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:64887 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64887 - "GET /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50342 - "GET /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61539 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50342 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50342 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64887 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64727 - "OPTIONS /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64727 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64727 - "GET /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "GET /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56512 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56512 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "OPTIONS /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64727 - "OPTIONS /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64727 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64521 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63901 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63901 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "POST /api/audio/analyze HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55051 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55051 - "OPTIONS /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "OPTIONS /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55051 - "GET /api/stats/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/stats/charts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60096 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50764 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55051 - "GET /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57851 - "OPTIONS /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57851 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57851 - "OPTIONS /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57851 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "OPTIONS /api/audio/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/recognition/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "POST /api/audio/analyze HTTP/1.1" 400 Bad Request

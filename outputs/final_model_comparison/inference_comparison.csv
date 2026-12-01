@@ -1,0 +1,6 @@
+﻿model,params,ckpt_mb,encoder_ms,head_ms,per_window_ms_total,five_window_ms_total,peak_mem_mb,device,source,note,hardware_class,comparable_across_models
+FA2-A42(head),507248,6.12,,1.93,1.93,9.7,141.4,"GPU RTX 4060, batch=1",v6_model_freeze/deployment_bench.json,含前端 LogMel；不含音频解码,GPU,no（硬件/预处理不同，仅可看数量级）
+FA2-B42,507248,6.12,,1.93,1.93,9.7,141.4,"GPU RTX 4060, batch=1",同上,与 A42 同结构，共用基准,GPU,no（硬件/预处理不同，仅可看数量级）
+FA2-B-ensemble(3),1521744,18.35,,5.99,5.99,30.0,145.8,"GPU RTX 4060, batch=1",v6_model_freeze/deployment_bench.json,3 模型串行,GPU,no（硬件/预处理不同，仅可看数量级）
+Perch-MLP,883382,3.37,37.8,0.161,38.0,189.8,未记录,编码器 CPU(ONNX) + head GPU（另测 head CPU 0.243 ms）,perch_smoke_test.json（编码器）+ 本次实测（head）,编码器依赖 ONNX Runtime；不含音频解码（冒烟测试解码均值 301.5 ms）,GPU+CPU 混合,no（硬件/预处理不同，仅可看数量级）
+Mamba+Perch Fusion,984872,1.83,39.7,0.251,40.0,199.9,未记录,编码器 CPU(ONNX) + Mamba/head GPU,分项相加（编码器冒烟 + FA2 Mamba 基准 + head 实测）,非端到端实测；Mamba 分支复用 FA2 单窗口基准,GPU+CPU 混合,no（硬件/预处理不同，仅可看数量级）

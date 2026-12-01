@@ -1,0 +1,124 @@
+﻿frontend.mel_spectrogram.spectrogram.window	(1024,)	torch.float32
+frontend.mel_spectrogram.mel_scale.fb	(513, 128)	torch.float32
+backbone.resnet.conv1.weight	(64, 1, 7, 7)	torch.float32
+backbone.resnet.bn1.weight	(64,)	torch.float32
+backbone.resnet.bn1.bias	(64,)	torch.float32
+backbone.resnet.bn1.running_mean	(64,)	torch.float32
+backbone.resnet.bn1.running_var	(64,)	torch.float32
+backbone.resnet.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer1.0.conv1.weight	(64, 64, 3, 3)	torch.float32
+backbone.resnet.layer1.0.bn1.weight	(64,)	torch.float32
+backbone.resnet.layer1.0.bn1.bias	(64,)	torch.float32
+backbone.resnet.layer1.0.bn1.running_mean	(64,)	torch.float32
+backbone.resnet.layer1.0.bn1.running_var	(64,)	torch.float32
+backbone.resnet.layer1.0.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer1.0.conv2.weight	(64, 64, 3, 3)	torch.float32
+backbone.resnet.layer1.0.bn2.weight	(64,)	torch.float32
+backbone.resnet.layer1.0.bn2.bias	(64,)	torch.float32
+backbone.resnet.layer1.0.bn2.running_mean	(64,)	torch.float32
+backbone.resnet.layer1.0.bn2.running_var	(64,)	torch.float32
+backbone.resnet.layer1.0.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer1.1.conv1.weight	(64, 64, 3, 3)	torch.float32
+backbone.resnet.layer1.1.bn1.weight	(64,)	torch.float32
+backbone.resnet.layer1.1.bn1.bias	(64,)	torch.float32
+backbone.resnet.layer1.1.bn1.running_mean	(64,)	torch.float32
+backbone.resnet.layer1.1.bn1.running_var	(64,)	torch.float32
+backbone.resnet.layer1.1.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer1.1.conv2.weight	(64, 64, 3, 3)	torch.float32
+backbone.resnet.layer1.1.bn2.weight	(64,)	torch.float32
+backbone.resnet.layer1.1.bn2.bias	(64,)	torch.float32
+backbone.resnet.layer1.1.bn2.running_mean	(64,)	torch.float32
+backbone.resnet.layer1.1.bn2.running_var	(64,)	torch.float32
+backbone.resnet.layer1.1.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer2.0.conv1.weight	(128, 64, 3, 3)	torch.float32
+backbone.resnet.layer2.0.bn1.weight	(128,)	torch.float32
+backbone.resnet.layer2.0.bn1.bias	(128,)	torch.float32
+backbone.resnet.layer2.0.bn1.running_mean	(128,)	torch.float32
+backbone.resnet.layer2.0.bn1.running_var	(128,)	torch.float32
+backbone.resnet.layer2.0.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer2.0.conv2.weight	(128, 128, 3, 3)	torch.float32
+backbone.resnet.layer2.0.bn2.weight	(128,)	torch.float32
+backbone.resnet.layer2.0.bn2.bias	(128,)	torch.float32
+backbone.resnet.layer2.0.bn2.running_mean	(128,)	torch.float32
+backbone.resnet.layer2.0.bn2.running_var	(128,)	torch.float32
+backbone.resnet.layer2.0.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer2.0.downsample.0.weight	(128, 64, 1, 1)	torch.float32
+backbone.resnet.layer2.0.downsample.1.weight	(128,)	torch.float32
+backbone.resnet.layer2.0.downsample.1.bias	(128,)	torch.float32
+backbone.resnet.layer2.0.downsample.1.running_mean	(128,)	torch.float32
+backbone.resnet.layer2.0.downsample.1.running_var	(128,)	torch.float32
+backbone.resnet.layer2.0.downsample.1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer2.1.conv1.weight	(128, 128, 3, 3)	torch.float32
+backbone.resnet.layer2.1.bn1.weight	(128,)	torch.float32
+backbone.resnet.layer2.1.bn1.bias	(128,)	torch.float32
+backbone.resnet.layer2.1.bn1.running_mean	(128,)	torch.float32
+backbone.resnet.layer2.1.bn1.running_var	(128,)	torch.float32
+backbone.resnet.layer2.1.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer2.1.conv2.weight	(128, 128, 3, 3)	torch.float32
+backbone.resnet.layer2.1.bn2.weight	(128,)	torch.float32
+backbone.resnet.layer2.1.bn2.bias	(128,)	torch.float32
+backbone.resnet.layer2.1.bn2.running_mean	(128,)	torch.float32
+backbone.resnet.layer2.1.bn2.running_var	(128,)	torch.float32
+backbone.resnet.layer2.1.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer3.0.conv1.weight	(256, 128, 3, 3)	torch.float32
+backbone.resnet.layer3.0.bn1.weight	(256,)	torch.float32
+backbone.resnet.layer3.0.bn1.bias	(256,)	torch.float32
+backbone.resnet.layer3.0.bn1.running_mean	(256,)	torch.float32
+backbone.resnet.layer3.0.bn1.running_var	(256,)	torch.float32
+backbone.resnet.layer3.0.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer3.0.conv2.weight	(256, 256, 3, 3)	torch.float32
+backbone.resnet.layer3.0.bn2.weight	(256,)	torch.float32
+backbone.resnet.layer3.0.bn2.bias	(256,)	torch.float32
+backbone.resnet.layer3.0.bn2.running_mean	(256,)	torch.float32
+backbone.resnet.layer3.0.bn2.running_var	(256,)	torch.float32
+backbone.resnet.layer3.0.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer3.0.downsample.0.weight	(256, 128, 1, 1)	torch.float32
+backbone.resnet.layer3.0.downsample.1.weight	(256,)	torch.float32
+backbone.resnet.layer3.0.downsample.1.bias	(256,)	torch.float32
+backbone.resnet.layer3.0.downsample.1.running_mean	(256,)	torch.float32
+backbone.resnet.layer3.0.downsample.1.running_var	(256,)	torch.float32
+backbone.resnet.layer3.0.downsample.1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer3.1.conv1.weight	(256, 256, 3, 3)	torch.float32
+backbone.resnet.layer3.1.bn1.weight	(256,)	torch.float32
+backbone.resnet.layer3.1.bn1.bias	(256,)	torch.float32
+backbone.resnet.layer3.1.bn1.running_mean	(256,)	torch.float32
+backbone.resnet.layer3.1.bn1.running_var	(256,)	torch.float32
+backbone.resnet.layer3.1.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer3.1.conv2.weight	(256, 256, 3, 3)	torch.float32
+backbone.resnet.layer3.1.bn2.weight	(256,)	torch.float32
+backbone.resnet.layer3.1.bn2.bias	(256,)	torch.float32
+backbone.resnet.layer3.1.bn2.running_mean	(256,)	torch.float32
+backbone.resnet.layer3.1.bn2.running_var	(256,)	torch.float32
+backbone.resnet.layer3.1.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer4.0.conv1.weight	(512, 256, 3, 3)	torch.float32
+backbone.resnet.layer4.0.bn1.weight	(512,)	torch.float32
+backbone.resnet.layer4.0.bn1.bias	(512,)	torch.float32
+backbone.resnet.layer4.0.bn1.running_mean	(512,)	torch.float32
+backbone.resnet.layer4.0.bn1.running_var	(512,)	torch.float32
+backbone.resnet.layer4.0.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer4.0.conv2.weight	(512, 512, 3, 3)	torch.float32
+backbone.resnet.layer4.0.bn2.weight	(512,)	torch.float32
+backbone.resnet.layer4.0.bn2.bias	(512,)	torch.float32
+backbone.resnet.layer4.0.bn2.running_mean	(512,)	torch.float32
+backbone.resnet.layer4.0.bn2.running_var	(512,)	torch.float32
+backbone.resnet.layer4.0.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.layer4.0.downsample.0.weight	(512, 256, 1, 1)	torch.float32
+backbone.resnet.layer4.0.downsample.1.weight	(512,)	torch.float32
+backbone.resnet.layer4.0.downsample.1.bias	(512,)	torch.float32
+backbone.resnet.layer4.0.downsample.1.running_mean	(512,)	torch.float32
+backbone.resnet.layer4.0.downsample.1.running_var	(512,)	torch.float32
+backbone.resnet.layer4.0.downsample.1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer4.1.conv1.weight	(512, 512, 3, 3)	torch.float32
+backbone.resnet.layer4.1.bn1.weight	(512,)	torch.float32
+backbone.resnet.layer4.1.bn1.bias	(512,)	torch.float32
+backbone.resnet.layer4.1.bn1.running_mean	(512,)	torch.float32
+backbone.resnet.layer4.1.bn1.running_var	(512,)	torch.float32
+backbone.resnet.layer4.1.bn1.num_batches_tracked	()	torch.int64
+backbone.resnet.layer4.1.conv2.weight	(512, 512, 3, 3)	torch.float32
+backbone.resnet.layer4.1.bn2.weight	(512,)	torch.float32
+backbone.resnet.layer4.1.bn2.bias	(512,)	torch.float32
+backbone.resnet.layer4.1.bn2.running_mean	(512,)	torch.float32
+backbone.resnet.layer4.1.bn2.running_var	(512,)	torch.float32
+backbone.resnet.layer4.1.bn2.num_batches_tracked	()	torch.int64
+backbone.resnet.fc.weight	(182, 512)	torch.float32
+backbone.resnet.fc.bias	(182,)	torch.float32

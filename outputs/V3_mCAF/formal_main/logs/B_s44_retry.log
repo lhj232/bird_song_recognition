@@ -1,0 +1,2 @@
+[优化器自检] AdamW 覆盖 51/51 个参数张量；缺失 0；param_groups=[51]
+参数量: {'total': 572854, 'trainable': 572854, 'group:frontend': 65664, 'group:backbone': 507190}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin:0; width:1600px; height:980px; font-family:'Microsoft YaHei',sans-serif;
+       background:#ffffff; color:#22332b; }
+.title { display:none; text-align:center;
+         font-size:26px; font-weight:700; color:#1f4d3a; letter-spacing:1px; }
+.sub { display:none; text-align:center;
+       font-size:14px; color:#7a8b83; }
+.box { position:absolute; border:1.5px solid #2f8062; border-radius:12px; background:#eef6f1;
+       display:flex; flex-direction:column; align-items:center; justify-content:center;
+       text-align:center; padding:10px 14px; font-size:22px; line-height:1.45; }
+.box.blue { border-color:#2f6f9f; background:#eef4fa; }
+.box.orange { border-color:#c97a2b; background:#fdf4e8; }
+.box.gray { border-color:#9aa8a0; background:#f4f7f5; }
+.box.dark { border-color:#1f4d3a; background:#1f4d3a; color:#ffffff; }
+.box .t { font-weight:700; font-size:24px; }
+.box .d { font-size:18px; color:#5c6b63; margin-top:4px; }
+.box.dark .d { color:#d8e8df; }
+.chip { position:absolute; border:1.2px solid #2f8062; border-radius:10px; background:#ffffff;
+        display:flex; align-items:center; justify-content:center; text-align:center;
+        font-size:19px; font-weight:600; color:#1f4d3a; padding:6px 8px; line-height:1.35; }
+.lbl { position:absolute; font-size:17px; color:#7a8b83; }
+svg { position:absolute; left:0; top:0; width:1600px; height:980px; pointer-events:none; }
+</style></head>
+<body><div class="title">图4　音频识别处理流程</div><div class="sub">从上传到结果输出，五模型共享同一套窗口边界</div><div class="box" style="left:70px; top:120px; width:300px; height:100px;"><div class="t">上传音频</div><div class="d">WAV / MP3 / FLAC / OGG</div></div><div class="box" style="left:70px; top:260px; width:300px; height:100px;"><div class="t">解码为单声道</div><div class="d">float32</div></div><div class="box" style="left:70px; top:400px; width:300px; height:100px;"><div class="t">重采样 32 kHz</div><div class="d">polyphase</div></div><div class="box" style="left:70px; top:540px; width:300px; height:100px;"><div class="t">滑窗切分</div><div class="d">5 s 窗 / 2.5 s 步长</div></div><div class="box" style="left:70px; top:680px; width:300px; height:100px;"><div class="t">逐窗推理</div><div class="d">五模型可选</div></div><div class="box blue" style="left:470px; top:400px; width:300px; height:110px;"><div class="t">模型专属预处理</div><div class="d">Mamba 系：模型内 Log-Mel<br>Perch：原始波形 → ONNX</div></div><div class="box" style="left:470px; top:560px; width:300px; height:90px;"><div class="t">182 类 softmax</div><div class="d">排序分数，非校准概率</div></div><div class="box" style="left:880px; top:320px; width:420px; height:100px;"><div class="t">分段结果</div><div class="d">每窗起止时间 + 该窗 Top-5</div></div><div class="box" style="left:880px; top:460px; width:420px; height:100px;"><div class="t">整段结果</div><div class="d">各窗概率取平均 → Top-5</div></div><div class="box orange" style="left:880px; top:620px; width:420px; height:100px;"><div class="t">展示与保存</div><div class="d">结果页展示；单模型记录入库</div></div><svg><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5f7a6c"/></marker></defs><line x1="220" y1="220" x2="220" y2="260" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="220" y1="360" x2="220" y2="400" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="220" y1="500" x2="220" y2="540" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="220" y1="640" x2="220" y2="680" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="370" y1="450" x2="468" y2="450" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="620" y1="510" x2="620" y2="558" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="770" y1="585" x2="878" y2="370" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="770" y1="590" x2="878" y2="510" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="1090" y1="560" x2="1090" y2="618" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/></svg></body></html>

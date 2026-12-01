@@ -1,0 +1,4 @@
+﻿xc_id,filename,label,scientific_name,train_side_file,labels_in_group,pairwise_env_corr,in_quarantine_csv,duration_s,sha256
+447036,houcro1/XC447036.ogg,houcro1,Corvus splendens,labcro1/XC447036.ogg,houcro1/labcro1,0.99997,True,12.48,2d31751a6c80c25a0408584f4dc9599e373afc5086db185afec3eac19a5efa40
+306398,rewbul/XC306398.ogg,rewbul,Pycnonotus jocosus,bkcbul1/XC306398.ogg,bkcbul1/rewbul,0.99985,True,10.272,09bf720bd0f65156d6765f840cabedc244bd2069a5f541f43d3582efc0824bec
+581045,wemhar1/XC581045.ogg,wemhar1,Circus aeruginosus,comsan/XC581045.ogg,comsan/wemhar1,0.99995,True,18.39,8b8fd595d207d49fde330b84fa0eb2af97c753efd553725ebdf5e3215ecfc7e7

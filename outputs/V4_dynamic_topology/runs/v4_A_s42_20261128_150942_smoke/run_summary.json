@@ -1,0 +1,15 @@
+{
+  "arm": "A",
+  "seed": 42,
+  "epochs": 2,
+  "batch": 8,
+  "n_train": 200,
+  "n_val": 100,
+  "params": 507190,
+  "best_epoch": 0,
+  "best_val_f1": 0.0012885665059578103,
+  "train_seconds": 6.397247076034546,
+  "peak_mem_MB": 134.99365234375,
+  "test_evaluated": false,
+  "graph_diag": null
+}

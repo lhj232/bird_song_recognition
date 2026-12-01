@@ -1,0 +1,59 @@
+{
+  "weights": [
+    {
+      "artifact": "FA2-A42",
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "size_mb": 6.12
+    },
+    {
+      "artifact": "FA2-B42",
+      "sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+      "size_mb": 6.12
+    },
+    {
+      "artifact": "M0",
+      "sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575",
+      "size_mb": 6.11
+    },
+    {
+      "artifact": "perch_mlp_s42",
+      "sha256": "7b3ebf600d89c71cc3db5ce58f7b5b40a5af08ae37118e682dd8dc81e60da9b4",
+      "size_mb": 3.37
+    },
+    {
+      "artifact": "perch_fusion_s42",
+      "sha256": "651f415796d759f20cd75159bb1ca2c6069e4af0a79c44d7621eb2e6a736c495",
+      "size_mb": 1.83
+    },
+    {
+      "artifact": "perch_onnx",
+      "sha256": "26ec3494adc6aa693824f5cd08535f038d2cd390921da2515988d9794517ed4d",
+      "size_mb": 43.03
+    }
+  ],
+  "tables": [
+    "bird_audio",
+    "bird_species",
+    "devices",
+    "recognition_records",
+    "segments",
+    "users"
+  ],
+  "row_counts": {
+    "bird_audio": 185,
+    "bird_species": 182,
+    "devices": 3,
+    "recognition_records": 45,
+    "segments": 470,
+    "users": 4
+  },
+  "column_counts": {
+    "bird_audio": 8,
+    "bird_species": 14,
+    "devices": 9,
+    "recognition_records": 28,
+    "segments": 9,
+    "users": 7
+  },
+  "models_py_mtime": "1795533318.3891108"
+}

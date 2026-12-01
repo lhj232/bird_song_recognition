@@ -1,0 +1,610 @@
+{
+  "version": "v2",
+  "frozen_at": "2026-11-25",
+  "dataset": {
+    "name": "WABAD",
+    "zenodo": "15629388",
+    "license": "CC BY 4.0",
+    "sites": [
+      "DONG",
+      "PITI",
+      "POZO"
+    ]
+  },
+  "protocol": {
+    "n_windows": 1548,
+    "n_recordings": 129,
+    "n_species": 30,
+    "windows_by_site": {
+      "DONG": 708,
+      "PITI": 360,
+      "POZO": 480
+    },
+    "label_rule_main": "strict: overlap_seconds >= 0.5",
+    "label_rule_sensitivity": "OR: overlap>=0.5s or overlap_ratio>=0.5",
+    "positive_windows": {
+      "strict": 815,
+      "or": 955
+    },
+    "multilabel_windows": {
+      "strict": 195,
+      "or": 254
+    },
+    "bootstrap": {
+      "unit": "recording",
+      "windows_per_cluster": 12,
+      "n_boot_key": 5000,
+      "n_boot_extra": 1000,
+      "ci_methods": [
+        "percentile",
+        "BCa"
+      ]
+    },
+    "sampling_rates": {
+      "DONG": 48000,
+      "PITI": 16000,
+      "POZO": 32000
+    }
+  },
+  "sites": [
+    {
+      "site": "DONG",
+      "windows": 708,
+      "recordings": 59,
+      "windows_per_recording": 12,
+      "species_valid": 15,
+      "species_ge5_pos": 14,
+      "models": {
+        "B42": {
+          "cmAP": 0.1588,
+          "AUROC": 0.6084
+        },
+        "A42": {
+          "cmAP": 0.1766,
+          "AUROC": 0.5959
+        },
+        "M0": {
+          "cmAP": 0.1458,
+          "AUROC": 0.5806
+        },
+        "perch_mlp_s42": {
+          "cmAP": 0.275,
+          "AUROC": 0.7049
+        },
+        "perch_fusion_s42": {
+          "cmAP": 0.285,
+          "AUROC": 0.7245
+        }
+      }
+    },
+    {
+      "site": "PITI",
+      "windows": 360,
+      "recordings": 30,
+      "windows_per_recording": 12,
+      "species_valid": 8,
+      "species_ge5_pos": 3,
+      "models": {
+        "B42": {
+          "cmAP": 0.3279,
+          "AUROC": 0.7074
+        },
+        "A42": {
+          "cmAP": 0.2825,
+          "AUROC": 0.78
+        },
+        "M0": {
+          "cmAP": 0.247,
+          "AUROC": 0.835
+        },
+        "perch_mlp_s42": {
+          "cmAP": 0.4018,
+          "AUROC": 0.7249
+        },
+        "perch_fusion_s42": {
+          "cmAP": 0.4012,
+          "AUROC": 0.7194
+        }
+      }
+    },
+    {
+      "site": "POZO",
+      "windows": 480,
+      "recordings": 40,
+      "windows_per_recording": 12,
+      "species_valid": 8,
+      "species_ge5_pos": 1,
+      "models": {
+        "B42": {
+          "cmAP": 0.1303,
+          "AUROC": 0.556
+        },
+        "A42": {
+          "cmAP": 0.1349,
+          "AUROC": 0.6113
+        },
+        "M0": {
+          "cmAP": 0.1305,
+          "AUROC": 0.6941
+        },
+        "perch_mlp_s42": {
+          "cmAP": 0.1188,
+          "AUROC": 0.624
+        },
+        "perch_fusion_s42": {
+          "cmAP": 0.0976,
+          "AUROC": 0.5859
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "site": "DONG",
+      "comparison": "perch_mlp_s42 - B42",
+      "delta": 0.1162,
+      "ci95_percentile": [
+        0.0696,
+        0.2059
+      ],
+      "ci95_bca": [
+        0.0353,
+        0.1691
+      ],
+      "p_delta_gt0": 1.0,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_fusion_s42 - B42",
+      "delta": 0.1262,
+      "ci95_percentile": [
+        0.0718,
+        0.2083
+      ],
+      "ci95_bca": [
+        0.0424,
+        0.1843
+      ],
+      "p_delta_gt0": 1.0,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "A42 - B42",
+      "delta": 0.0178,
+      "ci95_percentile": [
+        -0.0213,
+        0.0495
+      ],
+      "ci95_bca": [
+        -0.0086,
+        0.0738
+      ],
+      "p_delta_gt0": 0.7318,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "M0 - B42",
+      "delta": -0.013,
+      "ci95_percentile": [
+        -0.0375,
+        0.0167
+      ],
+      "ci95_bca": [
+        -0.043,
+        0.0116
+      ],
+      "p_delta_gt0": 0.1782,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_fusion_s42 - perch_mlp_s42",
+      "delta": 0.0101,
+      "ci95_percentile": [
+        -0.0211,
+        0.0262
+      ],
+      "ci95_bca": [
+        -0.0068,
+        0.0384
+      ],
+      "p_delta_gt0": 0.632,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "A42 - M0",
+      "delta": 0.0308,
+      "ci95_percentile": [
+        0.0033,
+        0.0488
+      ],
+      "ci95_bca": [
+        0.0154,
+        0.0733
+      ],
+      "p_delta_gt0": 0.991,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_mlp_s42 - B42",
+      "delta": 0.0739,
+      "ci95_percentile": [
+        0.031,
+        0.1397
+      ],
+      "ci95_bca": [
+        0.0252,
+        0.1269
+      ],
+      "p_delta_gt0": 0.9998,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_fusion_s42 - B42",
+      "delta": 0.0733,
+      "ci95_percentile": [
+        0.0214,
+        0.1395
+      ],
+      "ci95_bca": [
+        0.0206,
+        0.1385
+      ],
+      "p_delta_gt0": 0.9988,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "A42 - B42",
+      "delta": -0.0454,
+      "ci95_percentile": [
+        -0.1585,
+        0.1202
+      ],
+      "ci95_bca": [
+        -0.1623,
+        0.1043
+      ],
+      "p_delta_gt0": 0.3442,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "M0 - B42",
+      "delta": -0.0808,
+      "ci95_percentile": [
+        -0.1221,
+        -0.0063
+      ],
+      "ci95_bca": [
+        -0.1791,
+        -0.0412
+      ],
+      "p_delta_gt0": 0.0128,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_fusion_s42 - perch_mlp_s42",
+      "delta": -0.0006,
+      "ci95_percentile": [
+        -0.0211,
+        0.0103
+      ],
+      "ci95_bca": [
+        -0.0119,
+        0.0267
+      ],
+      "p_delta_gt0": 0.3366,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "A42 - M0",
+      "delta": 0.0355,
+      "ci95_percentile": [
+        -0.0864,
+        0.1753
+      ],
+      "ci95_bca": [
+        -0.0774,
+        0.1914
+      ],
+      "p_delta_gt0": 0.6054,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_mlp_s42 - B42",
+      "delta": -0.0115,
+      "ci95_percentile": [
+        -0.0872,
+        0.1388
+      ],
+      "ci95_bca": [
+        -0.2139,
+        0.0804
+      ],
+      "p_delta_gt0": 0.5384,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_fusion_s42 - B42",
+      "delta": -0.0327,
+      "ci95_percentile": [
+        -0.1023,
+        0.0899
+      ],
+      "ci95_bca": [
+        -0.1735,
+        0.0586
+      ],
+      "p_delta_gt0": 0.368,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "A42 - B42",
+      "delta": 0.0046,
+      "ci95_percentile": [
+        -0.0168,
+        0.0473
+      ],
+      "ci95_bca": [
+        -0.017,
+        0.0472
+      ],
+      "p_delta_gt0": 0.6848,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "M0 - B42",
+      "delta": 0.0002,
+      "ci95_percentile": [
+        -0.018,
+        0.0137
+      ],
+      "ci95_bca": [
+        -0.0149,
+        0.0173
+      ],
+      "p_delta_gt0": 0.4688,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_fusion_s42 - perch_mlp_s42",
+      "delta": -0.0211,
+      "ci95_percentile": [
+        -0.0772,
+        -0.0043
+      ],
+      "ci95_bca": [
+        -0.0471,
+        0.0091
+      ],
+      "p_delta_gt0": 0.0092,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "A42 - M0",
+      "delta": 0.0044,
+      "ci95_percentile": [
+        -0.0143,
+        0.0524
+      ],
+      "ci95_bca": [
+        -0.0156,
+        0.0465
+      ],
+      "p_delta_gt0": 0.679,
+      "n_boot": 5000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_mlp_s43 - B42",
+      "delta": 0.1142,
+      "ci95_percentile": [
+        0.0664,
+        0.1937
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_mlp_s44 - B42",
+      "delta": 0.1175,
+      "ci95_percentile": [
+        0.0667,
+        0.2011
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_fusion_s43 - B42",
+      "delta": 0.1342,
+      "ci95_percentile": [
+        0.079,
+        0.2175
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "DONG",
+      "comparison": "perch_fusion_s44 - B42",
+      "delta": 0.1034,
+      "ci95_percentile": [
+        0.0567,
+        0.186
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_mlp_s43 - B42",
+      "delta": 0.106,
+      "ci95_percentile": [
+        0.032,
+        0.2617
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_mlp_s44 - B42",
+      "delta": 0.1053,
+      "ci95_percentile": [
+        0.0272,
+        0.1807
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 0.999,
+      "n_boot": 1000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_fusion_s43 - B42",
+      "delta": 0.1046,
+      "ci95_percentile": [
+        0.0267,
+        0.2441
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "PITI",
+      "comparison": "perch_fusion_s44 - B42",
+      "delta": 0.0772,
+      "ci95_percentile": [
+        0.0259,
+        0.147
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_mlp_s43 - B42",
+      "delta": -0.0195,
+      "ci95_percentile": [
+        -0.0901,
+        0.132
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 0.406,
+      "n_boot": 1000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_mlp_s44 - B42",
+      "delta": -0.0287,
+      "ci95_percentile": [
+        -0.0911,
+        0.0989
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 0.374,
+      "n_boot": 1000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_fusion_s43 - B42",
+      "delta": -0.0361,
+      "ci95_percentile": [
+        -0.0963,
+        0.0792
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 0.339,
+      "n_boot": 1000
+    },
+    {
+      "site": "POZO",
+      "comparison": "perch_fusion_s44 - B42",
+      "delta": -0.0123,
+      "ci95_percentile": [
+        -0.0739,
+        0.1572
+      ],
+      "ci95_bca": null,
+      "p_delta_gt0": 0.526,
+      "n_boot": 1000
+    },
+    {
+      "site": "DONG",
+      "comparison": "B42 - A42",
+      "delta": -0.0178,
+      "ci95_percentile": [
+        -0.0495,
+        0.0213
+      ],
+      "ci95_bca": [
+        -0.0738,
+        0.0086
+      ],
+      "p_delta_gt0": 0.2682,
+      "n_boot": 5000
+    },
+    {
+      "site": "PITI",
+      "comparison": "B42 - A42",
+      "delta": 0.0454,
+      "ci95_percentile": [
+        -0.1202,
+        0.1585
+      ],
+      "ci95_bca": [
+        -0.1043,
+        0.1623
+      ],
+      "p_delta_gt0": 0.6558,
+      "n_boot": 5000
+    },
+    {
+      "site": "POZO",
+      "comparison": "B42 - A42",
+      "delta": -0.0046,
+      "ci95_percentile": [
+        -0.0473,
+        0.0168
+      ],
+      "ci95_bca": [
+        -0.0472,
+        0.017
+      ],
+      "p_delta_gt0": 0.3152,
+      "n_boot": 5000
+    }
+  ],
+  "caveats": [
+    "cmAP/AUROC 是跨域排序指标，不能与 BirdCLEF Macro-F1 直接比较",
+    "softmax 仅作 one-vs-rest 排序分数，不是多标签校准概率",
+    "annotated_no_target_event 是条件性标注阴性，不等于无鸟声",
+    "POZO 仅 1 个物种有 ≥5 正样本，结果为低支持度探索性结论",
+    "Perch 与 Xeno-Canto 存在来源重叠风险，未证明无重叠",
+    "PITI 为 16 kHz 上采样，不能恢复 8–16 kHz 信息"
+  ]
+}

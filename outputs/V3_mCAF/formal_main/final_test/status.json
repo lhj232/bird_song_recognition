@@ -1,0 +1,50 @@
+[
+  {
+    "run": "mcaf_sinkhorn_s42_20261127_205826_formal_C_s42",
+    "seed": 42,
+    "n": 2447,
+    "classes": 182,
+    "accuracy": 0.6542705353494075,
+    "f1_macro": 0.42795016001919284,
+    "f1_weighted": 0.6388256476040257,
+    "elapsed_sec": 111.72702765464783,
+    "test_evaluated": true,
+    "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s42_20261127_205826_formal_C_s42\\checkpoints\\best.pt",
+    "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s42_20261127_205826_formal_C_s42\\config_snapshot.yaml",
+    "protocol": "5 windows (0/25/50/75/100%), mean probs, argmax",
+    "wall_min": 2.14,
+    "status": "ok"
+  },
+  {
+    "run": "mcaf_sinkhorn_s43_20261127_224558_formal_C_s43",
+    "seed": 43,
+    "n": 2447,
+    "classes": 182,
+    "accuracy": 0.661626481405803,
+    "f1_macro": 0.4260644057371291,
+    "f1_weighted": 0.6417051946620331,
+    "elapsed_sec": 70.31360054016113,
+    "test_evaluated": true,
+    "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\checkpoints\\best.pt",
+    "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\config_snapshot.yaml",
+    "protocol": "5 windows (0/25/50/75/100%), mean probs, argmax",
+    "wall_min": 1.26,
+    "status": "ok"
+  },
+  {
+    "run": "mcaf_sinkhorn_s44_20261128_113136_formal_C_s44",
+    "seed": 44,
+    "n": 2447,
+    "classes": 182,
+    "accuracy": 0.6489579076420107,
+    "f1_macro": 0.426249731845161,
+    "f1_weighted": 0.6315067919302874,
+    "elapsed_sec": 70.34908437728882,
+    "test_evaluated": true,
+    "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s44_20261128_113136_formal_C_s44\\checkpoints\\best.pt",
+    "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s44_20261128_113136_formal_C_s44\\config_snapshot.yaml",
+    "protocol": "5 windows (0/25/50/75/100%), mean probs, argmax",
+    "wall_min": 1.26,
+    "status": "ok"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "input_proj": {
+    "shape": [
+      128,
+      128
+    ],
+    "params": 16512,
+    "note": "全连接频率混合，无局部性/权重共享"
+  },
+  "m0_cost": {
+    "params": 506166,
+    "macs_per_sample": 258587392.0,
+    "breakdown": [
+      {
+        "part": "LogMel 前端",
+        "params": 0,
+        "macs": 0.0
+      },
+      {
+        "part": "input_proj 128→128",
+        "params": 16512,
+        "macs": 8208384.0
+      },
+      {
+        "part": "4×Mamba",
+        "params": 465920,
+        "macs": 250355712.0
+      },
+      {
+        "part": "final_norm + head",
+        "params": 23734,
+        "macs": 23296.0
+      }
+    ]
+  },
+  "candidates": {
+    "FA-1 频带平滑残差 (k_f=5)": {
+      "params": 6,
+      "macs_per_sample": 320640
+    },
+    "FA-2 分频带块对角投影 (G=8,m=16)": {
+      "params": 272,
+      "macs_per_sample": 1026048
+    }
+  }
+}

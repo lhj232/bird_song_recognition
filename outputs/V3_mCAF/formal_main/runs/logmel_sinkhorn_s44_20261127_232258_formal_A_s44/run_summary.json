@@ -1,0 +1,15 @@
+{
+  "frontend": "logmel",
+  "mode": "sinkhorn",
+  "seed": 44,
+  "epochs": 30,
+  "batch": 32,
+  "n_train": 19567,
+  "n_val": 2445,
+  "params": 507190,
+  "best_epoch": 29,
+  "best_val_f1": 0.31895770714051325,
+  "train_seconds": 2030.748233795166,
+  "peak_mem_MB": 466.56787109375,
+  "test_evaluated": false
+}

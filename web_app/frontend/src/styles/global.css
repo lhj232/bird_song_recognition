@@ -1,0 +1,263 @@
+/* ==========================================================================
+   MambaBird 全局主题:森林绿 + 暖琥珀(取意:林间晨光里的鸟鸣)
+   ========================================================================== */
+:root {
+  /* 品牌色 */
+  --mb-green-950: #0b211a;
+  --mb-green-900: #0f2d24;
+  --mb-green-800: #15402f;
+  --mb-green-700: #1d5a43;
+  --mb-green-600: #2a7358;
+  --mb-primary: #2f8062;
+  --mb-green-400: #5aa98a;
+  --mb-green-100: #dcebe3;
+  --mb-green-50: #eef5f0;
+  --mb-amber: #d9a441;
+  --mb-amber-soft: #fbf1d9;
+  --mb-clay: #c4623f;
+
+  /* 中性色 */
+  --mb-bg: #f3f6f2;
+  --mb-surface: #ffffff;
+  --mb-border: #e3ebe5;
+  --mb-text: #1f2d27;
+  --mb-text-2: #55655d;
+  --mb-text-3: #8a9a91;
+
+  --mb-radius: 14px;
+  --mb-shadow: 0 2px 10px rgba(15, 45, 36, 0.05), 0 8px 24px rgba(15, 45, 36, 0.04);
+  --mb-shadow-hover: 0 4px 14px rgba(15, 45, 36, 0.08), 0 14px 32px rgba(15, 45, 36, 0.08);
+
+  /* Element Plus 主题色覆盖 */
+  --el-color-primary: #2f8062;
+  --el-color-primary-light-3: #6fa68f;
+  --el-color-primary-light-5: #97bfae;
+  --el-color-primary-light-7: #c0d9ce;
+  --el-color-primary-light-8: #d5e6de;
+  --el-color-primary-light-9: #eaf3ee;
+  --el-color-primary-dark-2: #266650;
+  --el-color-warning: #d9a441;
+  --el-color-danger: #c4623f;
+  --el-color-success: #3a9a6e;
+  --el-border-radius-base: 8px;
+  --el-text-color-primary: #1f2d27;
+  --el-text-color-regular: #3e4f46;
+  --el-border-color-light: #e3ebe5;
+  --el-font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--el-font-family);
+  background: var(--mb-bg);
+  color: var(--mb-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d4cb;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9bdb0;
+}
+
+/* ---------- 通用组件样式 ---------- */
+.mb-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  box-shadow: var(--mb-shadow);
+  padding: 20px 22px;
+}
+.mb-card.hoverable {
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.mb-card.hoverable:hover {
+  box-shadow: var(--mb-shadow-hover);
+  transform: translateY(-2px);
+}
+.mb-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mb-green-800);
+}
+.mb-card-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--mb-amber), var(--mb-primary));
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.page-head h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--mb-green-900);
+}
+.page-head p {
+  margin: 4px 0 0;
+  color: var(--mb-text-3);
+  font-size: 13px;
+}
+
+/* 统计卡片 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--mb-radius);
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  box-shadow: var(--mb-shadow);
+}
+.stat-card .stat-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--mb-green-600), var(--mb-green-400));
+}
+.stat-card.amber .stat-icon {
+  background: linear-gradient(135deg, #c98c25, var(--mb-amber));
+}
+.stat-card.clay .stat-icon {
+  background: linear-gradient(135deg, #b4502f, #d9835f);
+}
+.stat-card.deep .stat-icon {
+  background: linear-gradient(135deg, var(--mb-green-900), var(--mb-green-700));
+}
+.stat-card .stat-label {
+  font-size: 13px;
+  color: var(--mb-text-3);
+}
+.stat-card .stat-value {
+  margin-top: 2px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mb-green-900);
+  font-variant-numeric: tabular-nums;
+}
+.stat-card .stat-sub {
+  font-size: 12px;
+  color: var(--mb-text-3);
+}
+
+/* 鸟名排版 */
+.zh-name {
+  font-weight: 600;
+  color: var(--mb-green-900);
+}
+.latin {
+  font-style: italic;
+  color: var(--mb-text-3);
+}
+.muted {
+  color: var(--mb-text-3);
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 置信度条 */
+.conf-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+.conf-bar .track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mb-green-50);
+  overflow: hidden;
+}
+.conf-bar .fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--mb-green-400), var(--mb-primary));
+}
+.conf-bar .num {
+  width: 48px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--mb-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Element Plus 细节微调 */
+.el-table {
+  --el-table-header-bg-color: var(--mb-green-50);
+  --el-table-header-text-color: var(--mb-green-800);
+  --el-table-row-hover-bg-color: #f5faf6;
+  border-radius: 10px;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+}
+.el-button--primary {
+  --el-button-bg-color: var(--mb-primary);
+  --el-button-border-color: var(--mb-primary);
+}
+.el-card {
+  border-radius: var(--mb-radius);
+}
+.el-drawer__header {
+  margin-bottom: 0;
+  color: var(--mb-green-900);
+  font-weight: 600;
+}
+
+/* 占位符(无图片时) */
+.img-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--mb-green-50), var(--mb-green-100));
+  color: var(--mb-green-400);
+}

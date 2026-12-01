@@ -1,0 +1,10 @@
+{
+  "audio_root": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio",
+  "target_num_samples": 160000,
+  "sample_rate": 32000,
+  "seed": 42,
+  "num_workers": 4,
+  "decode": "torchaudio.load(frame_offset, num_frames) — OGG seek，仅解码所需 5 秒",
+  "crop_rule": "start ~ U{0, L-n}；L<n 时末尾补零（与 audio_cleaning.fix_length 一致）",
+  "per_worker_rng": "random.Random(seed*100003 + worker_id)"
+}

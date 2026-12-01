@@ -1,0 +1,111 @@
+{
+  "audio_dir": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio",
+  "decoded": [
+    {
+      "file": "asbfly/XC134896.ogg",
+      "sr": 32000,
+      "samples": 875207,
+      "seconds": 27.35021875,
+      "load_ms": 33.55669975280762,
+      "size_kb": 192.1591796875
+    },
+    {
+      "file": "asbfly/XC164848.ogg",
+      "sr": 32000,
+      "samples": 505731,
+      "seconds": 15.80409375,
+      "load_ms": 37.33944892883301,
+      "size_kb": 122.3984375
+    },
+    {
+      "file": "asbfly/XC175797.ogg",
+      "sr": 32000,
+      "samples": 936229,
+      "seconds": 29.25715625,
+      "load_ms": 34.42025184631348,
+      "size_kb": 201.4873046875
+    },
+    {
+      "file": "asbfly/XC207738.ogg",
+      "sr": 32000,
+      "samples": 453068,
+      "seconds": 14.158375,
+      "load_ms": 24.916648864746094,
+      "size_kb": 107.671875
+    },
+    {
+      "file": "asbfly/XC209218.ogg",
+      "sr": 32000,
+      "samples": 1532238,
+      "seconds": 47.8824375,
+      "load_ms": 65.94586372375488,
+      "size_kb": 367.66796875
+    },
+    {
+      "file": "asbfly/XC209219.ogg",
+      "sr": 32000,
+      "samples": 970501,
+      "seconds": 30.32815625,
+      "load_ms": 39.08991813659668,
+      "size_kb": 232.1494140625
+    },
+    {
+      "file": "asbfly/XC267679.ogg",
+      "sr": 32000,
+      "samples": 483997,
+      "seconds": 15.12490625,
+      "load_ms": 20.245790481567383,
+      "size_kb": 120.607421875
+    },
+    {
+      "file": "asbfly/XC267680.ogg",
+      "sr": 32000,
+      "samples": 1057437,
+      "seconds": 33.04490625,
+      "load_ms": 74.93734359741211,
+      "size_kb": 251.80078125
+    },
+    {
+      "file": "asbfly/XC267681.ogg",
+      "sr": 32000,
+      "samples": 3785874,
+      "seconds": 118.3085625,
+      "load_ms": 135.35499572753906,
+      "size_kb": 890.431640625
+    },
+    {
+      "file": "asbfly/XC267682.ogg",
+      "sr": 32000,
+      "samples": 1379265,
+      "seconds": 43.10203125,
+      "load_ms": 51.236867904663086,
+      "size_kb": 347.0380859375
+    },
+    {
+      "file": "asbfly/XC267683.ogg",
+      "sr": 32000,
+      "samples": 335203,
+      "seconds": 10.47509375,
+      "load_ms": 19.8519229888916,
+      "size_kb": 82.8251953125
+    },
+    {
+      "file": "asbfly/XC291450.ogg",
+      "sr": 32000,
+      "samples": 1105920,
+      "seconds": 34.56,
+      "load_ms": 41.52798652648926,
+      "size_kb": 268.1220703125
+    }
+  ],
+  "mean_load_ms": 48.20197820663452,
+  "duration_sample": {
+    "n": 400,
+    "mean_s": 35.861616328125,
+    "median_s": 20.976109375,
+    "max_s": 824.8946875,
+    "frac_gt_5s": 0.9525
+  },
+  "est_full_cache_gb_int16_32k": 52.28157483158168,
+  "est_epoch_decode_seconds_single_worker": 943.1681075692177
+}

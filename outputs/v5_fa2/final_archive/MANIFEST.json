@@ -1,0 +1,272 @@
+{
+  "n_files": 38,
+  "all_copy_verified": true,
+  "files": [
+    {
+      "source": "outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\best.pt",
+      "archive": "seed42\\best.pt",
+      "bytes": 6414470,
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\last.pt",
+      "archive": "seed42\\last.pt",
+      "bytes": 6414470,
+      "sha256": "7e227ce1cb46cc3e17e682fb0e26a4fb0d952807a73b2488d9d14451080c5cc4",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\config_snapshot.yaml",
+      "archive": "seed42\\config_snapshot.yaml",
+      "bytes": 2098,
+      "sha256": "ddc9c4f73d40276b42af10902663241d960042c5607f15ad0d03fa42545a520e",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\history.csv",
+      "archive": "seed42\\train_log.csv",
+      "bytes": 6725,
+      "sha256": "98bcdca60a59e021009bbed9cb5c3071c3ff63ea5e35cf908cab2574e0115a2b",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\eval\\metrics.json",
+      "archive": "seed42\\metrics.json",
+      "bytes": 6836,
+      "sha256": "0c76220e80364a11b03df3860ec45de56c9abbecd8cfcabcb24c2cbfb8bb74ed",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\lnrf_diagnostics.csv",
+      "archive": "seed42\\branch_diagnostics.csv",
+      "bytes": 5363,
+      "sha256": "4168309d294baff969dc94ca9d5ce562d7c397a95f9352bf9993c3cc2be93238",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_raw_pipeline_ab\\runs\\v5_182cls_m0-specaug-headraw_s42_20261123_135156\\checkpoints\\best.pt",
+      "archive": "seed42_aprime\\best.pt",
+      "bytes": 6407796,
+      "sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_raw_pipeline_ab\\runs\\v5_182cls_m0-specaug-headraw_s42_20261123_135156\\config_snapshot.yaml",
+      "archive": "seed42_aprime\\config_snapshot.yaml",
+      "bytes": 1987,
+      "sha256": "4cddd441f2d4c5213b4ee4dba1465caa4b52e9bcdb8da5d788e0444506da468b",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\checkpoints\\best.pt",
+      "archive": "seed43\\best.pt",
+      "bytes": 6414470,
+      "sha256": "d1db79dfbe9a5c7e5b5ea884aac44fc17c177fa412ee042da6b79ea7e50c69bb",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\checkpoints\\last.pt",
+      "archive": "seed43\\last.pt",
+      "bytes": 6414470,
+      "sha256": "2f9e53f39be3694f007b0a3fd1d5df8783081cbeeeca7f2ea2e83847c3531fdb",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\config_snapshot.yaml",
+      "archive": "seed43\\config_snapshot.yaml",
+      "bytes": 2098,
+      "sha256": "333f5830c0ce95a77021c6cba6e75fcac1749b59afd4581f27bd767cc2466e9c",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\train_log.csv",
+      "archive": "seed43\\train_log.csv",
+      "bytes": 6715,
+      "sha256": "fdbd8f89c13d0f84be4e18cd200fbaa0b0ceeca5b55f12a30ddfec1e672c90f1",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\metrics.json",
+      "archive": "seed43\\metrics.json",
+      "bytes": 5274,
+      "sha256": "9418af96b88a54853bdb251edb4e48e79159379ea53cd02ab07c157f0ac28d73",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\branch_diagnostics.csv",
+      "archive": "seed43\\branch_diagnostics.csv",
+      "bytes": 5324,
+      "sha256": "fe71bc501761eea5654692d3e5f6602c9e0e82df9f2b683d3e3ef61c36f23af8",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43_aprime\\checkpoints\\best.pt",
+      "archive": "seed43_aprime\\best.pt",
+      "bytes": 6407796,
+      "sha256": "2d6cdbca2cce39a59ba4462608b9c708340378e073979494a577d68c98fb4a80",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43_aprime\\config_snapshot.yaml",
+      "archive": "seed43_aprime\\config_snapshot.yaml",
+      "bytes": 1987,
+      "sha256": "0b8666248f361887187b958e9a1d176e38d37d70f830eaeefa2f922a419f25b3",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\checkpoints\\best.pt",
+      "archive": "seed44\\best.pt",
+      "bytes": 6414470,
+      "sha256": "0da03813e0609bcee177cbc1c9fb5d756a7c98b2ea64f5576bf3d0449dc79397",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\checkpoints\\last.pt",
+      "archive": "seed44\\last.pt",
+      "bytes": 6414470,
+      "sha256": "d13a9b2522a6ae7243acbd2d88b288842b7a542ddae4bd741c57addc0210e5ef",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\config_snapshot.yaml",
+      "archive": "seed44\\config_snapshot.yaml",
+      "bytes": 2098,
+      "sha256": "7c263e622293d9d123e0d79b3c4352ddad87a738ac3c949e09658f09ba9b6ced",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\train_log.csv",
+      "archive": "seed44\\train_log.csv",
+      "bytes": 6709,
+      "sha256": "3d81c71b90935f890039788776793522aa5c489e5c403e099b4f63bfcb3ac158",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\metrics.json",
+      "archive": "seed44\\metrics.json",
+      "bytes": 5265,
+      "sha256": "3288fb6c1c8903675a17f7bcd24e9cf725dc28c1218168e0932efed4e6bfd550",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\branch_diagnostics.csv",
+      "archive": "seed44\\branch_diagnostics.csv",
+      "bytes": 5363,
+      "sha256": "8317dc6bcf96d4cc6225bede49a179698e56a58e44cc29b8e490943656315fe6",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44_aprime\\checkpoints\\best.pt",
+      "archive": "seed44_aprime\\best.pt",
+      "bytes": 6407796,
+      "sha256": "ba274028994f6d38ac05a04b12c9c5d5a1839763306a5a7134b9379cc7237e64",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44_aprime\\config_snapshot.yaml",
+      "archive": "seed44_aprime\\config_snapshot.yaml",
+      "bytes": 1987,
+      "sha256": "af0dcc446da7f9d493ebce91fb8490ef563b7f48016de7c0a6171472d00f35ae",
+      "copy_verified": true
+    },
+    {
+      "source": "mambabird\\v5\\freq_nonlinear.py",
+      "archive": "code\\freq_nonlinear.py",
+      "bytes": 6411,
+      "sha256": "bee4f4d388b1eea97859d4a0fb101307b817969421e3ce5beea3555d30bbaec7",
+      "copy_verified": true
+    },
+    {
+      "source": "scripts\\v5\\train_fa2.py",
+      "archive": "code\\train_fa2.py",
+      "bytes": 16621,
+      "sha256": "b260e9983d1b778a611a97f751e81ee36fcd24c8374c559f4335c847e824dafe",
+      "copy_verified": true
+    },
+    {
+      "source": "scripts\\v5\\run_fa2_eval.py",
+      "archive": "code\\run_fa2_eval.py",
+      "bytes": 18177,
+      "sha256": "76f1e194a745990a62c3372d79912c07bb97d1aae0db317f5b8e1ee6abeea353",
+      "copy_verified": true
+    },
+    {
+      "source": "scripts\\v5\\run_fa2_eval_seed.py",
+      "archive": "code\\run_fa2_eval_seed.py",
+      "bytes": 14005,
+      "sha256": "1f70b156ed3592ace53d9630f88a0ffaa7c5a075eb64fe7ed1c0d9c8ee308df3",
+      "copy_verified": true
+    },
+    {
+      "source": "scripts\\v5\\finalize_fa2_seed.py",
+      "archive": "code\\finalize_fa2_seed.py",
+      "bytes": 2501,
+      "sha256": "cef7a0cc7a79f00438b774778414541a58ef586a5d4959449d351a11080ab63b",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\FA2_multiseed_summary.md",
+      "archive": "reports\\FA2_multiseed_summary.md",
+      "bytes": 11455,
+      "sha256": "a9eee4ac063acab93ff4ff1c21fae0c49676a5abd5e7bf6f80df8885deeb00f1",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\V5_FA2_LNRF_seed42_实验报告.md",
+      "archive": "reports\\V5_FA2_LNRF_seed42_实验报告.md",
+      "bytes": 17794,
+      "sha256": "9766421a0694c87715441c308253cd2dc5f191a2fc20f23d43867cd6da46eed7",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed43\\seed43_report.md",
+      "archive": "reports\\seed43_report.md",
+      "bytes": 4522,
+      "sha256": "d546b93d6a682fd0257f907838249ae26d29b9cf8673279f8c47157bb18f84de",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\runs\\seed44\\seed44_report.md",
+      "archive": "reports\\seed44_report.md",
+      "bytes": 3696,
+      "sha256": "9f4ca9d08f885f1c6fcbeaeff4397e78432cb2ebe42ddf083a768a6718d0b376",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\multiseed_metrics.csv",
+      "archive": "data\\multiseed_metrics.csv",
+      "bytes": 1786,
+      "sha256": "242d1bce497f7d7ce6cca5fe2152e4f12af95d69ce10abea067ca4abd7fd3ee2",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\multiseed_diagnostics.csv",
+      "archive": "data\\multiseed_diagnostics.csv",
+      "bytes": 1325,
+      "sha256": "75c0a55304f1ab08950be12de80446f3be8ad5c107bc218d253cbdd8e1077785",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\multiseed_summary.json",
+      "archive": "data\\multiseed_summary.json",
+      "bytes": 5958,
+      "sha256": "7462b79eb35606eaab094c9cab0bad969ce272a8e502662993edddfe824e9aea",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2\\inference_check.json",
+      "archive": "data\\inference_check.json",
+      "bytes": 1031,
+      "sha256": "fd89c7a2e8d3be457b834bb975a5e57a147ba5ba8dba89027cc16de1ee94fee7",
+      "copy_verified": true
+    },
+    {
+      "source": "outputs\\v5_fa2_audit\\train_logmel_stats_sample6k.json",
+      "archive": "data\\train_logmel_stats_sample6k.json",
+      "bytes": 659,
+      "sha256": "7168a79494578b8229ea74368d263997bec9511674107f739c344b6a009dbbab",
+      "copy_verified": true
+    }
+  ]
+}

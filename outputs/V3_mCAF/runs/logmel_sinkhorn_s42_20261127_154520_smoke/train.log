@@ -1,0 +1,14 @@
+[优化器自检] AdamW 覆盖 50/50 个参数张量；缺失 0；param_groups=[50]
+参数量: {'total': 507190, 'trainable': 507190, 'group:backbone': 507190}
+[梯度自检] 首个 batch 反向后无梯度的参数: 无
+    backbone.input_proj.weight: grad_norm=9.446e-01
+    backbone.mamba_layers.0.in_proj.weight: grad_norm=3.094e-03
+    backbone.classifier_head.weight: grad_norm=9.873e-01
+[参数更新自检] 关键参数 训练前 -> 第1个epoch后 L2（是否变化）:
+    backbone.input_proj.weight: 6.53457 -> 6.54552  changed=True
+    backbone.mamba_layers.0.in_proj.weight: 13.06180 -> 13.08879  changed=True
+    backbone.classifier_head.weight: 7.76997 -> 7.86586  changed=True
+[参数更新自检] 第1个epoch后完全未变化的可训练参数: 无
+[Epoch 0] train_loss=1.2701 val_loss=1.2680 val_acc=0.0400 val_f1=0.0011 2s *best*
+[Epoch 1] train_loss=1.1114 val_loss=1.2599 val_acc=0.0500 val_f1=0.0013 1s *best*
+训练完成：best epoch=1 best val f1_macro=0.0013；训练耗时 0.1 min；显存峰值 135 MB

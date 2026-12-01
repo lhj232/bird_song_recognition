@@ -1,0 +1,18 @@
+{
+  "sr": 32000,
+  "clip_s": 5.0,
+  "n_mels": 128,
+  "n_fft": 1024,
+  "hop": 320,
+  "win": 1024,
+  "windows": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "agg": "softmax 概率算术平均",
+  "specaug": "off (eval)",
+  "decode": "原始 OGG 在线解码"
+}

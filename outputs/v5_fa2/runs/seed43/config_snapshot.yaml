@@ -1,0 +1,103 @@
+experiment:
+  name: V5_FA2_LNRF_seed42
+  output_root: experiments_v5
+  seed: 43
+data:
+  raw_data_dir: data_raw/birdclef2024
+  metadata_csv: data_raw/birdclef2024/train_metadata.csv
+  audio_subdir: train_audio
+  filename_column: filename
+  label_column: primary_label
+  sample_rate: 32000
+  clip_duration: 5.0
+  crop: head
+  wave_cache_dir: outputs/wave_cache_v5_182cls
+  class_subset_file: null
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42
+  dataloader:
+    batch_size: 32
+    num_workers: 4
+    shuffle_train: true
+    pin_memory: true
+frontend:
+  type: logmel
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+backbone:
+  type: audiomamba
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  n_mels: 128
+model:
+  type: m0
+  init:
+    mode: v2
+    checkpoint: experiments/v2_fixed_input_proj_20261121_152229/checkpoints/best.pt
+    load_head: false
+  topo_control: none
+  topology_branch:
+    n_dims: 2
+    resolution: 32
+    embed_dim: 128
+    hidden_channels:
+    - 32
+    - 64
+    dropout: 0.1
+  m1:
+    proj_dim: 64
+    fusion_hidden: 256
+    fusion_dropout: 0.2
+  m2:
+    film_stage: final
+    film_hidden: 128
+    alpha_init: 0.5
+    bound: tanh
+    init_last_std: 0.0
+  fa2:
+    channels: 8
+    kernel: 5
+    beta_init: 1.0
+    norm: fixed
+    pad_mode: replicate
+topology:
+  cache_dir: outputs/topology_pi_v5_182cls
+  config_path: configs/topology/topology_v3.yaml
+  on_missing: exclude
+train:
+  epochs: 30
+  device: cuda
+  optimizer:
+    type: adamw
+    learning_rate: 0.0005
+    weight_decay: 0.0001
+    backbone_lr_mult: 1.0
+  scheduler:
+    type: cosine_annealing
+  loss:
+    type: focal
+    alpha: 0.25
+    gamma: 2.0
+  mixed_precision: false
+  gradient_clip_norm: 5.0
+  selection_metric: f1_macro
+  strict_param_check: true
+  log_interval_steps: 50
+specaugment:
+  enabled: true
+  time_masks: 2
+  time_width: 20
+  freq_masks: 2
+  freq_width: 16
+  fill: mean

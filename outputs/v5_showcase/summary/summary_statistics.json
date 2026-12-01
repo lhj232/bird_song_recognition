@@ -1,0 +1,63 @@
+{
+  "n_clips": 12,
+  "case_types": {
+    "A_both_correct": 8,
+    "B_FA2_correct_M0_wrong": 0,
+    "C_M0_correct_FA2_wrong": 0,
+    "D_both_wrong": 4
+  },
+  "correct_counts": {
+    "M0": 8,
+    "FA2": 8
+  },
+  "top1_agreement": 12,
+  "by_group": [
+    {
+      "group": "A",
+      "m0": 1,
+      "fa2": 1,
+      "n": 2
+    },
+    {
+      "group": "B",
+      "m0": 1,
+      "fa2": 1,
+      "n": 2
+    },
+    {
+      "group": "C",
+      "m0": 2,
+      "fa2": 2,
+      "n": 2
+    },
+    {
+      "group": "D",
+      "m0": 1,
+      "fa2": 1,
+      "n": 2
+    },
+    {
+      "group": "E",
+      "m0": 1,
+      "fa2": 1,
+      "n": 2
+    },
+    {
+      "group": "F",
+      "m0": 2,
+      "fa2": 2,
+      "n": 2
+    }
+  ],
+  "mean_d_conf": -0.00950144665936629,
+  "mean_d_true_prob": 0.02945856625835101,
+  "n_fa2_higher_conf": 7,
+  "n_fa2_higher_true_prob": 8,
+  "windows_total": 136,
+  "windows_differ_total": 36,
+  "timing_ms": {
+    "M0_total": 99.27470001275651,
+    "FA2_total": 103.75009992276318
+  },
+  "disclaimer": "12 条为人工筛选的代表性案例，其正确率不代表验证集整体（2445 条）表现；验证集整体指标见 outputs/v5_fa2/。"
+}

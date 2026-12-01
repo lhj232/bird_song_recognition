@@ -1,0 +1,292 @@
+<template>
+  <div class="analysis-charts">
+    <div class="viz-block">
+      <h4>波形</h4>
+      <div v-show="ok.wave" ref="waveEl" class="viz" />
+      <el-empty v-if="!ok.wave" description="无法解析波形数据格式" :image-size="50" />
+    </div>
+    <div class="viz-block">
+      <h4>Log-Mel 频谱</h4>
+      <div v-show="ok.mel" ref="melEl" class="viz tall" />
+      <el-empty v-if="!ok.mel" description="无法解析 Log-Mel 数据格式" :image-size="50" />
+    </div>
+    <div class="viz-block">
+      <h4>RMS 能量</h4>
+      <div v-show="ok.rms" ref="rmsEl" class="viz short" />
+      <el-empty v-if="!ok.rms" description="无法解析 RMS 数据格式" :image-size="50" />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { onMounted, reactive, ref, watch } from 'vue'
+import type { EChartsOption } from 'echarts'
+import type { AudioAnalyzeResponse } from '@/api'
+import { useECharts } from '@/utils/useECharts'
+
+const props = defineProps<{ analysis: AudioAnalyzeResponse | null }>()
+
+const waveEl = ref<HTMLElement>()
+const melEl = ref<HTMLElement>()
+const rmsEl = ref<HTMLElement>()
+const waveChart = useECharts(waveEl)
+const melChart = useECharts(melEl)
+const rmsChart = useECharts(rmsEl)
+const ok = reactive({ wave: true, mel: true, rms: true })
+
+type Series = { x: number[]; y: number[] }
+
+const X_KEYS = ['times', 'time', 't', 'x', 'timestamps', 'time_axis']
+const Y_KEYS = ['values', 'value', 'y', 'data', 'amplitude', 'rms', 'samples', 'waveform', 'peaks']
+
+function isNumArr(a: any): a is number[] {
+  return Array.isArray(a) && a.length > 0 && typeof a[0] === 'number'
+}
+
+/** 把后端返回的各种一维曲线结构统一成 {x, y};不认识返回 null */
+function toSeries(raw: any, duration: number): Series | null {
+  if (raw == null) return null
+
+  if (isNumArr(raw)) {
+    const n = raw.length
+    const step = n > 1 ? duration / (n - 1) : 0
+    return { x: raw.map((_, i) => i * step), y: raw }
+  }
+
+  if (Array.isArray(raw) && raw.length > 0) {
+    // 单通道包一层:[[0.1, 0.2, ...]]  →  展开成 [0.1, 0.2, ...]
+    if (Array.isArray(raw[0]) && typeof raw[0][0] === 'number' && raw[0].length !== 2) {
+      return toSeries(raw[0], duration)
+    }
+    // 多通道 [[...],[...]]:取第一个通道
+    if (Array.isArray(raw) && raw.length > 1 && Array.isArray(raw[0]) && typeof raw[0][0] === 'number') {
+      return toSeries(raw[0], duration)
+    }
+    if (Array.isArray(raw[0]) && raw[0].length === 2 && typeof raw[0][0] === 'number') {
+      return { x: raw.map((p: number[]) => p[0]), y: raw.map((p: number[]) => p[1]) }
+    }
+    if (raw[0] && typeof raw[0] === 'object') {
+      const o = raw[0]
+      const yk = Y_KEYS.find((k) => k in o)
+      const xk = X_KEYS.find((k) => k in o)
+      if (yk) {
+        const step = raw.length > 1 ? duration / (raw.length - 1) : 0
+        return {
+          x: raw.map((p: any, i: number) => (xk ? Number(p[xk]) : i * step)),
+          y: raw.map((p: any) => Number(p[yk])),
+        }
+      }
+    }
+    return null
+  }
+
+  if (typeof raw === 'object') {
+    const xs = X_KEYS.map((k) => raw[k]).find(isNumArr)
+    const ys = Y_KEYS.map((k) => raw[k]).find(isNumArr)
+    if (ys) {
+      if (xs && xs.length === ys.length) return { x: xs, y: ys }
+      return toSeries(ys, duration)
+    }
+    for (const k of Y_KEYS) {
+      if (raw[k] && typeof raw[k] === 'object') {
+        const r = toSeries(raw[k], duration)
+        if (r) return r
+      }
+    }
+  }
+  return null
+}
+
+function stride(s: Series, max: number): Series {
+  const n = s.y.length
+  if (n <= max) return s
+  const k = Math.ceil(n / max)
+  const x: number[] = []
+  const y: number[] = []
+  for (let i = 0; i < n; i += k) {
+    x.push(s.x[i])
+    y.push(s.y[i])
+  }
+  return { x, y }
+}
+
+function transpose(m: number[][]): number[][] {
+  const rows = m.length
+  const cols = m[0].length
+  const out: number[][] = Array.from({ length: cols }, () => new Array(rows))
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) out[j][i] = m[i][j]
+  return out
+}
+
+/** 统一成 [freq][time] 的二维矩阵;不认识返回 null */
+function toMatrix(raw: any, fb: number, tf: number): number[][] | null {
+  if (raw == null) return null
+  if (!Array.isArray(raw) && typeof raw === 'object') {
+    for (const k of ['data', 'values', 'matrix', 'z', 'logmel', 'mel']) {
+      if (raw[k] != null) {
+        const m = toMatrix(raw[k], fb, tf)
+        if (m) return m
+      }
+    }
+    return null
+  }
+  if (!Array.isArray(raw) || raw.length === 0) return null
+  if (Array.isArray(raw[0])) {
+    const rows = raw as number[][]
+    if (fb && rows.length === fb) return rows
+    if (fb && rows[0].length === fb) return transpose(rows)
+    return rows
+  }
+  if (typeof raw[0] === 'number' && fb && tf && raw.length === fb * tf) {
+    return Array.from({ length: fb }, (_, f) => raw.slice(f * tf, (f + 1) * tf))
+  }
+  return null
+}
+
+function typeOfShape(v: any): string {
+  if (v == null) return String(v)
+  if (Array.isArray(v)) {
+    return `Array(len=${v.length}) first=${Array.isArray(v[0]) ? `Array(len=${v[0].length})` : typeof v[0]}`
+  }
+  if (typeof v === 'object') return `Object keys=[${Object.keys(v).join(', ')}]`
+  return typeof v
+}
+
+const AXIS_STYLE = {
+  axisLine: { lineStyle: { color: '#c5d4cb' } },
+  axisLabel: { color: '#55655d' },
+  splitLine: { lineStyle: { color: '#e9efe9' } },
+}
+
+function lineOption(s: Series, name: string, color: string, area: boolean): EChartsOption {
+  return {
+    grid: { left: 52, right: 20, top: 16, bottom: 36 },
+    tooltip: {
+      trigger: 'axis',
+      formatter: (p: any) =>
+        `${Number(p[0].value[0]).toFixed(2)} 秒<br/>${name}: <b>${Number(p[0].value[1]).toPrecision(4)}</b>`,
+    },
+    dataZoom: [{ type: 'inside' }],
+    xAxis: { type: 'value', name: '秒', nameLocation: 'end', min: 'dataMin', max: 'dataMax', ...AXIS_STYLE },
+    yAxis: { type: 'value', scale: true, ...AXIS_STYLE },
+    series: [
+      {
+        type: 'line',
+        showSymbol: false,
+        sampling: 'lttb',
+        data: s.x.map((x, i) => [x, s.y[i]]),
+        lineStyle: { width: 1.2, color },
+        areaStyle: area ? { color, opacity: 0.18 } : undefined,
+      },
+    ],
+  }
+}
+
+function render() {
+  const a = props.analysis
+  if (!a) return
+  const duration = Number(a.info?.duration) || 0
+
+  const wave = toSeries(a.waveform, duration)
+  ok.wave = !!wave
+  if (wave) waveChart.setOption(lineOption(stride(wave, 6000), '振幅', '#2f8062', false))
+  else console.warn('[analyze] 无法解析 waveform', typeOfShape(a.waveform))
+
+  const rms = toSeries(a.rms, duration)
+  ok.rms = !!rms
+  if (rms) rmsChart.setOption(lineOption(stride(rms, 4000), 'RMS', '#d9a441', true))
+  else console.warn('[analyze] 无法解析 rms', typeOfShape(a.rms))
+
+  const fbLen = Array.isArray(a.logmel_freq_bins) ? a.logmel_freq_bins.length : a.logmel_freq_bins
+  const tfLen = Array.isArray(a.logmel_time_frames) ? a.logmel_time_frames.length : a.logmel_time_frames
+  const m = toMatrix(a.logmel, fbLen, tfLen)
+  ok.mel = !!(m && m.length && m[0].length)
+  if (m && ok.mel) {
+    const F = m.length
+    const T = m[0].length
+    const tStep = Math.max(1, Math.ceil(T / 240))
+    const fStep = Math.max(1, Math.ceil(F / 128))
+    const tCols = Math.ceil(T / tStep)
+    const fRows = Math.ceil(F / fStep)
+    const data: [number, number, number][] = []
+    let vmin = Infinity
+    let vmax = -Infinity
+    for (let fi = 0; fi < fRows; fi++) {
+      for (let ti = 0; ti < tCols; ti++) {
+        const v = Number(m[fi * fStep][ti * tStep])
+        if (!Number.isFinite(v)) continue
+        data.push([ti, fi, v])
+        if (v < vmin) vmin = v
+        if (v > vmax) vmax = v
+      }
+    }
+    const xLabels = Array.from({ length: tCols }, (_, ti) =>
+      (((ti * tStep) / T) * duration).toFixed(1),
+    )
+    melChart.setOption({
+      grid: { left: 56, right: 76, top: 16, bottom: 40 },
+      tooltip: {
+        formatter: (p: any) =>
+          `时间 ${xLabels[p.value[0]]} 秒<br/>Mel 频带 ${p.value[1] * fStep}<br/>能量 <b>${Number(p.value[2]).toFixed(2)}</b>`,
+      },
+      xAxis: {
+        type: 'category',
+        data: xLabels,
+        name: '秒',
+        axisLabel: { color: '#55655d', interval: Math.max(0, Math.floor(tCols / 10) - 1) },
+        axisLine: { lineStyle: { color: '#c5d4cb' } },
+        splitArea: { show: false },
+      },
+      yAxis: {
+        type: 'category',
+        data: Array.from({ length: fRows }, (_, i) => String(i * fStep)),
+        name: 'Mel 频带',
+        axisLabel: { color: '#55655d', interval: Math.max(0, Math.floor(fRows / 6) - 1) },
+        axisLine: { lineStyle: { color: '#c5d4cb' } },
+        splitArea: { show: false },
+      },
+      visualMap: {
+        min: vmin,
+        max: vmax,
+        calculable: true,
+        orient: 'vertical',
+        right: 0,
+        top: 'middle',
+        itemHeight: 140,
+        textStyle: { color: '#55655d' },
+        inRange: { color: ['#0b211a', '#1d5a43', '#5aa98a', '#fbf1d9', '#d9a441'] },
+      },
+      series: [{ type: 'heatmap', data, progressive: 0, emphasis: { disabled: true } }],
+    } as EChartsOption)
+  } else {
+    console.warn('[analyze] 无法解析 logmel', typeOfShape(a.logmel))
+  }
+}
+
+onMounted(render)
+watch(() => props.analysis, render, { flush: 'post' })
+</script>
+
+<style scoped>
+.viz-block {
+  margin-top: 14px;
+}
+.viz-block:first-child {
+  margin-top: 0;
+}
+.viz-block h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--mb-green-800);
+}
+.viz {
+  width: 100%;
+  height: 190px;
+}
+.viz.tall {
+  height: 260px;
+}
+.viz.short {
+  height: 160px;
+}
+</style>

@@ -1,0 +1,38 @@
+{
+  "D0": {
+    "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot",
+    "checkpoint": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot\\checkpoints\\best.pt",
+    "checkpoint_sha256": "7b0f944a38509ffe691fa4307e3230818ad5ec932878d99278dded33cd1d5c75",
+    "config_sha256": "eb1988487f981e9cb06f9644f0e72f8417138976baeb7a770c2d540a09128d6b",
+    "metrics": {
+      "arm": "A",
+      "n": 2445,
+      "accuracy": 0.5959100204498977,
+      "f1_macro": 0.38338457838915574,
+      "f1_weighted": 0.5762277222870422,
+      "elapsed_sec": 68.20644903182983,
+      "test_evaluated": false
+    },
+    "best_epoch": 22,
+    "params": 507190,
+    "test_evaluated": false
+  },
+  "D2": {
+    "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot",
+    "checkpoint": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot\\checkpoints\\best.pt",
+    "checkpoint_sha256": "b754613b5adcd395ac3a9e3449a06a0b372ca8375be8ac449cd09b727d92626b",
+    "config_sha256": "eb1988487f981e9cb06f9644f0e72f8417138976baeb7a770c2d540a09128d6b",
+    "metrics": {
+      "arm": "C",
+      "n": 2445,
+      "accuracy": 0.5881390593047034,
+      "f1_macro": 0.3709936061385775,
+      "f1_weighted": 0.5667594261074652,
+      "elapsed_sec": 71.52950477600098,
+      "test_evaluated": false
+    },
+    "best_epoch": 26,
+    "params": 507190,
+    "test_evaluated": false
+  }
+}

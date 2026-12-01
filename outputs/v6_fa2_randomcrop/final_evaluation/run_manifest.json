@@ -1,0 +1,62 @@
+{
+  "generated": "2026-11-25 00:23",
+  "python": "3.10.20",
+  "platform": "Windows-10-10.0.26340-SP0",
+  "n_val": 2444,
+  "n_classes": 174,
+  "n_boot": 2000,
+  "scripts": {
+    "00_fast_metrics.py": "81f687ca4d7315aada4a3c2f7adc5da4ddad7e9de26cdd4de060a334b8275e45",
+    "01_unified_eval.py": "34368bcc1219ae8621087827d60dd0f83cbd1fc33385810b314d602aa2ef3934",
+    "02_charts_report.py": "f4d26f7749f30c6ad83e3f55b768bc4013007df29882b615c4ccdbd1530cec44"
+  },
+  "inputs": {
+    "clean_manifest": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\provenance\\clean_split_manifest.csv",
+    "clean_manifest_sha256": "849820d8c99153d29c22c478d94208980c7031d93fd7e91c0b6b9c7e43ffbff8",
+    "a_probs_seed42": "25e1ae765588762493f6cfdc36de3e21fddea443580f85b7c45a4ceedffba7de",
+    "a_probs_seed43": "7a2b945fbb6832d20495f22d1a25a41a243065a8311cd17a23d8fe7823fa9808",
+    "a_probs_seed44": "c6b709883705fe88c3d459372510439ac7775c4dec59d44176faaeff457fe45b",
+    "b_probs_seed42": "e28adf1685dc63cd68a9127f7ff795dda9e7b229a0de8066530c5b7540b16ba3",
+    "b_probs_seed43": "50f718adec1251f27a31aa898893b72133d568f876288c4c01bf5a404a99d0ba",
+    "b_probs_seed44": "91d5a09bc965dc5a6963b71d02343c0671f33422039bd5e0e4c1a81779677f55"
+  },
+  "checkpoints": {
+    "A42": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\best.pt",
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "epoch": 26
+    },
+    "B42": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936\\checkpoints\\best.pt",
+      "sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+      "epoch": 28
+    },
+    "A43": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\seed43\\checkpoints\\best.pt",
+      "sha256": "d1db79dfbe9a5c7e5b5ea884aac44fc17c177fa412ee042da6b79ea7e50c69bb",
+      "epoch": 18
+    },
+    "B43": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s43_20261124_210631\\checkpoints\\best.pt",
+      "sha256": "6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0",
+      "epoch": 29
+    },
+    "A44": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\seed44\\checkpoints\\best.pt",
+      "sha256": "0da03813e0609bcee177cbc1c9fb5d756a7c98b2ea64f5576bf3d0449dc79397",
+      "epoch": 20
+    },
+    "B44": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s44_20261124_212456\\checkpoints\\best.pt",
+      "sha256": "a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4",
+      "epoch": 29
+    }
+  },
+  "verdict": "A",
+  "operations": {
+    "training": "none (this stage)",
+    "inference": "none (probs reused)",
+    "test_set_used": false,
+    "code_modified": false
+  }
+}

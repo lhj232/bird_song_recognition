@@ -1,0 +1,36 @@
+﻿item,value,source,note
+A42 五窗 avg F1(182),41.0668%,final_evaluation/metrics_per_seed.csv,
+B42 五窗 avg F1(182),44.6056%,final_evaluation/metrics_per_seed.csv,
+A42 头部 F1(182),37.0464%,同上,
+B42 头部 F1(182),37.5029%,同上,
+v5_fa2 原始评估 FA2 avg F1(182),41.0503%,outputs/v5_fa2/eval/metrics.json,
+v5_fa2 原始评估 Aprime avg F1(182),39.0668%,同上,
+首轮消融报告 seed42 行,| 42 | 28 | 37.51% | 16.7 min | 610 MB |,v6_fa2_randomcrop/randomcrop_ablation_report.md,
+部署对比报告 单模型行,| 单模型 B42 | 65.38% | 44.61% |,v6_model_freeze/deployment_strategy_comparison.md,
+A42 预测文件录音数,2444,predictions/A42.npz,
+B42 预测文件录音数,2444,predictions/B42.npz,
+两者录音 ID 顺序完全一致,True,逐一比对,
+两者标签完全一致,True,逐一比对,
+验证集类别数（出现）,174,predictions,
+清洁验证集条数（清单）,2444,clean_split_manifest.csv,
+预测文件与清洁清单集合一致,True,集合比对,
+重算 A42 F1(182),41.0668%,fast_metrics(probs_avg),
+重算 B42 F1(182),44.6056%,fast_metrics(probs_avg),
+重算 A42 Acc,64.3617%,同上,
+重算 B42 Acc,65.3846%,同上,
+B42 − A42 (pp),+3.5388,同上,
+A42 逐窗口数组形状,"[5, 2444, 182]",predictions/A42.npz,
+逐窗口均值 == probs_avg (A),True,数值比对,
+逐窗口均值 == probs_avg (B),True,数值比对,
+A42 checkpoint SHA256,aabcbd0bde930e6654d5af0972220e0b,checkpoint_inventory.csv,
+A42 epoch / val_f1(训练时头部),26 / 37.03%,同上,
+A42 frontend/specaug,128 mel / specaug=True,checkpoint config_snapshot,
+B42 checkpoint SHA256,171038164da3b21e5a6d966738185642,checkpoint_inventory.csv,
+B42 epoch / val_f1(训练时头部),28 / 37.51%,同上,
+B42 frontend/specaug,128 mel / specaug=True,checkpoint config_snapshot,
+"窗口偏移抽查(200条, A组)",0 条不一致,predictions.npz offsets vs round(k(L-n)/4),五窗口偏移完全一致
+B组窗口偏移实现,"round(k*ms/(NW-1)), NW=5",scripts/02_eval_bootstrap.py,与 A 组同一公式
+首轮报告 A 列(seed43/44),41.07% / 41.07%,v6_fa2_randomcrop/randomcrop_ablation_report.md L38-39,应为 40.00% / 43.16%（重复列错误）
+首轮报告 Δ 列,+3.25 / +2.31 / +3.18,同上,为 bootstrap 均值，非点估计；与 A 列相减不自洽
+正式评估 Δ 列(点估计),+3.54 / +3.61 / +1.29,final_evaluation/randomcrop_ablation_report.md,B 减 A 的直接差值
+44.61 - 41.05 差额分解,+3.556 pp,本核查,= 模型效应 +3.539 pp（A42clean→B42）+ 清洗效应 +0.0165 pp（2445→2444）

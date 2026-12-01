@@ -1,0 +1,28 @@
+﻿filename,group,label,fa2_top1,m0_top1,fa2_conf,m0_conf,duration_s,note
+gargan/XC835972.ogg,both_correct,Spatula querquedula,59,59,0.9999899864196777,0.9999899864196777,9.161,可用于演示正确识别
+gargan/XC650914.ogg,both_correct,Spatula querquedula,59,59,0.9999799728393555,0.9999399781227112,3.312,可用于演示正确识别
+gargan/XC644633.ogg,both_correct,Spatula querquedula,59,59,0.9999099969863892,0.9997599720954895,5.832,可用于演示正确识别
+comsan/XC824136.ogg,both_correct,Actitis hypoleucos,44,44,0.999809980392456,0.9998400211334229,63.228,可用于演示正确识别
+comsan/XC319861.ogg,both_correct,Actitis hypoleucos,44,44,0.9997599720954895,0.9996799826622009,28.682,可用于演示正确识别
+litgre1/XC642684.ogg,both_correct,Tachybaptus ruficollis,107,107,0.9996899962425232,0.9994000196456909,6.113,可用于演示正确识别
+woosan/XC145338.ogg,fa2_fixes_m0,Tringa glareola,177,115,0.7277799844741821,0.5886499881744385,9.065,用于说明 FA2 的改进
+grnwar1/XC472276.ogg,fa2_fixes_m0,Phylloscopus nitidus,72,70,0.6669700145721436,0.5637000203132629,18.05,用于说明 FA2 的改进
+wemhar1/XC552445.ogg,fa2_fixes_m0,Circus aeruginosus,166,65,0.6393100023269653,0.4896799921989441,2.638,用于说明 FA2 的改进
+commoo3/XC548535.ogg,fa2_fixes_m0,Gallinula chloropus,40,66,0.6304500102996826,0.7152900099754333,5.094,用于说明 FA2 的改进
+commoo3/XC622555.ogg,fa2_fixes_m0,Gallinula chloropus,40,57,0.626579999923706,0.4348900020122528,8.359,用于说明 FA2 的改进
+comtai1/XC116528.ogg,fa2_fixes_m0,Orthotomus sutorius,45,2,0.6065199971199036,0.45879998803138733,3.945,用于说明 FA2 的改进
+comgre/XC665790.ogg,fa2_regression,Tringa nebularia,41,37,0.7064300179481506,0.7924200296401978,5.537,如实展示 FA2 的退步案例
+grecou1/XC450275.ogg,fa2_regression,Centropus sinensis,142,64,0.6233599781990051,0.41903001070022583,6.113,如实展示 FA2 的退步案例
+lirplo/XC632884.ogg,fa2_regression,Charadrius dubius,57,105,0.5725700259208679,0.6488500237464905,11.544,如实展示 FA2 的退步案例
+bcnher/XC548600.ogg,fa2_regression,Nycticorax nycticorax,9,10,0.5540199875831604,0.4752500057220459,10.606,如实展示 FA2 的退步案例
+litgre1/XC562902.ogg,fa2_regression,Tachybaptus ruficollis,57,107,0.5537800192832947,0.2928699851036072,5.903,如实展示 FA2 的退步案例
+comros/XC328076.ogg,fa2_regression,Carpodacus erythrinus,71,43,0.5392100214958191,0.3411799967288971,9.96,如实展示 FA2 的退步案例
+graher1/XC530884.ogg,both_wrong,Ardea cinerea,57,57,0.9916099905967712,0.9640300273895264,6.687,如实展示失败案例
+emedov2/XC665893.ogg,both_wrong,Chalcophaps indica,73,73,0.9906799793243408,0.9954900145530701,7.032,如实展示失败案例
+greegr/XC116544.ogg,both_wrong,Ardea alba,106,106,0.9849200248718262,0.9821400046348572,2.273,如实展示失败案例
+greegr/XC290049.ogg,both_wrong,Ardea alba,106,106,0.9641900062561035,0.9229300022125244,2.978,如实展示失败案例
+purher1/XC748508.ogg,both_wrong,Ardea purpurea,62,62,0.9523699879646301,0.8754199743270874,11.049,如实展示失败案例
+hoopoe/XC208153.ogg,both_wrong,Upupa epops,55,55,0.942080020904541,0.8956599831581116,33.019,如实展示失败案例
+gargan/XC630148.ogg,fa2_windows_disagree_but_avg_ok,Spatula querquedula,59,59,0.8845900297164917,0.8506699800491333,14.237,展示多窗口平均的作用
+bkskit1/XC352476.ogg,fa2_windows_disagree_but_avg_ok,Elanus caeruleus,13,13,0.8325600028038025,0.7236999869346619,23.641,展示多窗口平均的作用
+blrwar1/XC562700.ogg,fa2_windows_disagree_but_avg_ok,Acrocephalus dumetorum,20,20,0.830590009689331,0.8865799903869629,37.172,展示多窗口平均的作用

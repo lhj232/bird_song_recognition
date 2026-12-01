@@ -1,0 +1,22 @@
+# 实验二：拓扑收缩机制消融实验
+# 目的：验证动态拓扑收缩机制对噪声鲁棒性的贡献
+experiment:
+  name: "exp02_topology_ablation"
+  description: "对比开启/关闭动态拓扑收缩机制对噪声环境下识别准确率的影响"
+
+  data_config: "configs/data/birdclef2024.yaml"
+  augmentation_config: "configs/data/augmentation.yaml"
+
+  frontend_config: "configs/frontend/mcaf.yaml"
+  backbone_config: "configs/backbone/mamba/mamba.yaml"
+
+  topology_config:
+    persistent_homology: "configs/topology/persistent_homology.yaml"
+    topo_loss: "configs/topology/topo_loss.yaml"
+    meta_controller: "configs/topology/meta_controller.yaml"
+
+  train_config: "configs/train/bilevel_train.yaml"
+
+  ablation:
+    enable_topology_loss: true
+    meta_controller_mode: "heuristic"   # 对照 "rl"

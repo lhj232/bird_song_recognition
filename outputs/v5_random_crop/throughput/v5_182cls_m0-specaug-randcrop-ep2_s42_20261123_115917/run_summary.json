@@ -1,0 +1,50 @@
+{
+  "arch": "m0+specaug+random_crop",
+  "epochs": 2,
+  "seed": 42,
+  "exp_dir": "outputs\\v5_random_crop\\throughput\\v5_182cls_m0-specaug-randcrop-ep2_s42_20261123_115917",
+  "params": {
+    "total": 507190,
+    "trainable": 507190,
+    "group:backbone": 507190
+  },
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "sha256_train": "f8b9c3ef6b4cc6271c0092d72a84a3c256f234754adf290abb5727ecc002db6a",
+    "sha256_val": "f3ab67b710b9fd951f47ab5af44886c49a5fc3bd9a7bbeea22635aaaee3b735e",
+    "intersection": 0,
+    "train_source": "online_random_crop_from_raw_ogg",
+    "val_source": "cached_head_5s (unchanged)"
+  },
+  "random_crop": {
+    "audio_root": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio",
+    "target_num_samples": 160000,
+    "sample_rate": 32000,
+    "seed": 42,
+    "num_workers": 4,
+    "decode": "torchaudio.load(frame_offset, num_frames) — OGG seek，仅解码所需 5 秒",
+    "crop_rule": "start ~ U{0, L-n}；L<n 时末尾补零（与 audio_cleaning.fix_length 一致）",
+    "per_worker_rng": "random.Random(seed*100003 + worker_id)"
+  },
+  "epoch_seconds": [
+    81.98786330223083,
+    28.13793683052063
+  ],
+  "epoch_seconds_first": 81.98786330223083,
+  "epoch_seconds_rest_mean": 28.13793683052063,
+  "train_seconds_total": 110.26031947135925,
+  "gpu_peak_mem_MB_training": 466.56787109375,
+  "best_epoch": 1,
+  "best_val_selection_value": 0.2483446659598407,
+  "val_best": {
+    "loss": 0.5306800491624064,
+    "accuracy": 0.4601226993865031,
+    "f1_macro": 0.2483446659598407,
+    "precision_macro": 0.2690687041342294,
+    "recall_macro": 0.2643941171100348,
+    "num_samples": 2445
+  },
+  "not_evaluated_test": true,
+  "note": "epochs<30 时为吞吐探针，cosine 周期随之改变，指标不可与 30-epoch 基线比较"
+}

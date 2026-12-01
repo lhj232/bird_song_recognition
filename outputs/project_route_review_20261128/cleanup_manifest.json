@@ -1,0 +1,1475 @@
+{
+  "deleted": [
+    {
+      "path": "mambabird\\__pycache__",
+      "kind": "dir",
+      "bytes": 331
+    },
+    {
+      "path": "mambabird\\backbone\\__pycache__",
+      "kind": "dir",
+      "bytes": 3619
+    },
+    {
+      "path": "mambabird\\backbone\\cnn\\__pycache__",
+      "kind": "dir",
+      "bytes": 2701
+    },
+    {
+      "path": "mambabird\\backbone\\mamba\\__pycache__",
+      "kind": "dir",
+      "bytes": 2852
+    },
+    {
+      "path": "mambabird\\data\\__pycache__",
+      "kind": "dir",
+      "bytes": 14346
+    },
+    {
+      "path": "mambabird\\data\\datasets\\__pycache__",
+      "kind": "dir",
+      "bytes": 7391
+    },
+    {
+      "path": "mambabird\\data\\preprocessing\\__pycache__",
+      "kind": "dir",
+      "bytes": 4525
+    },
+    {
+      "path": "mambabird\\evaluators\\__pycache__",
+      "kind": "dir",
+      "bytes": 15799
+    },
+    {
+      "path": "mambabird\\frontend\\__pycache__",
+      "kind": "dir",
+      "bytes": 5625
+    },
+    {
+      "path": "mambabird\\metrics\\__pycache__",
+      "kind": "dir",
+      "bytes": 1457
+    },
+    {
+      "path": "mambabird\\models\\__pycache__",
+      "kind": "dir",
+      "bytes": 8725
+    },
+    {
+      "path": "mambabird\\topology\\__pycache__",
+      "kind": "dir",
+      "bytes": 45511
+    },
+    {
+      "path": "mambabird\\trainer\\__pycache__",
+      "kind": "dir",
+      "bytes": 29220
+    },
+    {
+      "path": "mambabird\\utils\\__pycache__",
+      "kind": "dir",
+      "bytes": 3514
+    },
+    {
+      "path": "mambabird\\v5\\__pycache__",
+      "kind": "dir",
+      "bytes": 119805
+    },
+    {
+      "path": "mambabird\\v5\\diagnostics\\__pycache__",
+      "kind": "dir",
+      "bytes": 13640
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\__pycache__",
+      "kind": "dir",
+      "bytes": 2922
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\__pycache__",
+      "kind": "dir",
+      "bytes": 77088
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 70945
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\commands\\__pycache__",
+      "kind": "dir",
+      "bytes": 100230
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\distributions\\__pycache__",
+      "kind": "dir",
+      "bytes": 10691
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\index\\__pycache__",
+      "kind": "dir",
+      "bytes": 52183
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\locations\\__pycache__",
+      "kind": "dir",
+      "bytes": 24109
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 43840
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\metadata\\importlib\\__pycache__",
+      "kind": "dir",
+      "bytes": 19768
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\models\\__pycache__",
+      "kind": "dir",
+      "bytes": 46092
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\network\\__pycache__",
+      "kind": "dir",
+      "bytes": 45227
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\operations\\__pycache__",
+      "kind": "dir",
+      "bytes": 25567
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__",
+      "kind": "dir",
+      "bytes": 15380
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\operations\\install\\__pycache__",
+      "kind": "dir",
+      "bytes": 26390
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\req\\__pycache__",
+      "kind": "dir",
+      "bytes": 76106
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\__pycache__",
+      "kind": "dir",
+      "bytes": 1290
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\legacy\\__pycache__",
+      "kind": "dir",
+      "bytes": 15198
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__",
+      "kind": "dir",
+      "bytes": 75922
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\utils\\__pycache__",
+      "kind": "dir",
+      "bytes": 107417
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_internal\\vcs\\__pycache__",
+      "kind": "dir",
+      "bytes": 51331
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\__pycache__",
+      "kind": "dir",
+      "bytes": 95812
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\cachecontrol\\__pycache__",
+      "kind": "dir",
+      "bytes": 30170
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\cachecontrol\\caches\\__pycache__",
+      "kind": "dir",
+      "bytes": 7010
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\certifi\\__pycache__",
+      "kind": "dir",
+      "bytes": 2751
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\__pycache__",
+      "kind": "dir",
+      "bytes": 727170
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 3278
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 8429
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\colorama\\__pycache__",
+      "kind": "dir",
+      "bytes": 24035
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\colorama\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 28626
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\distlib\\__pycache__",
+      "kind": "dir",
+      "bytes": 296162
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\distro\\__pycache__",
+      "kind": "dir",
+      "bytes": 43316
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\idna\\__pycache__",
+      "kind": "dir",
+      "bytes": 207248
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\msgpack\\__pycache__",
+      "kind": "dir",
+      "bytes": 35144
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 79385
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pkg_resources\\__pycache__",
+      "kind": "dir",
+      "bytes": 100582
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\platformdirs\\__pycache__",
+      "kind": "dir",
+      "bytes": 38415
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\__pycache__",
+      "kind": "dir",
+      "bytes": 115795
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\filters\\__pycache__",
+      "kind": "dir",
+      "bytes": 29631
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\formatters\\__pycache__",
+      "kind": "dir",
+      "bytes": 111805
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\lexers\\__pycache__",
+      "kind": "dir",
+      "bytes": 97850
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\styles\\__pycache__",
+      "kind": "dir",
+      "bytes": 3394
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pyparsing\\__pycache__",
+      "kind": "dir",
+      "bytes": 301043
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pyparsing\\diagram\\__pycache__",
+      "kind": "dir",
+      "bytes": 16604
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\__pycache__",
+      "kind": "dir",
+      "bytes": 12381
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__",
+      "kind": "dir",
+      "bytes": 10576
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\requests\\__pycache__",
+      "kind": "dir",
+      "bytes": 146488
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\resolvelib\\__pycache__",
+      "kind": "dir",
+      "bytes": 32248
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\resolvelib\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 624
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\rich\\__pycache__",
+      "kind": "dir",
+      "bytes": 1007024
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\tenacity\\__pycache__",
+      "kind": "dir",
+      "bytes": 50018
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\tomli\\__pycache__",
+      "kind": "dir",
+      "bytes": 20742
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\__pycache__",
+      "kind": "dir",
+      "bytes": 118140
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\__pycache__",
+      "kind": "dir",
+      "bytes": 56909
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\_securetransport\\__pycache__",
+      "kind": "dir",
+      "bytes": 20096
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\packages\\__pycache__",
+      "kind": "dir",
+      "bytes": 27900
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\packages\\backports\\__pycache__",
+      "kind": "dir",
+      "bytes": 1566
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\util\\__pycache__",
+      "kind": "dir",
+      "bytes": 73823
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pip\\_vendor\\webencodings\\__pycache__",
+      "kind": "dir",
+      "bytes": 24673
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pkg_resources\\__pycache__",
+      "kind": "dir",
+      "bytes": 115723
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pkg_resources\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 56742
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pkg_resources\\tests\\data\\my-test-package-source\\__pycache__",
+      "kind": "dir",
+      "bytes": 344
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\__pycache__",
+      "kind": "dir",
+      "bytes": 197430
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\interchange\\__pycache__",
+      "kind": "dir",
+      "bytes": 40304
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\parquet\\__pycache__",
+      "kind": "dir",
+      "bytes": 83378
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 1510169
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\tests\\interchange\\__pycache__",
+      "kind": "dir",
+      "bytes": 21212
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\tests\\parquet\\__pycache__",
+      "kind": "dir",
+      "bytes": 195024
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\pyarrow\\vendored\\__pycache__",
+      "kind": "dir",
+      "bytes": 34086
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\__pycache__",
+      "kind": "dir",
+      "bytes": 265919
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\command\\__pycache__",
+      "kind": "dir",
+      "bytes": 241913
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 2513
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\config\\__pycache__",
+      "kind": "dir",
+      "bytes": 78277
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\__pycache__",
+      "kind": "dir",
+      "bytes": 122532
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 401774
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\tests\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 561
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\tests\\config\\__pycache__",
+      "kind": "dir",
+      "bytes": 77124
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\tests\\config\\downloads\\__pycache__",
+      "kind": "dir",
+      "bytes": 2919
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\tests\\integration\\__pycache__",
+      "kind": "dir",
+      "bytes": 9607
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\__pycache__",
+      "kind": "dir",
+      "bytes": 185308
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\command\\__pycache__",
+      "kind": "dir",
+      "bytes": 130796
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 3307
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\__pycache__",
+      "kind": "dir",
+      "bytes": 80869
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 24275
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 166958
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_distutils\\tests\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 873
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\__pycache__",
+      "kind": "dir",
+      "bytes": 100373
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\autocommand\\__pycache__",
+      "kind": "dir",
+      "bytes": 16271
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\__pycache__",
+      "kind": "dir",
+      "bytes": 290
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\__pycache__",
+      "kind": "dir",
+      "bytes": 72266
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 1058
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 59479
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 2554
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\inflect\\__pycache__",
+      "kind": "dir",
+      "bytes": 74110
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\inflect\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 582
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\__pycache__",
+      "kind": "dir",
+      "bytes": 11129
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\collections\\__pycache__",
+      "kind": "dir",
+      "bytes": 32270
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\functools\\__pycache__",
+      "kind": "dir",
+      "bytes": 19286
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\text\\__pycache__",
+      "kind": "dir",
+      "bytes": 24054
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\more_itertools\\__pycache__",
+      "kind": "dir",
+      "bytes": 167963
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 128109
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\licenses\\__pycache__",
+      "kind": "dir",
+      "bytes": 43652
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\platformdirs\\__pycache__",
+      "kind": "dir",
+      "bytes": 61023
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\__pycache__",
+      "kind": "dir",
+      "bytes": 20770
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\typeguard\\__pycache__",
+      "kind": "dir",
+      "bytes": 93206
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\__pycache__",
+      "kind": "dir",
+      "bytes": 42178
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 22561
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\vendored\\__pycache__",
+      "kind": "dir",
+      "bytes": 228
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\vendored\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 104599
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\__pycache__",
+      "kind": "dir",
+      "bytes": 20234
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 691
+    },
+    {
+      "path": "outputs\\external_validation\\birdset_preflight\\env\\Lib\\site-packages\\_distutils_hack\\__pycache__",
+      "kind": "dir",
+      "bytes": 8528
+    },
+    {
+      "path": "outputs\\external_validation\\wabad_statistical_audit\\scripts\\__pycache__",
+      "kind": "dir",
+      "bytes": 2555
+    },
+    {
+      "path": "outputs\\external_validation\\wabad_temporal_stability_v1\\v7b\\__pycache__",
+      "kind": "dir",
+      "bytes": 6248
+    },
+    {
+      "path": "outputs\\v6_fa2_randomcrop\\final_evaluation\\scripts\\__pycache__",
+      "kind": "dir",
+      "bytes": 2725
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\code\\__pycache__",
+      "kind": "dir",
+      "bytes": 2902
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\__pycache__",
+      "kind": "dir",
+      "bytes": 1663
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\coloredlogs\\__pycache__",
+      "kind": "dir",
+      "bytes": 91762
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\coloredlogs\\converter\\__pycache__",
+      "kind": "dir",
+      "bytes": 13998
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\flatbuffers\\__pycache__",
+      "kind": "dir",
+      "bytes": 82342
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\humanfriendly\\__pycache__",
+      "kind": "dir",
+      "bytes": 193139
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\humanfriendly\\terminal\\__pycache__",
+      "kind": "dir",
+      "bytes": 50893
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\__pycache__",
+      "kind": "dir",
+      "bytes": 9988
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\backend\\__pycache__",
+      "kind": "dir",
+      "bytes": 8298
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\capi\\__pycache__",
+      "kind": "dir",
+      "bytes": 62126
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\datasets\\__pycache__",
+      "kind": "dir",
+      "bytes": 614
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\__pycache__",
+      "kind": "dir",
+      "bytes": 311986
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\CalTableFlatBuffers\\__pycache__",
+      "kind": "dir",
+      "bytes": 6061
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\execution_providers\\qnn\\__pycache__",
+      "kind": "dir",
+      "bytes": 47008
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\fusions\\__pycache__",
+      "kind": "dir",
+      "bytes": 22716
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\neural_compressor\\__pycache__",
+      "kind": "dir",
+      "bytes": 60180
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\quantization\\operators\\__pycache__",
+      "kind": "dir",
+      "bytes": 58674
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\__pycache__",
+      "kind": "dir",
+      "bytes": 150427
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\mobile_helpers\\__pycache__",
+      "kind": "dir",
+      "bytes": 19755
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\ort_format_model\\__pycache__",
+      "kind": "dir",
+      "bytes": 31565
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\ort_format_model\\ort_flatbuffers_py\\__pycache__",
+      "kind": "dir",
+      "bytes": 226
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\ort_format_model\\ort_flatbuffers_py\\fbs\\__pycache__",
+      "kind": "dir",
+      "bytes": 182260
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\qdq_helpers\\__pycache__",
+      "kind": "dir",
+      "bytes": 1282
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\tools\\qnn\\__pycache__",
+      "kind": "dir",
+      "bytes": 20145
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\__pycache__",
+      "kind": "dir",
+      "bytes": 744014
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\bart\\__pycache__",
+      "kind": "dir",
+      "bytes": 3722
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\bert\\__pycache__",
+      "kind": "dir",
+      "bytes": 8465
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\gpt2\\__pycache__",
+      "kind": "dir",
+      "bytes": 75157
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\llama\\__pycache__",
+      "kind": "dir",
+      "bytes": 84843
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\longformer\\__pycache__",
+      "kind": "dir",
+      "bytes": 33933
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\phi2\\__pycache__",
+      "kind": "dir",
+      "bytes": 22185
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\sam2\\__pycache__",
+      "kind": "dir",
+      "bytes": 69198
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\stable_diffusion\\__pycache__",
+      "kind": "dir",
+      "bytes": 198295
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\t5\\__pycache__",
+      "kind": "dir",
+      "bytes": 36484
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\onnxruntime\\transformers\\models\\whisper\\__pycache__",
+      "kind": "dir",
+      "bytes": 109889
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\__pycache__",
+      "kind": "dir",
+      "bytes": 2856
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\__pycache__",
+      "kind": "dir",
+      "bytes": 76890
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 70681
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\commands\\__pycache__",
+      "kind": "dir",
+      "bytes": 99834
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\distributions\\__pycache__",
+      "kind": "dir",
+      "bytes": 10581
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\index\\__pycache__",
+      "kind": "dir",
+      "bytes": 52095
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\locations\\__pycache__",
+      "kind": "dir",
+      "bytes": 24021
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 43752
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\metadata\\importlib\\__pycache__",
+      "kind": "dir",
+      "bytes": 19680
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\models\\__pycache__",
+      "kind": "dir",
+      "bytes": 45828
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\network\\__pycache__",
+      "kind": "dir",
+      "bytes": 45051
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\operations\\__pycache__",
+      "kind": "dir",
+      "bytes": 25479
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__",
+      "kind": "dir",
+      "bytes": 15204
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\operations\\install\\__pycache__",
+      "kind": "dir",
+      "bytes": 26302
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\req\\__pycache__",
+      "kind": "dir",
+      "bytes": 75974
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\__pycache__",
+      "kind": "dir",
+      "bytes": 1246
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\legacy\\__pycache__",
+      "kind": "dir",
+      "bytes": 15154
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__",
+      "kind": "dir",
+      "bytes": 75724
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\utils\\__pycache__",
+      "kind": "dir",
+      "bytes": 106801
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_internal\\vcs\\__pycache__",
+      "kind": "dir",
+      "bytes": 51199
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\__pycache__",
+      "kind": "dir",
+      "bytes": 95746
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\cachecontrol\\__pycache__",
+      "kind": "dir",
+      "bytes": 29950
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\cachecontrol\\caches\\__pycache__",
+      "kind": "dir",
+      "bytes": 6944
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\certifi\\__pycache__",
+      "kind": "dir",
+      "bytes": 2685
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\__pycache__",
+      "kind": "dir",
+      "bytes": 726202
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 3234
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\chardet\\metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 8385
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\colorama\\__pycache__",
+      "kind": "dir",
+      "bytes": 23903
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\colorama\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 28472
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\distlib\\__pycache__",
+      "kind": "dir",
+      "bytes": 295876
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\distro\\__pycache__",
+      "kind": "dir",
+      "bytes": 43250
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\idna\\__pycache__",
+      "kind": "dir",
+      "bytes": 207072
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\msgpack\\__pycache__",
+      "kind": "dir",
+      "bytes": 35056
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 79143
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pkg_resources\\__pycache__",
+      "kind": "dir",
+      "bytes": 100538
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\platformdirs\\__pycache__",
+      "kind": "dir",
+      "bytes": 38239
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\__pycache__",
+      "kind": "dir",
+      "bytes": 115443
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\filters\\__pycache__",
+      "kind": "dir",
+      "bytes": 29609
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\formatters\\__pycache__",
+      "kind": "dir",
+      "bytes": 111497
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\lexers\\__pycache__",
+      "kind": "dir",
+      "bytes": 97784
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pygments\\styles\\__pycache__",
+      "kind": "dir",
+      "bytes": 3372
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pyparsing\\__pycache__",
+      "kind": "dir",
+      "bytes": 300823
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pyparsing\\diagram\\__pycache__",
+      "kind": "dir",
+      "bytes": 16582
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\__pycache__",
+      "kind": "dir",
+      "bytes": 12315
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__",
+      "kind": "dir",
+      "bytes": 10532
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\requests\\__pycache__",
+      "kind": "dir",
+      "bytes": 146092
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\resolvelib\\__pycache__",
+      "kind": "dir",
+      "bytes": 32138
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\resolvelib\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 580
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\rich\\__pycache__",
+      "kind": "dir",
+      "bytes": 1005352
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\tenacity\\__pycache__",
+      "kind": "dir",
+      "bytes": 49776
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\tomli\\__pycache__",
+      "kind": "dir",
+      "bytes": 20654
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\__pycache__",
+      "kind": "dir",
+      "bytes": 117898
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\__pycache__",
+      "kind": "dir",
+      "bytes": 56755
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\_securetransport\\__pycache__",
+      "kind": "dir",
+      "bytes": 20030
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\packages\\__pycache__",
+      "kind": "dir",
+      "bytes": 27856
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\packages\\backports\\__pycache__",
+      "kind": "dir",
+      "bytes": 1522
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\urllib3\\util\\__pycache__",
+      "kind": "dir",
+      "bytes": 73537
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pip\\_vendor\\webencodings\\__pycache__",
+      "kind": "dir",
+      "bytes": 24563
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pkg_resources\\__pycache__",
+      "kind": "dir",
+      "bytes": 115701
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pkg_resources\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 56588
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pkg_resources\\tests\\data\\my-test-package-source\\__pycache__",
+      "kind": "dir",
+      "bytes": 322
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\__pycache__",
+      "kind": "dir",
+      "bytes": 26365
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\clipboard\\__pycache__",
+      "kind": "dir",
+      "bytes": 7282
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\configuration\\__pycache__",
+      "kind": "dir",
+      "bytes": 765
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\console\\__pycache__",
+      "kind": "dir",
+      "bytes": 43375
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\keysyms\\__pycache__",
+      "kind": "dir",
+      "bytes": 14800
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\lineeditor\\__pycache__",
+      "kind": "dir",
+      "bytes": 37693
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\logger\\__pycache__",
+      "kind": "dir",
+      "bytes": 4799
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\pyreadline3\\modes\\__pycache__",
+      "kind": "dir",
+      "bytes": 105669
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\__pycache__",
+      "kind": "dir",
+      "bytes": 265193
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\command\\__pycache__",
+      "kind": "dir",
+      "bytes": 241385
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 2403
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\config\\__pycache__",
+      "kind": "dir",
+      "bytes": 78167
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\config\\_validate_pyproject\\__pycache__",
+      "kind": "dir",
+      "bytes": 122400
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 400718
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\tests\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 517
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\tests\\config\\__pycache__",
+      "kind": "dir",
+      "bytes": 76992
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\tests\\config\\downloads\\__pycache__",
+      "kind": "dir",
+      "bytes": 2875
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\tests\\integration\\__pycache__",
+      "kind": "dir",
+      "bytes": 9541
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\__pycache__",
+      "kind": "dir",
+      "bytes": 184692
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\command\\__pycache__",
+      "kind": "dir",
+      "bytes": 130356
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 3241
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\__pycache__",
+      "kind": "dir",
+      "bytes": 80737
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\compilers\\C\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 24165
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 166166
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_distutils\\tests\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 829
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\__pycache__",
+      "kind": "dir",
+      "bytes": 100351
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\autocommand\\__pycache__",
+      "kind": "dir",
+      "bytes": 16139
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\__pycache__",
+      "kind": "dir",
+      "bytes": 268
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\__pycache__",
+      "kind": "dir",
+      "bytes": 72222
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\backports\\tarfile\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 1014
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\__pycache__",
+      "kind": "dir",
+      "bytes": 59281
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\importlib_metadata\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 2488
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\inflect\\__pycache__",
+      "kind": "dir",
+      "bytes": 74088
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\inflect\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 538
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\__pycache__",
+      "kind": "dir",
+      "bytes": 11107
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\collections\\__pycache__",
+      "kind": "dir",
+      "bytes": 32248
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\functools\\__pycache__",
+      "kind": "dir",
+      "bytes": 19264
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\jaraco\\text\\__pycache__",
+      "kind": "dir",
+      "bytes": 23922
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\more_itertools\\__pycache__",
+      "kind": "dir",
+      "bytes": 167897
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 127801
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\packaging\\licenses\\__pycache__",
+      "kind": "dir",
+      "bytes": 43608
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\platformdirs\\__pycache__",
+      "kind": "dir",
+      "bytes": 60847
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\tomli\\__pycache__",
+      "kind": "dir",
+      "bytes": 20682
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\typeguard\\__pycache__",
+      "kind": "dir",
+      "bytes": 92920
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\__pycache__",
+      "kind": "dir",
+      "bytes": 41980
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\cli\\__pycache__",
+      "kind": "dir",
+      "bytes": 22451
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\vendored\\__pycache__",
+      "kind": "dir",
+      "bytes": 206
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\wheel\\vendored\\packaging\\__pycache__",
+      "kind": "dir",
+      "bytes": 104313
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\__pycache__",
+      "kind": "dir",
+      "bytes": 20190
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\setuptools\\_vendor\\zipp\\compat\\__pycache__",
+      "kind": "dir",
+      "bytes": 647
+    },
+    {
+      "path": "outputs\\v6_perch_fusion\\env\\Lib\\site-packages\\_distutils_hack\\__pycache__",
+      "kind": "dir",
+      "bytes": 8484
+    },
+    {
+      "path": "research\\V3_mCAF\\models\\__pycache__",
+      "kind": "dir",
+      "bytes": 13186
+    },
+    {
+      "path": "research\\V3_mCAF\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 8066
+    },
+    {
+      "path": "research\\V4_dynamic_topology\\models\\__pycache__",
+      "kind": "dir",
+      "bytes": 14094
+    },
+    {
+      "path": "research\\V4_dynamic_topology\\tests\\__pycache__",
+      "kind": "dir",
+      "bytes": 8765
+    },
+    {
+      "path": "scripts\\__pycache__",
+      "kind": "dir",
+      "bytes": 5854
+    },
+    {
+      "path": "scripts\\v5\\__pycache__",
+      "kind": "dir",
+      "bytes": 45964
+    },
+    {
+      "path": "web_app\\__pycache__",
+      "kind": "dir",
+      "bytes": 6137
+    },
+    {
+      "path": "web_app\\backend\\__pycache__",
+      "kind": "dir",
+      "bytes": 49498
+    },
+    {
+      "path": "web_app\\backend\\routers\\__pycache__",
+      "kind": "dir",
+      "bytes": 71511
+    },
+    {
+      "path": "web_app\\backend\\scripts\\__pycache__",
+      "kind": "dir",
+      "bytes": 2030
+    },
+    {
+      "path": "web_app\\backend\\services\\__pycache__",
+      "kind": "dir",
+      "bytes": 49464
+    },
+    {
+      "path": "web_app\\backend\\services\\adapters\\__pycache__",
+      "kind": "dir",
+      "bytes": 20714
+    },
+    {
+      "path": "outputs\\final_research\\user_manual_v2.0\\~$mbaBird_V1.0_用户手册_V2.docx",
+      "kind": "file",
+      "bytes": 162
+    },
+    {
+      "path": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151248_pilot",
+      "kind": "dir",
+      "bytes": 6411400
+    },
+    {
+      "path": "outputs\\V3_mCAF\\runs\\mcaf_sinkhorn_s42_20261127_154243_smoke",
+      "kind": "dir",
+      "bytes": 440
+    },
+    {
+      "path": "outputs\\V3_mCAF\\runs\\mcaf_free_s44_20261128_114252_formal_B_s44_retry",
+      "kind": "dir",
+      "bytes": 2435
+    },
+    {
+      "path": "outputs\\V4_dynamic_topology\\pilot\\run.log",
+      "kind": "file",
+      "bytes": 15
+    }
+  ],
+  "preserved": "frozen reports/checkpoints/logs/JSON; final V3/V4 archives; source code"
+}

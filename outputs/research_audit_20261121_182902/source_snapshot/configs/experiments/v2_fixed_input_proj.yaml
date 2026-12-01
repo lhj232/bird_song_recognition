@@ -1,0 +1,84 @@
+# =============================================================================
+# V2 修复重跑：BirdCLEF2024 + LogMel + AudioMamba
+#
+# 与 v2_logmel_audiomamba.yaml（20260622 那次 48.30%）的唯一区别：
+#   1. audio_mamba.py 修复：input_proj 从 forward 内惰性创建
+#      改为 __init__ 中创建，确保进入优化器（旧版全程冻结在随机初始化）。
+#   2. 显式声明 train_random_crop: true，恢复旧 V2 的随机裁剪增强。
+#
+# 其余全部超参（batch 8 / lr 3e-4 / workers 0 / AMP off / 30 epoch / seed 42）
+# 与旧 V2 完全一致，保证"只差一个变量（input_proj 可学习）"。
+#
+# 目的：得到一条无机制缺陷的 V2 基线。注意本轮的准确率不保证高于 48.30%，
+#      冻结的随机投影有时起固定随机特征作用，去掉它可能变好也可能变差。
+# =============================================================================
+
+experiment:
+  name: "v2_fixed_input_proj"          # ← 改动 1：目录名带 fixed 标记
+  description: "V2修复重跑：input_proj 进入优化器后的 AudioMamba 基线"
+  output_root: "experiments"
+  random_seed: 42
+
+# ---------------- 数据配置（与旧 V2 完全一致） ----------------
+data:
+  raw_data_dir: "data_raw/birdclef2024"
+  metadata_csv: "data_raw/birdclef2024/train_metadata.csv"
+  audio_subdir: "train_audio"
+  filename_column: "filename"
+  label_column: "primary_label"
+
+  sample_rate: 32000
+  clip_duration: 5.0
+
+  train_random_crop: true              # ← 改动 2：显式化裁剪策略（旧 V2 行为）
+
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42
+
+  dataloader:
+    batch_size: 8
+    num_workers: 0
+    shuffle_train: true
+    pin_memory: true
+
+# ---------------- 前端配置（与旧 V2 完全一致：LogMel） ----------------
+frontend:
+  type: "logmel"
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+
+# ---------------- 骨干网络配置（与旧 V2 完全一致） ----------------
+backbone:
+  type: "audiomamba"
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  num_classes: -1                     # 由 train.py 动态注入 182
+
+# ---------------- 训练配置（与旧 V2 完全一致） ----------------
+train:
+  epochs: 30
+  device: "cuda"
+
+  optimizer:
+    type: "adamw"
+    learning_rate: 0.0003
+    weight_decay: 1.0e-4
+
+  scheduler:
+    type: "cosine_annealing"
+
+  mixed_precision: false
+  gradient_clip_norm: 5.0
+  checkpoint_save_interval_epochs: 5
+  log_interval_steps: 10

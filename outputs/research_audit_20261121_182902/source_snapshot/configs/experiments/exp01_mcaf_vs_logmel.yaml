@@ -1,0 +1,17 @@
+# 实验一：mCAF 前端有效性验证
+# 目的：验证 mCAF 相比 LogMel/LEAF 在低 SNR 条件下的识别准确率与梯度稳定性优势
+experiment:
+  name: "exp01_mcaf_vs_logmel"
+  description: "对比 mCAF / LogMel / LEAF 三种前端在低SNR环境下的表现"
+
+  data_config: "configs/data/birdclef2024.yaml"
+  augmentation_config: "configs/data/augmentation.yaml"
+
+  frontend_config: "configs/frontend/mcaf.yaml"   # 可切换为 logmel.yaml / leaf.yaml
+  backbone_config: "configs/backbone/cnn/resnet.yaml"
+
+  train_config: "configs/train/base_train.yaml"
+
+  ablation:
+    enable_topology_loss: false
+    enable_mcaf_manifold_constraint: true

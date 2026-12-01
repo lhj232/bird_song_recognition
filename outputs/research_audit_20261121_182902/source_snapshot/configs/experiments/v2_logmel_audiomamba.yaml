@@ -1,0 +1,73 @@
+# =============================================================================
+# V2 实验配置：BirdCLEF2024 + LogMel + AudioMamba
+# 直接复用V1已验证的数据/前端/训练流程，仅切换骨干网络为AudioMamba，
+# 用于实验三"多模型全面对比"中CNN与Mamba的性能对比。
+# =============================================================================
+
+experiment:
+  name: "v2_logmel_audiomamba"
+  description: "V2：LogMel前端 + AudioMamba骨干网络的鸟声分类实验"
+  output_root: "experiments"
+  random_seed: 42
+
+# ---------------- 数据配置（与V1完全一致，保证公平对比） ----------------
+data:
+  raw_data_dir: "data_raw/birdclef2024"
+  metadata_csv: "data_raw/birdclef2024/train_metadata.csv"
+  audio_subdir: "train_audio"
+  filename_column: "filename"
+  label_column: "primary_label"
+
+  sample_rate: 32000
+  clip_duration: 5.0
+
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42
+
+  dataloader:
+    batch_size: 8
+    num_workers: 0
+    shuffle_train: true
+    pin_memory: true
+
+# ---------------- 前端配置（与V1完全一致：LogMel） ----------------
+frontend:
+  type: "logmel"
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+
+# ---------------- 骨干网络配置（V2新增：AudioMamba） ----------------
+backbone:
+  type: "audiomamba"
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  num_classes: -1
+
+# ---------------- 训练配置（与V1一致，便于公平对比指标） ----------------
+train:
+  epochs: 30
+  device: "cuda"
+
+  optimizer:
+    type: "adamw"
+    learning_rate: 0.0003
+    weight_decay: 1.0e-4
+
+  scheduler:
+    type: "cosine_annealing"
+
+  mixed_precision: false
+  gradient_clip_norm: 5.0
+  checkpoint_save_interval_epochs: 5
+  log_interval_steps: 10

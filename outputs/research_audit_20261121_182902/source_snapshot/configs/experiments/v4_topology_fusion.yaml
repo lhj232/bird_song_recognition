@@ -1,0 +1,100 @@
+# =============================================================================
+# V4 实验配置：AudioMamba + Topology Feature Fusion
+# 完整继承 V2 训练超参，保证 Experiment A（baseline）与 B（fusion）公平对比
+# =============================================================================
+
+experiment:
+  name: "v4_topology_fusion"
+  description: "V4: AudioMamba + TopologyEmbedding 特征级融合"
+  output_root: "experiments"
+  random_seed: 42           # 与V2完全相同，保证数据划分一致
+
+# ── 数据配置（与V2完全一致）──
+data:
+  raw_data_dir: "data_raw/birdclef2024"
+  metadata_csv: "data_raw/birdclef2024/train_metadata.csv"
+  audio_subdir: "train_audio"
+  filename_column: "filename"
+  label_column: "primary_label"
+  sample_rate: 32000
+  clip_duration: 5.0
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42         # 与V2完全相同，保证数据划分可复现
+  dataloader:
+    batch_size: 32
+    num_workers: 4
+    shuffle_train: true
+    pin_memory: true
+
+# ── 前端配置（与V2完全一致）──
+frontend:
+  type: "logmel"
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+
+# ── Backbone配置（与V2完全一致）──
+backbone:
+  type: "audiomamba"
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  num_classes: -1           # 运行时由数据集动态解析后覆盖
+
+# ── V4核心：模型配置 ──
+model:
+  type: "topology_fusion"
+
+  # ── 实验开关（最重要的参数）──
+  # false = Experiment A：等价V2 AudioMamba baseline
+  # true  = Experiment B：V4 AudioMamba + Topology fusion
+  use_topology: true
+
+  # AudioMamba 输出 embedding 维度（与 backbone.d_model 一致）
+  audio_embed_dim: 128
+
+  # Topology embedding 维度（与 topology_v3.yaml 中的 embed_dim 一致）
+  topology_dim: 128
+
+  # V2 AudioMamba checkpoint 路径（null = 随机初始化，填入路径 = 迁移学习）
+  # smoke test 阶段填 null，正式训练时填 V2 best.pt 路径
+  # v2_checkpoint_path: null
+  v2_checkpoint_path: "experiments/v2_logmel_audiomamba_20260622_153310/checkpoints/best.pt"
+
+  # FusionMLP 配置
+  fusion:
+    hidden_dim: 256
+    dropout: 0.2
+
+# ── Topology Cache 配置 ──
+topology:
+  enabled: true
+  cache_dir: "outputs/topology_cache"
+  config_path: "configs/topology/topology_v3.yaml"
+
+# ── 训练配置（与V2完全一致，保证公平对比）──
+train:
+  epochs: 30
+  device: "cuda"
+
+  optimizer:
+    type: "adamw"
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-4
+
+  scheduler:
+    type: "cosine_annealing"
+
+  mixed_precision: false      # 与V2调试确认一致（改true会出NaN）
+  gradient_clip_norm: 5.0
+  checkpoint_save_interval_epochs: 5
+  log_interval_steps: 10

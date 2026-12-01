@@ -1,0 +1,15 @@
+{
+  "frontend": "mcaf",
+  "mode": "free",
+  "seed": 43,
+  "epochs": 30,
+  "batch": 32,
+  "n_train": 19567,
+  "n_val": 2445,
+  "params": 572854,
+  "best_epoch": 25,
+  "best_val_f1": 0.3555720674931019,
+  "train_seconds": 2054.891663312912,
+  "peak_mem_MB": 539.056640625,
+  "test_evaluated": false
+}

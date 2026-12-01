@@ -1,0 +1,58 @@
+{
+  "test_original": 2447,
+  "test_excluded_cross_split": 3,
+  "test_final": 2444,
+  "test_side_duplicate_ids": [
+    "306398",
+    "447036",
+    "581045"
+  ],
+  "all_in_quarantine_csv": true,
+  "within_test_duplicate_records": 0,
+  "class_coverage": {
+    "n_classes_total": 182,
+    "n_classes_train": 182,
+    "n_classes_val": 174,
+    "n_classes_test_original": 169,
+    "n_classes_test_final": 169
+  },
+  "missing_classes_in_test": [
+    "aspfly1",
+    "bkcbul1",
+    "blaeag1",
+    "darter2",
+    "integr",
+    "malwoo1",
+    "niwpig1",
+    "paisto1",
+    "pomgrp2",
+    "redspu1",
+    "scamin3",
+    "sttwoo1",
+    "wbbfly1"
+  ],
+  "cross_split_ids_total": [
+    "306398",
+    "447036",
+    "574864",
+    "581045"
+  ],
+  "within_split_duplicate_ids": [
+    "163901",
+    "184466",
+    "208794",
+    "208795",
+    "209203",
+    "209549",
+    "209564",
+    "239509",
+    "403621",
+    "467373",
+    "503389",
+    "514027",
+    "522123",
+    "659329",
+    "674522"
+  ],
+  "audit_scope_note": "重复检测基于 XC ID 聚合 + 19 组音频级验证；未对 24,459 条做穷尽式声学近重复搜索"
+}

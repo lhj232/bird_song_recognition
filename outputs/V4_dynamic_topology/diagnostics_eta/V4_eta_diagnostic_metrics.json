@@ -1,0 +1,159 @@
+{
+  "rows": [
+    {
+      "group": "D0",
+      "eta": 0.0,
+      "source": "historical",
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot",
+      "head_val_f1": 0.3338931834755668,
+      "val_accuracy": 0.5959100204498977,
+      "val_f1_macro": 0.38338457838915574,
+      "val_f1_weighted": 0.5762277222870422,
+      "best_epoch": 22,
+      "train_min": 32.1,
+      "peak_mem_MB": 466.6,
+      "eval_sec": 68.20644903182983,
+      "E_before": null,
+      "E_after": null,
+      "E_drop_frac": null,
+      "adjacent_frac": null,
+      "nonadjacent_frac": null,
+      "dynamic_static_jaccard": null,
+      "edge_entropy": null,
+      "test_evaluated": false,
+      "delta_vs_D0_pp": {
+        "accuracy": 0.0,
+        "f1_macro": 0.0,
+        "f1_weighted": 0.0,
+        "head_f1": 0.0
+      },
+      "delta_vs_D2_pp": {
+        "f1_macro": 1.2390972250578225,
+        "accuracy": 0.7770961145194266
+      }
+    },
+    {
+      "group": "D1",
+      "eta": 0.05,
+      "source": "new",
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_163911_eta005",
+      "head_val_f1": 0.3148880549194534,
+      "val_accuracy": 0.5967280163599182,
+      "val_f1_macro": 0.37325120199384565,
+      "val_f1_weighted": 0.5735797023941607,
+      "best_epoch": 29,
+      "train_min": 33.4,
+      "peak_mem_MB": 468.9,
+      "eval_sec": 74.09048414230347,
+      "E_before": 51.83241653442383,
+      "E_after": 47.75566864013672,
+      "E_drop_frac": 1.0,
+      "adjacent_frac": 0.17109760642051697,
+      "nonadjacent_frac": 0.8289024233818054,
+      "dynamic_static_jaccard": 0.4542151689529419,
+      "edge_entropy": 0.4687942862510681,
+      "test_evaluated": false,
+      "delta_vs_D0_pp": {
+        "accuracy": 0.08179959100205192,
+        "f1_macro": -1.013337639531009,
+        "f1_weighted": -0.2648019892881548,
+        "head_f1": -1.9005128556113415
+      },
+      "delta_vs_D2_pp": {
+        "f1_macro": 0.22575958552681352,
+        "accuracy": 0.8588957055214785
+      }
+    },
+    {
+      "group": "D2",
+      "eta": 0.1,
+      "source": "historical",
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot",
+      "head_val_f1": 0.3187505926381723,
+      "val_accuracy": 0.5881390593047034,
+      "val_f1_macro": 0.3709936061385775,
+      "val_f1_weighted": 0.5667594261074652,
+      "best_epoch": 26,
+      "train_min": 33.2,
+      "peak_mem_MB": 468.9,
+      "eval_sec": 71.52950477600098,
+      "E_before": 51.83056640625,
+      "E_after": 43.9052848815918,
+      "E_drop_frac": 1.0,
+      "adjacent_frac": 0.1723141074180603,
+      "nonadjacent_frac": 0.8276858925819397,
+      "dynamic_static_jaccard": 0.4619479179382324,
+      "edge_entropy": 0.46911880373954773,
+      "test_evaluated": false,
+      "delta_vs_D0_pp": {
+        "accuracy": -0.7770961145194266,
+        "f1_macro": -1.2390972250578225,
+        "f1_weighted": -0.9468296179577007,
+        "head_f1": -1.5142590837394498
+      },
+      "delta_vs_D2_pp": {
+        "f1_macro": 0.0,
+        "accuracy": 0.0
+      }
+    },
+    {
+      "group": "D3",
+      "eta": 0.2,
+      "source": "new",
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_171419_eta020",
+      "head_val_f1": 0.3227787106854881,
+      "val_accuracy": 0.5828220858895705,
+      "val_f1_macro": 0.3728774566233942,
+      "val_f1_weighted": 0.5644631614332372,
+      "best_epoch": 26,
+      "train_min": 33.3,
+      "peak_mem_MB": 468.9,
+      "eval_sec": 73.67142796516418,
+      "E_before": 49.709556579589844,
+      "E_after": 35.20719528198242,
+      "E_drop_frac": 1.0,
+      "adjacent_frac": 0.17397521436214447,
+      "nonadjacent_frac": 0.8260247707366943,
+      "dynamic_static_jaccard": 0.4685819149017334,
+      "edge_entropy": 0.4683518707752228,
+      "test_evaluated": false,
+      "delta_vs_D0_pp": {
+        "accuracy": -1.3087934560327197,
+        "f1_macro": -1.0507121765761518,
+        "f1_weighted": -1.1764560853805062,
+        "head_f1": -1.111447279007871
+      },
+      "delta_vs_D2_pp": {
+        "f1_macro": 0.1883850484816707,
+        "accuracy": -0.5316973415132931
+      }
+    }
+  ],
+  "class_delta_vs_D0": {
+    "D1": {
+      "n_classes_improved": 51,
+      "n_classes_degraded": 51,
+      "high_support_improved": 18,
+      "high_support_degraded": 18,
+      "high_support_degraded_gt5pp": 9,
+      "mean_delta_high_support_pp": -0.12367263342467144
+    },
+    "D2": {
+      "n_classes_improved": 43,
+      "n_classes_degraded": 53,
+      "high_support_improved": 12,
+      "high_support_degraded": 22,
+      "high_support_degraded_gt5pp": 13,
+      "mean_delta_high_support_pp": -1.030890998108091
+    },
+    "D3": {
+      "n_classes_improved": 51,
+      "n_classes_degraded": 61,
+      "high_support_improved": 17,
+      "high_support_degraded": 24,
+      "high_support_degraded_gt5pp": 13,
+      "mean_delta_high_support_pp": -1.1832619284532016
+    }
+  },
+  "note": "D0/D2 historical reuse; D1/D3 single seed; no test; descriptive only"
+}

@@ -1,0 +1,18 @@
+[优化器自检] AdamW 覆盖 55/55 个参数张量；缺失 0；param_groups=[55]
+参数量: {'total': 507248, 'trainable': 507248, 'group:backbone': 507190, 'group:lnrf': 58}
+[梯度自检] 首个 batch 反向后无梯度的参数: 无
+    backbone.input_proj.weight: grad_norm=8.274e-01
+    backbone.mamba_layers.0.in_proj.weight: grad_norm=3.024e-01
+    backbone.classifier_head.weight: grad_norm=6.046e-01
+  [E0] step 50/611 loss=0.7629
+  [E0] step 100/611 loss=0.8504
+  [E0] step 150/611 loss=0.5611
+  [E0] step 200/611 loss=0.6845
+  [E0] step 250/611 loss=0.5826
+  [E0] step 300/611 loss=0.6188
+  [E0] step 350/611 loss=0.6312
+  [E0] step 400/611 loss=0.5011
+  [E0] step 450/611 loss=0.4391
+  [E0] step 500/611 loss=0.5461
+  [E0] step 550/611 loss=0.6335
+  [E0] step 600/611 loss=0.5950

@@ -1,0 +1,165 @@
+[Normal] 大创申请书完成情况对照报告
+[Normal] 项目：基于流形约束和拓扑收缩的复杂环境下多模态鸟声识别方法研究
+[Normal] 对照基准：申请书（2026-03-08）｜实际状态：2026-11-27
+[Heading 1] 摘要
+[Normal] 一句话结论：系统软件与自研 Mamba 模型已完成并可演示；申请书中的 mCAF 前端、动态拓扑收缩、蒸馏/剪枝/量化与边缘部署、跨架构全面对比均未按申请书定义完成；准确率 +5–10% 的目标未达到。
+[Normal] 建议的结题表述：以“系统+自研 Mamba 模型 + LNRF/随机裁剪/五窗口推理 + Perch 对照 + 拓扑负结果 + 外部验证”为主线；mCAF、动态收缩、蒸馏剪枝量化、边缘部署、跨架构对比、专利与论文列为未完成或后续工作。
+[Heading 1] 一、报告说明
+[Normal] 本报告把大创申请书中承诺的研究内容、关键问题、实验、年度计划与预期成果，与项目仓库中的代码、实验产物、系统与文档逐项对照，给出“完成 / 部分完成 / 未完成”的判定。判定只看可核验的证据：有实现代码且跑过实验或验收的，记为完成；有实现或探索但未达到申请书定义的，记为部分完成；没有实现、没有实验、没有产物的，一律记为未完成，并在报告中明确写出，便于结题材料如实表述。
+[Normal] 需要特别说明：项目 README 中曾按申请书口径列出 mCAF、拓扑收缩损失、知识蒸馏、量化、边缘部署等完整流水线；但仓库中的实际实现与 README 不一致。本报告以代码与实验产物为准，不以 README 的功能清单为准。
+[Heading 1] 二、申请书承诺摘要
+[Heading 1] 三、总体完成情况
+[Heading 1] 四、逐项对照说明
+[Heading 2] 4.1 研究内容①：mCAF 流形约束可学习声学滤波器（未完成）
+[Normal] 申请书要求：用 Sinkhorn-Knopp 迭代把滤波器权重投影到双随机矩阵流形，配合能量守恒约束，替代静态 Log-Mel，解决自由学习滤波器导致梯度爆炸的问题。
+[Normal] 实际情况：
+[List Bullet] mambabird/frontend/mcaf/__init__.py 只有一个模块说明字符串，没有任何类或函数；
+[List Bullet] mambabird/frontend/registry.py 中 mCAF 注册行被注释（“预留：未来接入 mCAF 前端”），运行期只注册了 Log-Mel；
+[List Bullet] configs/frontend/mcaf.yaml 只有参数（迭代次数、epsilon、约束开关），没有对应实现；
+[List Bullet] 全仓库检索 Sinkhorn 仅命中配置文件与 README，没有可执行的 Sinkhorn 迭代代码；
+[List Bullet] 当前所有模型的实际前端是 Log-Mel（128 Mel、n_fft 1024、hop 320、fmax 16 kHz）。
+[Normal] 需要区分的一点：项目中确实实现了一个频率侧支路 LNRF（FA-2，Local Nonlinear Residual Filter，58 个参数，在 Log-Mel 上做局部非线性残差），它带来了可测的验证集增益（清洁验证 F1 39.08→41.07），但它是“Log-Mel 之后的残差分支”，不是“可学习声学滤波器前端”，也没有双随机约束与能量守恒。因此不能把 LNRF 当作 mCAF 的完成形态。
+[Normal] 结论：申请书中的 mCAF 创新点未实现。结题材料中不应出现“提出/实现 mCAF”“Sinkhorn 约束前端”等表述；如保留该方向，只能写“完成了前端接口预留与方案设计，尚未实现”。
+[Heading 2] 4.2 研究内容②：TDA 动态拓扑收缩（部分完成）
+[Normal] 申请书要求：持续同调计算贝蒂数，构建拓扑惩罚项，用强化学习元控制器输出拓扑收缩算子，训练早期抹平拓扑空洞、后期释放几何复杂度。
+[Normal] 实际完成的部分：
+[List Bullet] 实现了持续同调/持续图 → 持续图像（PI）→ 拓扑编码器 → FiLM/TopoConcat 融合的完整特征分支（mambabird/topology/、mambabird/models/topology_fusion.py）；
+[List Bullet] 完成了 182 类、seed42 的拓扑融合消融（M0+SpecAug、M1 TopoConcat、M2-normal、M2-shuffle 四组）；
+[List Bullet] 完成 PI 动态范围截断、稳定性与 kNN 类别信息诊断等辅助分析。
+[Normal] 未完成的部分：
+[List Bullet] 没有贝蒂数拓扑惩罚项，也没有把拓扑项写进损失函数（全仓库无 topo_loss 实现，只有归档脚本里的检索正则）；
+[List Bullet] 没有强化学习元控制器、没有课程式动态收缩、没有“降维再升维”的训练过程；
+[List Bullet] 最终模型配置为 model.type=m0、topo_control=none，拓扑分支未进入最终模型。
+[Normal] 实验结果（验证集，测试集未使用）：M1 相对 M0 的 Macro-F1 为 −1.53 pp，M2 为 −0.43 pp，置信区间均跨 0；M2-normal 与 M2-shuffle 的差为 −0.01 pp，说明“正确的拓扑对应关系”没有带来可测优势。该结果应如实表述为“探索了拓扑特征融合，未获得稳定收益，最终未采用”，不能写成“动态拓扑收缩提升了噪声鲁棒性”。
+[Heading 2] 4.3 研究内容③：Mamba 轻量化与多模型对比（部分完成）
+[Normal] 已完成：
+[List Bullet] 自研 AudioMamba 主干：d_model 128、4 层、d_state 16、d_conv 4、expand 2；M0 507,190 参数，A42/B42 507,248 参数；
+[List Bullet] LNRF 频率残差分支（FA-2）与 SpecAugment、随机时间裁剪训练策略；
+[List Bullet] B42 模型权重 6.12 MB，单窗口推理 1.93 ms、五窗口 9.7 ms、显存约 141 MB（RTX 4060 实测）；
+[List Bullet] 系统内五模型并列比较：M0、A42、B42、Perch-MLP、Fusion，统一 5 秒窗/2.5 秒步长与 182 类输出；
+[List Bullet] 与 Perch 2.0 冻结编码器 + MLP 头的迁移学习对照（头 883,382 参数）。
+[Normal] 未完成：
+[List Bullet] 申请书写明的 CNN 系列（ResNet/EfficientNet/MobileNet）与 Transformer 系列（ViT/AST）统一对比未做；仓库只有 ResNet18 的历史实现，未纳入最终统一协议，也没有 EfficientNet/MobileNet/ViT/AST 的训练产物；
+[List Bullet] 没有形成“准确率-参数量-训练时间-推理速度”的完整跨架构对比表；现有对比局限于自有五模型。
+[Normal] 结论：Mamba 主干与轻量化实现是完成的；但“多模型全面对比”只完成了自有模型范围，结题材料应写“与 Perch 迁移学习及融合模型对比”，不要写成“系统对比了 CNN/Transformer/Mamba”。
+[Heading 2] 4.4 研究内容④：蒸馏、剪枝、量化与边缘部署（未完成）
+[Normal] 申请书要求：教师-学生知识蒸馏、逆背包准则结构化剪枝、8 位量化感知训练，转 ONNX/TensorRT/TFLite，部署到树莓派/Jetson Nano 并测试推理时间、内存与精度。
+[Normal] 实际情况：
+[List Bullet] mambabird/compression/distillation、pruning、quantization 三个子包均为空 __init__.py，没有损失、剪枝器或 QAT 代码；
+[List Bullet] 没有教师模型训练、没有学生模型蒸馏实验；Perch-MLP 是“冻结编码器 + 自训 MLP 头”的迁移学习，不是知识蒸馏；
+[List Bullet] 没有模型量化；项目中出现的 int16 量化只用于波形缓存，与模型压缩无关；
+[List Bullet] ONNX 仅用于第三方 Perch 编码器的推理封装，不是自有模型导出，也没有 TensorRT/TFLite 转换；
+[List Bullet] 没有树莓派/Jetson 等边缘设备上的部署与基准测试；现有系统是 PC 服务器 + 浏览器的 Web 部署。
+[Normal] 结论：该研究内容整体未开展。结题材料中不应出现“完成蒸馏/剪枝/量化”“边缘部署”等表述。
+[Heading 1] 五、关键问题对照
+[Heading 1] 六、实验对照
+[Heading 1] 七、年度计划对照（截至 2026-11）
+[Heading 1] 八、预期成果对照
+[Heading 1] 九、已经完成、可以如实写入结题材料的成果
+[Normal] 以下内容有代码、实验或验收证据，可以按“已完成”表述，但需注意限定语：
+[List Bullet] 自研 AudioMamba 声学模型（M0 507,190 参数；A42/B42 507,248 参数），从零训练，不依赖外部预训练；
+[List Bullet] LNRF 局部非线性频率残差分支：M0→FA2 清洁验证 Macro-F1 39.08→41.07；
+[List Bullet] 随机时间裁剪训练策略：三种子验证集 +2.91±0.52 pp；测试集 +0.38 pp 但不显著（应如实说明）；
+[List Bullet] 五窗口推理与概率平均：头尾窗口差 6.55 pp，平均后 +7.0 pp；
+[List Bullet] Perch 2.0 迁移学习对照（冻结 ONNX + 883k MLP 头）与门控融合探索（Fusion 相对 Perch 无稳定增益）；
+[List Bullet] 拓扑特征融合探索与消融（M1/M2），结论为未获得稳定收益、最终未采用；
+[List Bullet] WABAD 三站点外部验证（30 物种、1,548 窗口，探索性）；
+[List Bullet] V1.0 系统：五模型、182 类、单/多模型识别、连续窗口、音频特征、历史与复核、鸟类科普、用户/设备管理；功能验收通过（五模型可用、20 s→7 窗、60 s→23 窗、180 s→71 窗、重复识别一致）。
+[Normal] 可以写的还有：模型权重清单与 SHA256 冻结、系统用户手册与功能边界文档、软著申请材料准备。
+[Heading 1] 十、未完成清单与后续建议
+[Heading 1] 十一、结论
+[Normal] 对照申请书的四条研究内容：Mamba 主干与轻量化模型完成；多模型对比完成自有模型范围；拓扑方向做了特征融合与消融，但未实现申请书定义的“贝蒂数惩罚 + 强化学习动态收缩”，且实验为负结果；mCAF 前端与蒸馏/剪枝/量化/边缘部署未实现。系统软件提前完成并通过功能验收，是当前最完整的成果；准确率 +5–10% 的目标未达到，专利/软著与论文未完成。
+[Normal] 因此，结题材料应把“系统 + 自研 Mamba 模型 + LNRF/随机裁剪/五窗口推理 + Perch 对照 + 拓扑负结果 + 外部验证”作为主要完成内容；把 mCAF、动态拓扑收缩、蒸馏剪枝量化、边缘部署、跨架构全面对比、专利与论文列为未完成或后续工作，不要用 README 中的完整流水线口径替代实际完成情况。
+[Heading 1] 附录：证据索引
+
+=== TABLES 9 ===
+--- TABLE 0 ---
+对照维度 | 完成 | 部分完成 | 未完成
+四条研究内容 | 0 | 2（拓扑、多模型对比） | 2（mCAF、压缩与边缘）
+三个关键问题 | 0 | 1（拓扑） | 2（前端、轻量化）
+四个实验 | 0 | 2（实验二、三） | 2（实验一、四）
+预期成果（5 项） | 1（系统软件） | 0 | 4（开源、精度、软著/专利、论文）
+--- TABLE 1 ---
+类别 | 申请书承诺
+研究内容① | mCAF 流形约束可学习声学滤波器：Sinkhorn-Knopp 迭代、双随机矩阵约束、能量守恒，替代静态 Log-Mel
+研究内容② | TDA 动态拓扑收缩：持续同调、贝蒂数拓扑惩罚、强化学习元控制器、课程式“降维再升维”
+研究内容③ | Mamba 轻量化时序建模；统一对比 CNN（ResNet/EfficientNet/MobileNet）、Transformer（ViT/AST）与 Mamba
+研究内容④ | 知识蒸馏 + 结构化剪枝 + 8 位量化感知训练；转 ONNX/TensorRT/TFLite；部署树莓派/Jetson Nano
+关键问题 | ① 稳定自适应声学前端；② 高维隐空间噪声拓扑纠缠；③ 精度与轻量化平衡
+实验一 | mCAF 对比 Log-Mel/LEAF：低 SNR 准确率 +5–8%，梯度范数稳定
+实验二 | 拓扑收缩消融：噪声环境准确率 +10% 以上，潜空间聚类更清晰、贝蒂数轨迹可解释
+实验三 | 多模型全面对比：准确率、F1、参数量、训练时间、推理速度
+实验四 | 蒸馏+剪枝+量化联合优化：模型体积、推理速度、精度损失
+年度计划 | 阶段一（2026.3–9）mCAF 算子与李普希茨验证；阶段二（2026.9–12）mCAF+Mamba+拓扑演化；阶段三（2026.12–2027.9）系统、基准、论文/软著
+预期成果 | 开源算法代码库；复杂环境鸟声识别系统 1 套；准确率较基线 +5–10%；专利 1 项或软著 1 项；论文
+--- TABLE 2 ---
+编号 | 申请书条目 | 实际状态 | 一句话结论
+A1 | mCAF 流形约束前端 | 未完成 | 仅空模块与配置文件，无 Sinkhorn 实现；实际前端为 Log-Mel
+A2 | TDA 动态拓扑收缩 | 部分完成 | 做了拓扑特征融合与消融；未做 Betti 惩罚损失、RL 元控制器与动态收缩；最终模型未采用
+A3 | Mamba 轻量化 + 多模型对比 | 部分完成 | Mamba 自研模型完成；多模型对比只覆盖 5 个自有/迁移模型，未做 CNN/Transformer 全面对比
+A4 | 蒸馏 + 剪枝 + 量化 + 边缘部署 | 未完成 | 压缩模块为空；无蒸馏、剪枝、QAT；无 TensorRT/TFLite 与边缘设备测试
+B1 | 关键问题① 稳定自适应前端 | 未完成 | 前端仍为 Log-Mel，未实现可学习滤波器与能量约束
+B2 | 关键问题② 噪声拓扑纠缠 | 部分完成 | 探索了拓扑特征融合，但未形成有效去噪机制，实验为负结果
+B3 | 关键问题③ 精度与轻量化平衡 | 未完成 | 模型本身仅 507k 参数，但未做蒸馏/剪枝/量化联合优化
+C1 | 实验一 mCAF 有效性 | 未完成 | 无 mCAF 实现，实验未开展
+C2 | 实验二 拓扑收缩消融 | 部分完成 | 完成拓扑融合 M1/M2 消融；未做动态收缩与贝蒂数轨迹
+C3 | 实验三 多模型对比 | 部分完成 | 完成 M0/A42/B42/Perch/Fusion 对比；缺 CNN/Transformer 统一对比
+C4 | 实验四 轻量化联合优化 | 未完成 | 未开展
+D1 | 阶段一 理论筑基与 mCAF 算子 | 未完成 | 数据集清洗与 Log-Mel 基线完成；mCAF 算子未实现
+D2 | 阶段二 骨干对接与拓扑演化 | 部分完成 | Mamba 对接完成；拓扑只做特征融合，未做演化收缩
+D3 | 阶段三 系统与成果转化 | 部分完成 | 系统 V1.0 完成；基准测试部分完成；论文/软著未完成
+E1 | 开源算法代码库 | 未完成 | 仓库无 LICENSE、无公开仓库地址、无发布包
+E2 | 系统软件 1 套 | 完成 | V1.0 Web 系统完成并通过功能验收
+E3 | 准确率较基线 +5–10% | 未达到 | B42 相对 A42 测试集仅 +0.38 pp，置信区间跨 0，不能宣称提升
+E4 | 专利 1 项或软著 1 项 | 未完成 | 软著材料已准备（手册、功能边界、验收报告），未提交、无受理号
+E5 | 论文 | 未完成 | 未见论文成稿或投稿记录
+--- TABLE 3 ---
+关键问题 | 申请书方案 | 实际状态 | 说明
+① 稳定自适应声学前端 | Sinkhorn + 双随机矩阵 + 能量守恒 | 未完成 | 无 mCAF 实现；前端仍为 Log-Mel
+② 噪声拓扑纠缠 | 持续同调 + 贝蒂数惩罚 + 动态收缩 | 部分完成 | 做了拓扑特征融合与消融，未做损失与动态收缩；负结果
+③ 精度与轻量化平衡 | 蒸馏 + 剪枝 + 量化 | 未完成 | 模型本身较小，但联合优化流水线未实现
+--- TABLE 4 ---
+实验 | 申请书目标 | 实际完成 | 结果与判定
+实验一 | mCAF 对比 Log-Mel/LEAF，低 SNR +5–8%，梯度范数稳定 | 未开展 | 无 mCAF，无法给出结论
+实验二 | 拓扑收缩消融，噪声准确率 +10%，贝蒂数轨迹 | 部分 | 完成 M1/M2 拓扑融合消融；M1 −1.53 pp、M2 −0.43 pp，CI 跨 0；未做动态收缩
+实验三 | CNN/Transformer/Mamba 全面对比 | 部分 | 完成 5 个自有/迁移模型对比；缺 ResNet/EfficientNet/MobileNet/ViT/AST
+实验四 | 蒸馏+剪枝+量化联合优化 | 未开展 | 无压缩代码与实验
+--- TABLE 5 ---
+阶段 | 申请书计划 | 实际进度 | 判定
+第一阶段 2026.3–9 | 文献、数据清洗、mCAF 算子与李普希茨验证 | 数据清洗、Log-Mel 基线、Mamba 训练已完成；mCAF 未实现 | 部分完成（关键算子缺失）
+第二阶段 2026.9–12 | mCAF+Mamba 对接、TDA 拓扑演化实验 | Mamba 对接完成；拓扑只做特征融合与消融，无动态演化 | 部分完成
+第三阶段 2026.12–2027.9 | 系统开发、基准测试、论文、软著/专利 | 系统 V1.0 已完成并验收；基准测试部分；论文/软著/专利未完成 | 部分完成（系统提前完成，成果转化滞后）
+--- TABLE 6 ---
+预期成果 | 申请书表述 | 实际状态 | 证据/说明
+开源算法代码库 | 包含 mCAF、拓扑收缩、双层优化的代码库 | 未完成 | 无 LICENSE、无公开仓库、无发布包；mCAF/压缩模块为空
+系统软件 1 套 | 完整交互界面与特征可视化 | 完成 | V1.0 Web 系统：五模型、182 类、单/多模型、特征、历史、复核、科普、管理；功能验收通过
+准确率 +5–10% | 较当前基线提升 5–10% | 未达到 | B42 相对 A42 测试集 +0.38 pp（CI [−1.32,+2.92]），不能宣称；随机裁剪验证集 +2.91 pp 但测试不显著
+专利/软著 | 专利 1 项或软著 1 项 | 未完成 | 软著材料已准备（用户手册、功能边界、验收报告），未提交；无专利文本
+论文 | 高水平论文 | 未完成 | 未见成稿或投稿
+--- TABLE 7 ---
+未完成项 | 建议 | 结题材料中的表述
+mCAF 前端与 Sinkhorn | 若继续：先实现最小可学习滤波器 + Sinkhorn 投影 + 能量约束，再跑实验一；否则停止 | “完成方案设计与接口预留，未实现”
+拓扑惩罚损失与动态收缩 | 需补 Betti 损失、课程/控制器与稳定性实验；周期较长 | “探索了拓扑特征融合，未获稳定收益，最终未采用”
+CNN/Transformer 统一对比 | 补 ResNet18/EfficientNet/ViT/AST 的统一协议训练成本高；可只做小规模补充 | “与 Perch 迁移学习及融合模型对比”
+蒸馏/剪枝/量化/边缘 | 需要独立工程周期；不建议在结题前仓促加入 | 不写，或写“未开展”
+软著/专利 | 软著材料已齐，优先提交软著；专利需重新凝练可授权点 | “软著材料已准备，申请中/未提交”
+论文 | 可按“负结果 + 系统应用”写应用型论文，避免宣称 mCAF/拓扑收缩有效 | “论文撰写中”
+--- TABLE 8 ---
+证据 | 路径
+mCAF 占位与注册注释 | mambabird/frontend/mcaf/__init__.py；mambabird/frontend/registry.py
+mCAF 配置 | configs/frontend/mcaf.yaml
+Log-Mel 前端 | mambabird/frontend/logmel_frontend.py
+LNRF 实现 | mambabird/v5/freq_nonlinear.py
+随机裁剪 | mambabird/v5/random_crop.py
+训练循环与损失 | mambabird/v5/trainer.py
+拓扑特征分支 | mambabird/topology/；mambabird/models/topology_fusion.py
+拓扑消融报告 | outputs/v5_specaugment_topology_seed42/report/
+压缩模块空实现 | mambabird/compression/{distillation,pruning,quantization}/__init__.py
+最终模型定位与延迟 | outputs/final_project_archive/final_model_positioning.md
+消融（随机裁剪） | outputs/final_research/final_ablation_report.md
+五模型对比 | outputs/final_research/final_model_comparison.csv
+外部验证 | outputs/final_research/final_external_validation.md
+系统验收 | outputs/final_research/system_acceptance_report.md
+功能边界 | outputs/final_research/V1.0_feature_scope.md
+用户手册 | outputs/final_research/user_manual_v2.0/
+贡献与局限（内部核对） | outputs/final_project_archive/research_contributions_and_limitations.md

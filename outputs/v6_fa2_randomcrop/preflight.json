@@ -1,0 +1,14 @@
+{
+  "init_checkpoint": "experiments\\v2_fixed_input_proj_20261121_152229\\checkpoints\\best.pt",
+  "init_checkpoint_sha256": "346c2133661d8f17c2050f5eb2f1a9ad7bc528db5a7777aa447f71ecd8c716c0",
+  "init_hashes_two_runs": [
+    "c2848c3a6a0103733390a03ab4051b3a",
+    "c2848c3a6a0103733390a03ab4051b3a"
+  ],
+  "init_deterministic": true,
+  "head_crop_identical_draws": 20,
+  "random_crop_distinct_draws": 19,
+  "probe_n": 20,
+  "script_diff_lines": 6,
+  "crop_stats_rows": 14
+}

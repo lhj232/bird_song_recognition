@@ -1,0 +1,132 @@
+"""多模型接入配置。
+
+本文件是唯一需要根据本地项目实际情况填写的配置文件。
+
+设计：每个模型一个 dict，字段含义：
+    name          : 唯一标识（前端下拉/接口参数用），建议英文小写
+    display_name  : 展示名
+    checkpoint    : checkpoint 绝对路径或相对 PROJECT_ROOT 的路径
+    experiment_yaml: 训练用 YAML（用于重建 frontend/backbone/data 配置）
+    metadata_csv  : 用于恢复 label 映射的训练元数据，必须与训练时一致
+    build         : 构建方式
+                    "bird_sound_classifier" = 复用 build_frontend+build_backbone+BirdSoundClassifier（V1）
+                    "legacy_audiomamba"     = 复用 V2 的 LegacyAudioMambaBackbone
+                    "topology_fusion"       = 复用 V4 的 TopologyFusion 模型构建（mamba / mamba+拓扑）
+                    "v5_m0"                 = V5 M0 + SpecAugment（mambabird.v5.specaugment.SpecAugModel）
+                    "v5_fa2"                = V5 M0 + LNRF（mambabird.v5.freq_nonlinear.M0LNRFModel）
+    extra         : 该模型专属参数（可空）
+
+【2026-11-23 正式切换】
+    正式模型列表由 V1–V4 切换为两个 V5 模型：V5-M0-SpecAug 与 V5-FA2-LNRF。
+    - V1–V4 的权重与 checkpoint 文件**全部保留**在 experiments/ 下，未删除、未移动；
+      其构建分支（bird_sound_classifier / legacy_audiomamba / topology_fusion）也保留在
+      model_service.py 中，只是注册表不再引用它们，因此不会出现在正式模型列表。
+    - 历史识别记录的 model_name / display_name 已随记录落库，此切换不影响旧记录的展示。
+    - 若需回退：把下方注释中的 V1–V4 条目恢复进 MODELS 即可（无需改其他代码）。
+"""
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# 通用滑窗参数（与切换前保持一致，未改动）
+WINDOW_SECONDS = 5.0
+HOP_SECONDS = 2.5
+
+# 推理设备："cuda" / "cpu" / "auto"
+DEVICE = "auto"
+
+# ============================================================
+# 模型注册表（仅两个正式 V5 模型）
+# ============================================================
+MODELS = {
+    # ------------------------------------------------------------
+    # 模型一：V5-M0-SpecAug —— AudioMamba 基础对照
+    #   checkpoint: A′ seed42 best.pt（固定头部裁剪 + SpecAugment，原始 OGG 解码训练）
+    #   SHA256    : 5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575
+    # ------------------------------------------------------------
+    "v5_m0_specaug": {
+        "display_name": "V5-M0-SpecAug（AudioMamba 基础对照）",
+        "checkpoint": PROJECT_ROOT / "outputs" / "v5_raw_pipeline_ab" / "runs" /
+                      "v5_182cls_m0-specaug-headraw_s42_20261123_135156" /
+                      "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_raw_pipeline_ab" / "runs" /
+                           "v5_182cls_m0-specaug-headraw_s42_20261123_135156" /
+                           "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "v5_m0",
+        "extra": {"seed": 42, "train_crop": "head", "eval_crop": "head",
+                  "expected_sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575"},
+    },
+
+    # ------------------------------------------------------------
+    # 模型二：V5-FA2-LNRF —— 局部非线性频率残差
+    #   checkpoint: FA2 seed42 best.pt（M0 + LNRF，58 个新增参数）
+    #   SHA256    : aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee
+    # ------------------------------------------------------------
+    "v5_fa2_lnrf": {
+        "display_name": "V5-FA2-LNRF（局部非线性频率残差）",
+        "checkpoint": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
+                      "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" /
+                      "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
+                           "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" /
+                           "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "v5_fa2",
+        "extra": {"seed": 42, "train_crop": "head", "eval_crop": "head",
+                  "expected_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee"},
+    },
+}
+
+# 默认模型（识别页默认选中）
+DEFAULT_MODEL = "v5_m0_specaug"
+
+# ---- 展示用（非推理参数） ----
+# 【刻意留空】V5 两个模型的指标目前都是"五窗口等间隔评估"协议下的结果，
+# 与本系统实际使用的 5s/2.5s 滑窗 + 概率平均协议不同，直接展示会造成误读。
+# 在按系统滑窗协议实测之前，不填写数值（页面"验证准确率"列显示 '-'）。
+REPORTED_VAL_ACCURACY = {}
+
+# ---- 历史留档（不再注册，仅保留数值备查；如需回退可连同上面的 MODELS 一起恢复） ----
+# "v1_resnet18": {"accuracy": 0.7133, "f1_macro": 0.5620},
+# "audiomamba":  {"accuracy": 0.4830, "f1_macro": 0.3296},
+# "v4_baseline": {"accuracy": 0.5333, "f1_macro": None},
+# "v4_fusion":   {"accuracy": 0.5186, "f1_macro": None},
+
+# ============================================================
+# 回退用：V1–V4 原注册项（仅注释保留，权重文件仍在 experiments/ 下）
+# ============================================================
+# MODELS_V1_V4_ARCHIVE = {
+#     "v1_resnet18": {
+#         "display_name": "V1 ResNet18（LogMel）",
+#         "checkpoint": PROJECT_ROOT / "experiments" / "v1_logmel_resnet18_20260621_130845" / "checkpoints" / "best.pt",
+#         "experiment_yaml": PROJECT_ROOT / "configs" / "experiments" / "v1_logmel_resnet18.yaml",
+#         "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+#         "build": "bird_sound_classifier",
+#         "extra": {},
+#     },
+#     "audiomamba": {
+#         "display_name": "V2 AudioMamba（LogMel）",
+#         "checkpoint": PROJECT_ROOT / "experiments" / "v2_logmel_audiomamba_20260622_153310" / "checkpoints" / "best.pt",
+#         "experiment_yaml": PROJECT_ROOT / "configs" / "experiments" / "v2_logmel_audiomamba.yaml",
+#         "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+#         "build": "legacy_audiomamba",
+#         "extra": {},
+#     },
+#     "v4_baseline": {
+#         "display_name": "V4 基线（AudioMamba，无拓扑）",
+#         "checkpoint": PROJECT_ROOT / "experiments" / "v4_topology_fusion_baseline_20261028_112422" / "checkpoints" / "best.pt",
+#         "experiment_yaml": PROJECT_ROOT / "experiments" / "v4_topology_fusion_baseline_20261028_112422" / "config_snapshot.yaml",
+#         "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+#         "build": "topology_fusion",
+#         "extra": {"topology_cache_dir": None, "use_topology": False},
+#     },
+#     "v4_fusion": {
+#         "display_name": "V4 融合（AudioMamba + 拓扑）",
+#         "checkpoint": PROJECT_ROOT / "experiments" / "v4_topology_fusion_topology_fusion_20261028_122959" / "checkpoints" / "best.pt",
+#         "experiment_yaml": PROJECT_ROOT / "experiments" / "v4_topology_fusion_topology_fusion_20261028_122959" / "config_snapshot.yaml",
+#         "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+#         "build": "topology_fusion",
+#         "extra": {"topology_cache_dir": str(PROJECT_ROOT / "outputs" / "topology_cache"), "use_topology": True},
+#     },
+# }

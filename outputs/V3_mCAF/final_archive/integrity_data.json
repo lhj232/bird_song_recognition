@@ -1,0 +1,154 @@
+{
+  "formal_runs": {
+    "n": 9,
+    "ok": 9,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "test_flags": [
+      false
+    ]
+  },
+  "B_preserved": true,
+  "freeze": {
+    "C_s42": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 42,
+      "best_epoch": 25
+    },
+    "C_s43": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 43,
+      "best_epoch": 24
+    },
+    "C_s44": {
+      "checkpoint_match": true,
+      "config_match": true,
+      "seed": 44,
+      "best_epoch": 25
+    }
+  },
+  "code_match": {
+    "research\\V3_mCAF\\models\\sinkhorn.py": true,
+    "research\\V3_mCAF\\models\\mcaf.py": true,
+    "research\\V3_mCAF\\scripts\\train_v3.py": true,
+    "research\\V3_mCAF\\scripts\\eval_v3.py": true
+  },
+  "data_code_match": {
+    "mambabird/data/preprocessing/audio_cleaning.py": true,
+    "mambabird/data/preprocessing/label_parser.py": true,
+    "mambabird/data/datasets/birdclef_dataset.py": true,
+    "mambabird/v5/random_crop.py": true
+  },
+  "eval_code_match": {
+    "research/V3_mCAF/scripts/eval_test_v3.py": true,
+    "research/V3_mCAF/scripts/eval_v3.py": true
+  },
+  "split": {
+    "n_test": 2447,
+    "overlap_train": 0,
+    "overlap_val": 0,
+    "names_sha": "cbb6e0cdcbe9c43a137850c4297082720790a6594e460791390dc97e3537bab9",
+    "labels_sha": "0406eddcbff345dc04f214a7c4f26bd3a92550e0d4e474310ae54232cdd136a2",
+    "class_order_sha": "4649309f0c01c5e2a847c18e12bc5d85d7ee1d432908cd378bbf86c4109b9b04"
+  },
+  "split_match_freeze": true,
+  "test": {
+    "runs": [
+      "mcaf_sinkhorn_s42_20261127_205826_formal_C_s42",
+      "mcaf_sinkhorn_s43_20261127_224558_formal_C_s43",
+      "mcaf_sinkhorn_s44_20261128_113136_formal_C_s44"
+    ],
+    "n_runs": 3,
+    "all_true": true,
+    "n_test_recorded": [
+      2447
+    ],
+    "metrics": {
+      "mcaf_sinkhorn_s42_20261127_205826_formal_C_s42": {
+        "acc": 0.6542705353494075,
+        "f1": 0.42795016001919284,
+        "wf1": 0.6388256476040257
+      },
+      "mcaf_sinkhorn_s43_20261127_224558_formal_C_s43": {
+        "acc": 0.661626481405803,
+        "f1": 0.4260644057371291,
+        "wf1": 0.6417051946620331
+      },
+      "mcaf_sinkhorn_s44_20261128_113136_formal_C_s44": {
+        "acc": 0.6489579076420107,
+        "f1": 0.426249731845161,
+        "wf1": 0.6315067919302874
+      }
+    }
+  },
+  "window_integrity": {
+    "42": {
+      "windows_shape": [
+        2447,
+        5,
+        182
+      ],
+      "mean_shape": [
+        2447,
+        182
+      ],
+      "n": 2447,
+      "mean_equals_mean5": true,
+      "labels_equal": true,
+      "row_sum_mean": [
+        0.9999997615814209,
+        1.0000003576278687
+      ]
+    },
+    "43": {
+      "windows_shape": [
+        2447,
+        5,
+        182
+      ],
+      "mean_shape": [
+        2447,
+        182
+      ],
+      "n": 2447,
+      "mean_equals_mean5": true,
+      "labels_equal": true,
+      "row_sum_mean": [
+        0.9999997615814209,
+        1.000000238418579
+      ]
+    },
+    "44": {
+      "windows_shape": [
+        2447,
+        5,
+        182
+      ],
+      "mean_shape": [
+        2447,
+        182
+      ],
+      "n": 2447,
+      "mean_equals_mean5": true,
+      "labels_equal": true,
+      "row_sum_mean": [
+        0.9999997615814209,
+        1.000000238418579
+      ]
+    }
+  },
+  "csv_stats_consistent": true,
+  "post_freeze_changed_core_files": [],
+  "post_freeze_changed_count": 0,
+  "all_ok": true
+}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin:0; width:1600px; height:980px; font-family:'Microsoft YaHei',sans-serif;
+       background:#ffffff; color:#22332b; }
+.title { display:none; text-align:center;
+         font-size:26px; font-weight:700; color:#1f4d3a; letter-spacing:1px; }
+.sub { display:none; text-align:center;
+       font-size:14px; color:#7a8b83; }
+.box { position:absolute; border:1.5px solid #2f8062; border-radius:12px; background:#eef6f1;
+       display:flex; flex-direction:column; align-items:center; justify-content:center;
+       text-align:center; padding:10px 14px; font-size:22px; line-height:1.45; }
+.box.blue { border-color:#2f6f9f; background:#eef4fa; }
+.box.orange { border-color:#c97a2b; background:#fdf4e8; }
+.box.gray { border-color:#9aa8a0; background:#f4f7f5; }
+.box.dark { border-color:#1f4d3a; background:#1f4d3a; color:#ffffff; }
+.box .t { font-weight:700; font-size:24px; }
+.box .d { font-size:18px; color:#5c6b63; margin-top:4px; }
+.box.dark .d { color:#d8e8df; }
+.chip { position:absolute; border:1.2px solid #2f8062; border-radius:10px; background:#ffffff;
+        display:flex; align-items:center; justify-content:center; text-align:center;
+        font-size:19px; font-weight:600; color:#1f4d3a; padding:6px 8px; line-height:1.35; }
+.lbl { position:absolute; font-size:17px; color:#7a8b83; }
+svg { position:absolute; left:0; top:0; width:1600px; height:980px; pointer-events:none; }
+</style></head>
+<body><div class="title">图3　系统业务流程</div><div class="sub">从登录到结果查看的主流程与分支</div><div class="box" style="left:60px; top:150px; width:220px; height:100px;"><div class="t">① 登录</div><div class="d">账号密码 / 注册</div></div><div class="box" style="left:310px; top:150px; width:220px; height:100px;"><div class="t">② 上传音频</div><div class="d">WAV / MP3 / FLAC / OGG</div></div><div class="box" style="left:560px; top:150px; width:220px; height:100px;"><div class="t">③ 选择模式</div><div class="d">单模型 / 多模型</div></div><div class="box" style="left:810px; top:150px; width:220px; height:100px;"><div class="t">④ 提交识别</div><div class="d">后端推理</div></div><div class="box" style="left:1060px; top:150px; width:220px; height:100px;"><div class="t">⑤ 查看结果</div><div class="d">Top-5 / 分段</div></div><div class="box orange" style="left:810px; top:330px; width:220px; height:80px;"><div class="t">管理员保存</div><div class="d">比较结果可入库</div></div><div class="box blue" style="left:1060px; top:330px; width:220px; height:80px;"><div class="t">音频特征</div><div class="d">波形 / STFT / Log-Mel</div></div><div class="box" style="left:1060px; top:480px; width:220px; height:80px;"><div class="t">历史记录</div><div class="d">查询 / 详情 / 复核</div></div><div class="box gray" style="left:560px; top:480px; width:470px; height:80px;"><div class="t">数据库</div><div class="d">单模型记录自动保存；比较结果默认不保存</div></div><div class="box" style="left:60px; top:640px; width:1280px; height:90px; border-color:#b9533f; background:#fdf1ee;"><div class="t" style="color:#b9533f;">异常分支</div><div class="d">格式不支持 / 文件为空 / 模型未加载 / 推理失败 → 明确提示，不写记录</div></div><svg><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5f7a6c"/></marker></defs><line x1="280" y1="200" x2="310" y2="200" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="530" y1="200" x2="560" y2="200" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="780" y1="200" x2="810" y2="200" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="1030" y1="200" x2="1060" y2="200" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="920" y1="250" x2="920" y2="328" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><text x="928.0" y="283.0" font-size="16" fill="#7a8b83">仅管理员</text><line x1="1170" y1="250" x2="1170" y2="328" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="1170" y1="410" x2="1170" y2="478" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="920" y1="410" x2="860" y2="478" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="920" y1="560" x2="920" y2="638" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/></svg></body></html>

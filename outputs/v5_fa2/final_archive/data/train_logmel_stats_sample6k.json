@@ -1,0 +1,24 @@
+{
+  "n_recordings": 6000,
+  "n_elements": 384768000,
+  "mean": -23.422598165047145,
+  "std": 20.915639501434686,
+  "min": -100.0,
+  "max": 50.152565002441406,
+  "seed": 42,
+  "sampling": "random.Random(42).sample 从训练集 19567 条中无放回抽取 6000 条（固定 seed，代表性抽样）",
+  "coverage": {
+    "classes_in_sample": 181,
+    "classes_in_train": 182
+  },
+  "source": "train split only (split_metadata 0.8/0.1/0.1 seed42)；验证/测试集未参与",
+  "frontend": {
+    "type": "logmel",
+    "n_mels": 128,
+    "n_fft": 1024,
+    "hop_length": 320,
+    "win_length": 1024,
+    "fmin": 0,
+    "fmax": 16000
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "init_fairness": {
+    "shared_tensors": 52,
+    "max_abs_diff": 0.0,
+    "mismatched": [],
+    "extra_keys": [
+      "lnrf.beta",
+      "lnrf.local.weight",
+      "lnrf.local.bias",
+      "lnrf.out.weight",
+      "lnrf.out.bias"
+    ],
+    "params": {
+      "Aprime": 507190,
+      "fa2": 507248
+    }
+  },
+  "rng": {
+    "same_before": true,
+    "same_after_construct": false,
+    "aligned_draw_equal": true,
+    "dataloader_order_stable": true
+  },
+  "gradients": [
+    {
+      "step": 0,
+      "loss": 7.7486419677734375,
+      "grad_norm": {
+        "lnrf.out.weight": 1.6604593992233276,
+        "lnrf.out.bias": 0.03251464664936066,
+        "lnrf.beta": 0.0,
+        "lnrf.local.weight": 0.0,
+        "lnrf.local.bias": 0.0,
+        "backbone.classifier_head.weight": 14.995121955871582
+      },
+      "logit_mean": 0.4051908552646637,
+      "logit_std": 2.887381076812744,
+      "delta": {
+        "lnrf.out.weight": 0.0014142126310616732,
+        "lnrf.out.bias": 0.0004999998491257429,
+        "lnrf.beta": 5.960464477539063e-08,
+        "lnrf.local.weight": 1.2503677737640828e-07,
+        "lnrf.local.bias": 7.598131190889035e-08,
+        "backbone.classifier_head.weight": 0.07580354809761047
+      }
+    },
+    {
+      "step": 1,
+      "loss": 8.357952117919922,
+      "grad_norm": {
+        "lnrf.out.weight": 2.420539379119873,
+        "lnrf.out.bias": 0.026520801708102226,
+        "lnrf.beta": 0.0012948238290846348,
+        "lnrf.local.weight": 0.008421169593930244,
+        "lnrf.local.bias": 8.912532939575613e-05,
+        "backbone.classifier_head.weight": 13.964837074279785
+      },
+      "logit_mean": -0.279253751039505,
+      "logit_std": 2.7970874309539795,
+      "delta": {
+        "lnrf.out.weight": 0.0009761031833477318,
+        "lnrf.out.bias": 0.0004948092391714454,
+        "lnrf.beta": 0.00037211179733276367,
+        "lnrf.local.weight": 0.0023420671932399273,
+        "lnrf.local.bias": 0.0010447782697156072,
+        "backbone.classifier_head.weight": 0.053750697523355484
+      }
+    },
+    {
+      "step": 2,
+      "loss": 9.051460266113281,
+      "grad_norm": {
+        "lnrf.out.weight": 1.4127610921859741,
+        "lnrf.out.bias": 0.05630107596516609,
+        "lnrf.beta": 0.0005277784075587988,
+        "lnrf.local.weight": 0.0041235205717384815,
+        "lnrf.local.bias": 8.275503205368295e-05,
+        "backbone.classifier_head.weight": 16.36501121520996
+      },
+      "logit_mean": -0.022015467286109924,
+      "logit_std": 2.9219486713409424,
+      "delta": {
+        "lnrf.out.weight": 0.0009033839451149106,
+        "lnrf.out.bias": 0.0004846242954954505,
+        "lnrf.beta": 0.00038701295852661133,
+        "lnrf.local.weight": 0.002144824480637908,
+        "lnrf.local.bias": 0.0010478164767846465,
+        "backbone.classifier_head.weight": 0.04585406184196472
+      }
+    }
+  ],
+  "numeric": {
+    "zero_init_logit_maxdiff": 0.0,
+    "branch_ratio_zero_init": 0.0,
+    "branch_ratio_nonzero_out": 0.006422482430934906,
+    "preact_abs_mean": 9.078511238098145,
+    "gelu_dead_frac": 0.2547575831413269,
+    "logmel_range": [
+      -20.09722900390625,
+      42.67375564575195
+    ],
+    "padding_edge_over_mid": 3.6379655696879105
+  }
+}

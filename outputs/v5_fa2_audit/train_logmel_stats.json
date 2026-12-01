@@ -1,0 +1,8 @@
+{
+  "n_recordings": 1000,
+  "mean": -23.777681350708008,
+  "std": 21.768754959106445,
+  "min": -100.0,
+  "max": 47.93791961669922,
+  "source": "train split only (HeadCropAudioDataset, first 5s), LogMelFrontend of base_182"
+}

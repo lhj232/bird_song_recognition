@@ -1,0 +1,49 @@
+{
+  "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "executable": "D:\\python_soft\\miniconda\\envs\\mamba\\python.exe",
+  "platform": "Windows-10-10.0.26340-SP0",
+  "hostname": "CHINAMI-90H41PV",
+  "conda_env": "mamba",
+  "torch": "2.1.1+cu118",
+  "torch_cuda": "11.8",
+  "cuda_available": true,
+  "cudnn": 8700,
+  "torch_default_cpu_seed(initial_seed)": 60124948490300,
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_total_mem_GB": 8.0,
+  "gpu_capability": "8.9",
+  "gpu_free_mem_GB_now": 6.93,
+  "packages(importlib.metadata)": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "PyYAML": "6.0.3",
+    "torchaudio": "2.1.1+cu118",
+    "soundfile": "0.12.1",
+    "librosa": "0.10.2.post1",
+    "ripser": "0.6.15",
+    "persim": "0.3.8",
+    "tensorboard": "2.20.0",
+    "einops": "0.8.2",
+    "triton": "2.0.0",
+    "tqdm": "4.68.3",
+    "causal_conv1d": "1.1.1",
+    "causal-conv1d": "1.1.1",
+    "mamba_ssm": "1.1.3",
+    "mamba-ssm": "1.1.3"
+  },
+  "mamba_ssm": {
+    "find_spec": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\mamba_ssm\\__init__.py",
+    "__version__": "1.1.3",
+    "Mamba_class": "mamba_ssm.modules.mamba_simple.Mamba",
+    "find_spec(selective_scan_cuda)": true,
+    "find_spec(causal_conv1d_cuda)": true,
+    "smoke_forward_out_shape": [
+      2,
+      501,
+      128
+    ],
+    "smoke_forward_finite": true
+  }
+}

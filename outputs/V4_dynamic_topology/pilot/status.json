@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "A",
+    "status": "ok",
+    "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot",
+    "best_epoch": 22,
+    "best_val_f1_head": 0.3338931834755668,
+    "params": 507190,
+    "train_min": 32.1,
+    "peak_mem_MB": 466.6,
+    "val5": {
+      "arm": "A",
+      "n": 2445,
+      "accuracy": 0.5959100204498977,
+      "f1_macro": 0.38338457838915574,
+      "f1_weighted": 0.5762277222870422,
+      "elapsed_sec": 68.20644903182983,
+      "test_evaluated": false
+    },
+    "test_evaluated": false,
+    "wall_min": 33.4
+  },
+  {
+    "arm": "C",
+    "status": "ok",
+    "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot",
+    "best_epoch": 26,
+    "best_val_f1_head": 0.3187505926381723,
+    "params": 507190,
+    "train_min": 33.2,
+    "peak_mem_MB": 468.9,
+    "val5": {
+      "arm": "C",
+      "n": 2445,
+      "accuracy": 0.5881390593047034,
+      "f1_macro": 0.3709936061385775,
+      "f1_weighted": 0.5667594261074652,
+      "elapsed_sec": 71.52950477600098,
+      "test_evaluated": false
+    },
+    "test_evaluated": false,
+    "wall_min": 34.9
+  }
+]

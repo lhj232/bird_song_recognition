@@ -1,0 +1,14 @@
+{
+  "dir": "D:\\Projects\\MambaBird\\outputs\\topology_pi_v5_182cls",
+  "fingerprint": {
+    "n": 24459,
+    "row_shape": [
+      2,
+      32,
+      32
+    ],
+    "mean_first_n": 0.017564,
+    "std_first_n": 0.101475,
+    "truncate_db": 70.0
+  }
+}

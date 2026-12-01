@@ -1,0 +1,6 @@
+﻿model_id,display_name,family,wabad_strict_cmAP_DONG,wabad_strict_cmAP_PITI,wabad_strict_cmAP_POZO,wabad_strict_AUROC_DONG,wabad_strict_AUROC_PITI,wabad_strict_AUROC_POZO,stability_switch_stable_ne,stability_ci_lo,stability_ci_hi,phase_switch_1.25,event_f1_smooth3,short5_recall_smooth3,event_f1_best_offline,event_f1_best_realtime,recommended_strategy
+v5_m0_specaug,M0,mamba,0.1458,0.247,0.1305,0.5806,0.835,0.6941,0.6141,0.5618,0.6641,0.4507,0.0246,0.0148,0.0407,0.0258,hysteresis_oof（离线）/ raw→causal3（实时）
+v5_fa2_lnrf,A42,mamba,0.1766,0.2825,0.1349,0.5959,0.78,0.6113,0.5674,0.5136,0.6222,0.4299,0.0278,0.014,0.0344,0.0291,hysteresis_oof（离线）/ raw→causal3（实时）
+v6_fa2_randomcrop,B42,mamba,0.1588,0.3279,0.1303,0.6084,0.7074,0.556,0.5328,0.482,0.5865,0.3654,0.031,0.0157,0.0393,0.0298,hysteresis_oof（离线）/ raw→causal3（实时）
+perch_mlp_s42,Perch-MLP,perch,0.275,0.4018,0.1188,0.7049,0.7249,0.624,0.3944,0.3358,0.4524,0.3566,0.1291,0.0838,0.1291,0.124,smooth3（离线）/ causal3（实时）
+perch_fusion_s42,Fusion,fusion,0.285,0.4012,0.0976,0.7245,0.7194,0.5859,0.4039,0.3463,0.4637,0.3756,0.1229,0.0777,0.1229,0.1172,smooth3（离线）/ causal3（实时）

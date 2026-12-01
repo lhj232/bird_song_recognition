@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "checks": {
+    "checkpoints": {
+      "C_s42": {
+        "sha": "3844388e17117f71ccfcf1d81075804ff437de5d09e0d3c279c31975815460f5",
+        "expected": "3844388e17117f71ccfcf1d81075804ff437de5d09e0d3c279c31975815460f5",
+        "exists": true
+      },
+      "C_s43": {
+        "sha": "5571b89e37a3d25cc9a0de9899c9c6b19b592d5fa6e71f2f00decc47aa679014",
+        "expected": "5571b89e37a3d25cc9a0de9899c9c6b19b592d5fa6e71f2f00decc47aa679014",
+        "exists": true
+      },
+      "C_s44": {
+        "sha": "68a7a3113156152565af6976c21a26959a607d3838b9058ad09920584732f0bc",
+        "expected": "68a7a3113156152565af6976c21a26959a607d3838b9058ad09920584732f0bc",
+        "exists": true
+      }
+    },
+    "configs": {
+      "C_s42": {
+        "sha": "e4b421676775ca3942ab2cfa0c19fe9c890e12a67396032f171e755924c7fd34",
+        "expected": "e4b421676775ca3942ab2cfa0c19fe9c890e12a67396032f171e755924c7fd34",
+        "exists": true
+      },
+      "C_s43": {
+        "sha": "d67bf1f2653b9826f38b62b69c7b5e4a880415435a48528f8382a6be84fb4e0d",
+        "expected": "d67bf1f2653b9826f38b62b69c7b5e4a880415435a48528f8382a6be84fb4e0d",
+        "exists": true
+      },
+      "C_s44": {
+        "sha": "11e0b6acf602c988647114333f6c68812bb24b2d92699018fbdd2397fae93194",
+        "expected": "11e0b6acf602c988647114333f6c68812bb24b2d92699018fbdd2397fae93194",
+        "exists": true
+      }
+    },
+    "code": {
+      "research\\V3_mCAF\\models\\sinkhorn.py": {
+        "sha": "d4d2b67a10ca6f3a4f7e5b1687674d0272afb4030c93081b1a345fd0212ab64f",
+        "expected": "d4d2b67a10ca6f3a4f7e5b1687674d0272afb4030c93081b1a345fd0212ab64f"
+      },
+      "research\\V3_mCAF\\models\\mcaf.py": {
+        "sha": "8a20a1e6391c84db7cf09c0c97403355b89c408ed6b3e733617388b88d6791e4",
+        "expected": "8a20a1e6391c84db7cf09c0c97403355b89c408ed6b3e733617388b88d6791e4"
+      },
+      "research\\V3_mCAF\\scripts\\train_v3.py": {
+        "sha": "c9f2a317ecb8303696df06de1054b2cb0cb5538bf2a4f7f0477b936373119248",
+        "expected": "c9f2a317ecb8303696df06de1054b2cb0cb5538bf2a4f7f0477b936373119248"
+      },
+      "research\\V3_mCAF\\scripts\\eval_v3.py": {
+        "sha": "6c3761c380094e27c99b36e06a9d93e6f5f17f219036ca2ba10adbd806bae173",
+        "expected": "6c3761c380094e27c99b36e06a9d93e6f5f17f219036ca2ba10adbd806bae173"
+      }
+    },
+    "data": {
+      "mambabird/data/preprocessing/audio_cleaning.py": {
+        "sha": "460f794792fa4685cbf4d9d2eb3dcf1c1338c483fa3a6aea27f000cf733b8469"
+      },
+      "mambabird/data/preprocessing/label_parser.py": {
+        "sha": "456bd6ed92766b7150468a484fdd5fa0e059c97d64cb5838a5dbc8072f43b3a5"
+      },
+      "mambabird/data/datasets/birdclef_dataset.py": {
+        "sha": "0c3cb2a5d1b778186df7044492dba8e37bcf00bc4559deaa7759a20942bf314c"
+      },
+      "mambabird/v5/random_crop.py": {
+        "sha": "0f7827cadadf0b3803a7e72b11dc5517114ef9768a3245b8d2816b695fccfb75"
+      }
+    },
+    "eval": {
+      "research/V3_mCAF/scripts/eval_test_v3.py": {
+        "sha": "3d2a902106f39370cbcab76a4ccddd8615f413190a930901e4cb3e51febc5986"
+      },
+      "research/V3_mCAF/scripts/eval_v3.py": {
+        "sha": "6c3761c380094e27c99b36e06a9d93e6f5f17f219036ca2ba10adbd806bae173"
+      }
+    }
+  },
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "n_test": 2447,
+    "test_names_sha256": "cbb6e0cdcbe9c43a137850c4297082720790a6594e460791390dc97e3537bab9",
+    "test_labels_sha256": "0406eddcbff345dc04f214a7c4f26bd3a92550e0d4e474310ae54232cdd136a2",
+    "overlap_train_test": 0,
+    "overlap_val_test": 0,
+    "class_order_sha256": "4649309f0c01c5e2a847c18e12bc5d85d7ee1d432908cd378bbf86c4109b9b04",
+    "n_classes": 182,
+    "input_samples": 160000,
+    "sample_rate": 32000,
+    "windows": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "env": {
+    "python": "3.10.20",
+    "torch": "2.1.1+cu118",
+    "torchaudio": "2.1.1+cu118",
+    "cuda": "11.8",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

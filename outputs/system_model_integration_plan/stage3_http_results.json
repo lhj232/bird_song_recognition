@@ -1,0 +1,132 @@
+{
+  "T1_system_models": {
+    "status": 200,
+    "n": 5,
+    "default": "v6_fa2_randomcrop",
+    "ids": [
+      "v5_fa2_lnrf",
+      "v5_m0_specaug",
+      "v6_fa2_randomcrop",
+      "perch_mlp_s42",
+      "perch_fusion_s42"
+    ],
+    "families": {
+      "v5_fa2_lnrf": "mamba",
+      "v5_m0_specaug": "mamba",
+      "v6_fa2_randomcrop": "mamba",
+      "perch_mlp_s42": "perch",
+      "perch_fusion_s42": "fusion"
+    },
+    "has_new_fields": true,
+    "system_protocol": {
+      "window_seconds": 5.0,
+      "hop_seconds": 2.5,
+      "note": "系统滑窗协议与研究报告的五等间隔窗口协议不同；报告的 Macro-F1 不是系统实时准确率"
+    }
+  },
+  "T2_models_metadata": {
+    "status": 200,
+    "n": 5,
+    "default": "v6_fa2_randomcrop",
+    "has_protocol_note": true
+  },
+  "T3_wabad": {
+    "status": 200,
+    "version": "v2",
+    "n_windows": 1548,
+    "sites": [
+      "DONG",
+      "PITI",
+      "POZO"
+    ],
+    "pairs": 33,
+    "positive_windows": {
+      "strict": 815,
+      "or": 955
+    },
+    "consistency": {
+      "DONG_B42_cmAP": {
+        "api": 0.1588,
+        "csv_expected": 0.1588,
+        "match": true
+      },
+      "PITI_B42_cmAP": {
+        "api": 0.3279,
+        "csv_expected": 0.3279,
+        "match": true
+      },
+      "POZO_B42_cmAP": {
+        "api": 0.1303,
+        "csv_expected": 0.1303,
+        "match": true
+      },
+      "DONG_B42_AUROC": {
+        "api": 0.6084,
+        "csv_expected": 0.6084,
+        "match": true
+      }
+    }
+  },
+  "T4_auth": {
+    "register_status": 201,
+    "user_login": 200,
+    "admin_login": 200,
+    "user_role": "user",
+    "admin_role": "admin"
+  },
+  "T5_single_user": {
+    "status": 200,
+    "saved": true,
+    "record_id": 44,
+    "model": "v6_fa2_randomcrop",
+    "top1": "labcro1",
+    "keys": [
+      "device",
+      "hardware",
+      "inference_ms",
+      "info",
+      "message",
+      "primary_model",
+      "record_id",
+      "results",
+      "review_status",
+      "saved",
+      "segments",
+      "success"
+    ],
+    "wall_ms": 465.4
+  },
+  "T6_compare_user": {
+    "status": 200,
+    "saved": false,
+    "record_id": null,
+    "n_results": 5,
+    "message": "识别完成(对比 5/5 个模型成功)；比较结果未保存（仅管理员可保存）",
+    "wall_ms": 1309.0,
+    "has_probs": 182
+  },
+  "T7_compare_admin": {
+    "status": 200,
+    "saved": true,
+    "record_id": 45,
+    "n_results": 5
+  },
+  "T8_record_top20": {
+    "status": 200,
+    "n_results": 5,
+    "has_probs_top20": true,
+    "top20_len": 20,
+    "has_full_probs": false,
+    "has_top5": true
+  },
+  "T9_history": {
+    "status": 200,
+    "total": 1,
+    "n": 1
+  },
+  "T10_admin_no_save": {
+    "status": 200,
+    "saved": false,
+    "record_id": null
+  }
+}

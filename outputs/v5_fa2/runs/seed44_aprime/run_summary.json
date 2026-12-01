@@ -1,0 +1,57 @@
+{
+  "arch": "m0+specaug",
+  "pipeline": "raw_decode",
+  "train_crop": "head",
+  "val_crop": "head",
+  "epochs": 30,
+  "seed": 44,
+  "exp_dir": "outputs\\v5_fa2\\runs\\seed44_aprime_root\\v5_182cls_m0-specaug-headraw_s44_20261123_173350",
+  "params": 507190,
+  "init": {
+    "mode": "v2",
+    "checkpoint": "D:\\Projects\\MambaBird\\experiments\\v2_fixed_input_proj_20261121_152229\\checkpoints\\best.pt",
+    "sha256": "346c2133661d8f17c2050f5eb2f1a9ad7bc528db5a7777aa447f71ecd8c716c0"
+  },
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "sha256_train": "f8b9c3ef6b4cc6271c0092d72a84a3c256f234754adf290abb5727ecc002db6a",
+    "sha256_val": "f3ab67b710b9fd951f47ab5af44886c49a5fc3bd9a7bbeea22635aaaee3b735e",
+    "intersection": 0,
+    "pipeline": "raw_decode",
+    "train_crop": "head",
+    "val_crop": "head"
+  },
+  "optimizer_groups": [
+    {
+      "index": 0,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "n_tensors": 50,
+      "n_params": 507190
+    }
+  ],
+  "best_epoch": 21,
+  "best_val_f1_182": 0.35863311766697914,
+  "train_seconds": 1763.3424093723297,
+  "epoch_seconds_median": 57.72362411022186,
+  "gpu_peak_mem_MB": 466.56787109375,
+  "best_row": {
+    "epoch": 21.0,
+    "train_loss": 0.1565316370680757,
+    "val_loss": 0.4563388501281862,
+    "val_accuracy": 0.5566462167689161,
+    "val_f1_macro": 0.3586331176669791,
+    "val_f1_macro_174": 0.3751219966401735,
+    "val_f1_weighted": 0.5467628722774871,
+    "val_roc_auc_174": 0.9499429037130648,
+    "val_roc_auc_n_classes": 174.0,
+    "train_seconds": 53.7701108455658,
+    "val_seconds": 3.253533840179444,
+    "seconds": 57.27366328239441,
+    "lr": 8.271734841028554e-05
+  },
+  "best_ckpt_sha256": "ba274028994f6d38ac05a04b12c9c5d5a1839763306a5a7134b9379cc7237e64",
+  "not_evaluated_test": true,
+  "note": "训练期每 epoch 的 val 指标走原始解码（固定头部）；最终统一评估另行执行"
+}

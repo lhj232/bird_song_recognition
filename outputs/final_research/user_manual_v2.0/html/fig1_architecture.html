@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin:0; width:1600px; height:980px; font-family:'Microsoft YaHei',sans-serif;
+       background:#ffffff; color:#22332b; }
+.title { display:none; text-align:center;
+         font-size:26px; font-weight:700; color:#1f4d3a; letter-spacing:1px; }
+.sub { display:none; text-align:center;
+       font-size:14px; color:#7a8b83; }
+.box { position:absolute; border:1.5px solid #2f8062; border-radius:12px; background:#eef6f1;
+       display:flex; flex-direction:column; align-items:center; justify-content:center;
+       text-align:center; padding:10px 14px; font-size:22px; line-height:1.45; }
+.box.blue { border-color:#2f6f9f; background:#eef4fa; }
+.box.orange { border-color:#c97a2b; background:#fdf4e8; }
+.box.gray { border-color:#9aa8a0; background:#f4f7f5; }
+.box.dark { border-color:#1f4d3a; background:#1f4d3a; color:#ffffff; }
+.box .t { font-weight:700; font-size:24px; }
+.box .d { font-size:18px; color:#5c6b63; margin-top:4px; }
+.box.dark .d { color:#d8e8df; }
+.chip { position:absolute; border:1.2px solid #2f8062; border-radius:10px; background:#ffffff;
+        display:flex; align-items:center; justify-content:center; text-align:center;
+        font-size:19px; font-weight:600; color:#1f4d3a; padding:6px 8px; line-height:1.35; }
+.lbl { position:absolute; font-size:17px; color:#7a8b83; }
+svg { position:absolute; left:0; top:0; width:1600px; height:980px; pointer-events:none; }
+</style></head>
+<body><div class="title">图1　系统总体架构</div><div class="sub">前后端分离，六层职责清晰，箭头表示调用方向</div>
+<div class="box blue" style="left:60px; top:130px; width:200px; height:110px;">
+  <div class="t">用户</div><div class="d">普通用户 / 管理员<br>Chrome / Edge 浏览器</div></div>
+<div class="box blue" style="left:330px; top:120px; width:1010px; height:130px;">
+  <div class="t">前端表现层　Vue 3 + TypeScript + Vite + Element Plus</div>
+  <div class="d">登录 · 数据概览 · 声音识别 · 识别记录 · 鸟类科普 · 设备/用户管理</div></div>
+<div class="box orange" style="left:330px; top:300px; width:1010px; height:110px;">
+  <div class="t">后端接口层　FastAPI + Uvicorn</div>
+  <div class="d">JWT 认证 · 参数校验 · 识别与比较 · 音频分析 · 历史 · 物种 · 统计 · 设备 · 系统信息</div></div>
+<div class="box" style="left:180px; top:470px; width:470px; height:130px;">
+  <div class="t">模型服务层</div>
+  <div class="d">ModelService + 三个适配器<br>懒加载 · ONNX Session 复用 · 单模型失败隔离</div></div>
+<div class="box" style="left:750px; top:470px; width:470px; height:130px;">
+  <div class="t">业务与数据服务</div>
+  <div class="d">音频解码/重采样/切窗/分析<br>历史与权限 · SQLAlchemy 异步访问</div></div>
+<div class="box gray" style="left:180px; top:650px; width:1040px; height:100px;">
+  <div class="t">模型层（五个冻结模型，推理模式）</div>
+  <div class="d">M0-SpecAug ｜ A42 HeadCrop ｜ B42 RandomCrop（默认） ｜ Perch-MLP ｜ Mamba+Perch Fusion</div></div>
+<div class="box gray" style="left:180px; top:790px; width:1040px; height:52px; font-size:14px;">
+  <div>数据层：PostgreSQL（用户/记录/分窗/设备/物种） · 文件存储（音频） · 模型权重与 ONNX</div></div>
+<svg><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5f7a6c"/></marker></defs><line x1="260" y1="185" x2="328" y2="185" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><text x="302.0" y="179.0" font-size="16" fill="#7a8b83">HTTP</text><line x1="835" y1="250" x2="835" y2="298" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><text x="843.0" y="268.0" font-size="16" fill="#7a8b83">REST / JSON</text><line x1="700" y1="410" x2="430" y2="468" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="980" y1="410" x2="990" y2="468" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="415" y1="600" x2="415" y2="648" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="985" y1="600" x2="985" y2="648" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/><line x1="700" y1="750" x2="700" y2="788" stroke="#5f7a6c" stroke-width="2" marker-end="url(#a)"/></svg></body></html>

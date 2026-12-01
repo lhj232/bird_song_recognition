@@ -1,0 +1,140 @@
+--- web_app/model_config.py (备份)
++++ web_app/model_config.py (阶段1)
+@@ -57,4 +57,15 @@
+         "extra": {"seed": 42, "train_crop": "head", "eval_crop": "head",
+                   "expected_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee"},
++        # ---- 以下为 2026-11-25 阶段1 补充的注册元数据（不影响加载路径）----
++        "family": "mamba",
++        "role": "FA2-HeadCrop A42 — 随机裁剪消融的固定头部对照组",
++        "n_params": 507248,
++        "size_mb": 6.12,
++        "expected_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
++        "eval_protocol": "research_5window_even",   # 报告/测试集口径
++        "system_protocol": "sliding_5s_hop2.5",      # 本系统实际推理口径
++        "has_test_result": True,
++        "test_metrics": {"benchmark": "BirdCLEF2024 清洁测试集 2444 条 / 169 类",
++                         "acc": 0.6477, "macro_f1_182": 0.4343, "macro_f1_present": 0.4677},
+     },
+     # ------------------------------------------------------------
+@@ -75,4 +86,112 @@
+         "extra": {"seed": 42, "train_crop": "head", "eval_crop": "head",
+                   "expected_sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575"},
++        # ---- 阶段1 补充元数据 ----
++        "family": "mamba",
++        "role": "M0-SpecAug — AudioMamba 基础对照（无 LNRF）",
++        "n_params": 507190,          # 实测：507,190 可训练参数（state_dict 含 buffer 共 573,878）
++        "size_mb": 6.11,
++        "expected_sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575",
++        "eval_protocol": "research_5window_even",
++        "system_protocol": "sliding_5s_hop2.5",
++        "has_test_result": False,    # 未参加 BirdCLEF 正式测试集
++        "test_metrics": {},
++    },
++    # ============================================================
++    # 【2026-11-25 阶段1 新增】以下三条路线来自 v2 冻结清单
++    #   outputs/external_validation/wabad_final_report_v2/experiment_freeze_artifacts.csv
++    #   注意：
++    #   - B42 与 A42 结构相同（仅训练裁剪不同），build 复用 "v5_fa2"；
++    #   - Perch-MLP / Fusion 的服务层构建分支（perch_mlp / perch_fusion）将在阶段3/4 实现，
++    #     当前加载会因"未知 build 类型"而失败（loaded=False），不会影响服务启动与其它模型；
++    #   - Fusion 的 Mamba 分支固定为 A42（训练时即如此），不得替换为 B42。
++    # ============================================================
++    "v6_fa2_randomcrop": {
++        "display_name": "FA2-RandomCrop B42（随机时间裁剪，推荐）",
++        "display_name_cn": "FA2 随机裁剪（最终推荐）",
++        "checkpoint": PROJECT_ROOT / "outputs" / "v6_fa2_randomcrop" / "runs" /
++                      "V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936" /
++                      "checkpoints" / "best.pt",
++        "experiment_yaml": PROJECT_ROOT / "outputs" / "v6_fa2_randomcrop" / "runs" /
++                           "V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936" /
++                           "config_snapshot.yaml",
++        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
++        "build": "v5_fa2",
++        "extra": {"seed": 42, "train_crop": "random", "eval_crop": "head",
++                  "expected_sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b"},
++        "family": "mamba",
++        "role": "FA2-RandomCrop B42 — 阶段1 起的系统默认模型",
++        "n_params": 507248,
++        "size_mb": 6.12,
++        "expected_sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
++        "eval_protocol": "research_5window_even",
++        "system_protocol": "sliding_5s_hop2.5",
++        "has_test_result": True,
++        "test_metrics": {"benchmark": "BirdCLEF2024 清洁测试集 2444 条 / 169 类",
++                         "acc": 0.6592, "macro_f1_182": 0.4381, "macro_f1_present": 0.4718},
++    },
++    "perch_mlp_s42": {
++        "display_name": "Perch-MLP seed42（迁移学习对照）",
++        "display_name_cn": "Perch 迁移学习（对照）",
++        "checkpoint": PROJECT_ROOT / "outputs" / "v6_perch_fusion" / "replication" /
++                      "perch_mlp_seed42.pt",
++        # Perch/Fusion 不使用 LogMel；experiment_yaml 仅为复用 data.sample_rate（32 kHz）
++        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
++                           "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" /
++                           "config_snapshot.yaml",
++        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
++        "build": "perch_mlp",     # 阶段3 实现
++        "lazy": True,
++        "extra": {"seed": 42,
++                  "onnx_path": PROJECT_ROOT / "outputs" / "v6_perch_fusion" / "third_party" /
++                               "perch_v2_embedding_only.onnx",
++                  "onnx_sha256": "26ec3494adc6aa693824f5cd08535f038d2cd390921da2515988d9794517ed4d",
++                  "head_arch": "LayerNorm(1536) -> Linear(1536,512) -> GELU -> Dropout(0.3) -> Linear(512,182)",
++                  "expected_sha256": "7b3ebf600d89c71cc3db5ce58f7b5b40a5af08ae37118e682dd8dc81e60da9b4"},
++        "family": "perch",
++        "role": "Perch 2.0 冻结编码器 + 本项目训练的 MLP 头（对照，不参与默认）",
++        "n_params": 883382,       # 仅分类头
++        "size_mb": 3.37,          # 分类头文件（另有 ONNX 43.03 MB）
++        "expected_sha256": "7b3ebf600d89c71cc3db5ce58f7b5b40a5af08ae37118e682dd8dc81e60da9b4",
++        "eval_protocol": "research_5window_even",
++        "system_protocol": "sliding_5s_hop2.5",
++        "has_test_result": False,  # 无独立测试集成绩（仅验证集）
++        "test_metrics": {},
++        "device_note": "Perch 编码器 CPU(ONNX)，分类头 CPU/GPU",
++        "license_note": "编码器为第三方 Google Perch 2.0，非本项目原创",
++    },
++    "perch_fusion_s42": {
++        "display_name": "Mamba+Perch Fusion seed42（融合对照）",
++        "display_name_cn": "Mamba+Perch 融合（对照）",
++        "checkpoint": PROJECT_ROOT / "outputs" / "v6_perch_fusion" / "replication" /
++                      "perch_fusion_seed42.pt",
++        # Fusion 的 Mamba 分支固定为 A42 —— 配置快照同 A42（不是 B42）
++        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
++                           "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" /
++                           "config_snapshot.yaml",
++        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
++        "build": "perch_fusion",  # 阶段4 实现
++        "lazy": True,
++        "extra": {"seed": 42,
++                  "onnx_path": PROJECT_ROOT / "outputs" / "v6_perch_fusion" / "third_party" /
++                               "perch_v2_embedding_only.onnx",
++                  "onnx_sha256": "26ec3494adc6aa693824f5cd08535f038d2cd390921da2515988d9794517ed4d",
++                  # ★ Fusion 的 Mamba 分支在训练时固定为 A42，不是 B42
++                  "mamba_checkpoint": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
++                                      "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" /
++                                      "checkpoints" / "best.pt",
++                  "mamba_checkpoint_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
++                  "head_arch": "mamba_proj(128->256)+perch_proj(1536->256)+Softmax gate+Linear(256,182)",
++                  "expected_sha256": "651f415796d759f20cd75159bb1ca2c6069e4af0a79c44d7621eb2e6a736c495"},
++        "family": "fusion",
++        "role": "Mamba(A42)+Perch 双分支融合（对照，不作默认）",
++        "n_params": 984872,       # 477,624 可训头 + 507,248 冻结 Mamba
++        "size_mb": 1.83,          # 融合头文件
++        "expected_sha256": "651f415796d759f20cd75159bb1ca2c6069e4af0a79c44d7621eb2e6a736c495",
++        "eval_protocol": "research_5window_even",
++        "system_protocol": "sliding_5s_hop2.5",
++        "has_test_result": False,
++        "test_metrics": {},
++        "device_note": "Perch 编码器 CPU(ONNX) + Mamba/融合头 GPU",
++        "fusion_mamba_branch": "A42",
+     },
+ 
+@@ -80,5 +199,7 @@
+ 
+ # 默认模型（识别页默认选中）
+-DEFAULT_MODEL = "v5_fa2_lnrf"
++# 【2026-11-25 阶段1】默认模型由 A42(v5_fa2_lnrf) 切换为 B42(v6_fa2_randomcrop)。
++# v5_fa2_lnrf 保留原 ID 与含义（仍指向 A42），仅不再是默认。
++DEFAULT_MODEL = "v6_fa2_randomcrop"
+ 
+ # ---- 展示用（非推理参数） ----

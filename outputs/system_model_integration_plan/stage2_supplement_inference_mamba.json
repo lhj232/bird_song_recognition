@@ -1,0 +1,85 @@
+{
+  "env_tag": "mamba",
+  "python": "3.10.20",
+  "executable": "D:\\python_soft\\miniconda\\envs\\mamba\\python.exe",
+  "audio": "1000308629.ogg",
+  "clip_seconds": 20,
+  "load_all_seconds": 3.64,
+  "torch": "2.1.1+cu118",
+  "cuda": true,
+  "models": {
+    "v5_m0_specaug": {
+      "loaded": true,
+      "ok": true,
+      "top1": "eurcoo",
+      "top1_conf": 0.2721,
+      "top5": [
+        "eurcoo",
+        "grywag",
+        "comkin1",
+        "crseag1",
+        "grnsan"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99999,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 255.2,
+      "total_ms": 254.9
+    },
+    "v5_fa2_lnrf": {
+      "loaded": true,
+      "ok": true,
+      "top1": "grnwar1",
+      "top1_conf": 0.2516,
+      "top5": [
+        "grnwar1",
+        "crseag1",
+        "comkin1",
+        "grywag",
+        "sbeowl1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 1.00005,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 90.4,
+      "total_ms": 91.1
+    },
+    "v6_fa2_randomcrop": {
+      "loaded": true,
+      "ok": true,
+      "top1": "labcro1",
+      "top1_conf": 0.2376,
+      "top5": [
+        "labcro1",
+        "vefnut1",
+        "crseag1",
+        "comkin1",
+        "blnmon1"
+      ],
+      "n_classes": 182,
+      "probs_finite": true,
+      "probs_sum": 0.99998,
+      "n_windows": 7,
+      "device": "cuda",
+      "inference_ms": 19.5,
+      "total_ms": 19.5
+    },
+    "perch_mlp_s42": {
+      "loaded": true,
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'onnxruntime'",
+      "total_ms": 8.0
+    },
+    "perch_fusion_s42": {
+      "loaded": true,
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'onnxruntime'",
+      "total_ms": 31.2
+    }
+  },
+  "onnxruntime": "MISSING"
+}

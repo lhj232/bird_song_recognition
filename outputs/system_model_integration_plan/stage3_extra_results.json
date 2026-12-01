@@ -1,0 +1,45 @@
+{
+  "A_subset_compare_user": {
+    "status": 200,
+    "saved": false,
+    "n": 3,
+    "models": [
+      "v5_m0_specaug",
+      "v5_fa2_lnrf",
+      "v6_fa2_randomcrop"
+    ],
+    "message": "识别完成(对比 3/3 个模型成功)；比较结果未保存（仅管理员可保存）",
+    "wall_ms": 519.3
+  },
+  "B_subset_compare_admin": {
+    "status": 200,
+    "saved": true,
+    "record_id": 46,
+    "n": 2
+  },
+  "C_unknown_model": {
+    "status": 400,
+    "detail": "未知模型:not_a_model"
+  },
+  "D_legacy_single": {
+    "status": 200,
+    "saved": true,
+    "model": "v5_fa2_lnrf",
+    "top1": "grnwar1"
+  },
+  "E_db_top20": {
+    "status": 200,
+    "n": 2,
+    "probs_top20_len": 20,
+    "has_full_probs": false
+  },
+  "F_wabad_full": {
+    "status": 200,
+    "api_pairs": 33,
+    "csv_pairs": 33,
+    "mismatch": 0,
+    "caveats": 6,
+    "strict": 815,
+    "or": 955
+  }
+}

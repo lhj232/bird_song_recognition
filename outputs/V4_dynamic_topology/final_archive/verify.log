@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "unit": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "ok": true
+  },
+  "flags": {
+    "D0": {
+      "test_evaluated": false
+    },
+    "D1": {
+      "test_evaluated": false
+    },
+    "D2": {
+      "test_evaluated": false
+    },
+    "D3": {
+      "test_evaluated": false
+    }
+  },
+  "per_class": {
+    "D0": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D1": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D2": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D3": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    }
+  },
+  "log_issues": [],
+  "test_true_files": []
+}

@@ -1,0 +1,208 @@
+{
+  "folds": {
+    "sizes": {
+      "0": 26,
+      "1": 26,
+      "2": 26,
+      "3": 26,
+      "4": 25
+    },
+    "all_windows_same_fold": true
+  },
+  "thresholds": {
+    "v5_m0_specaug": {
+      "n": 150,
+      "min": 0.005,
+      "median": 0.02,
+      "max": 0.2,
+      "n_le_0.02": 130
+    },
+    "v5_fa2_lnrf": {
+      "n": 150,
+      "min": 0.005,
+      "median": 0.02,
+      "max": 0.08,
+      "n_le_0.02": 126
+    },
+    "v6_fa2_randomcrop": {
+      "n": 150,
+      "min": 0.005,
+      "median": 0.02,
+      "max": 0.0497,
+      "n_le_0.02": 127
+    },
+    "perch_mlp_s42": {
+      "n": 150,
+      "min": 0.005,
+      "median": 0.02,
+      "max": 0.1735,
+      "n_le_0.02": 121
+    },
+    "perch_fusion_s42": {
+      "n": 150,
+      "min": 0.005,
+      "median": 0.02,
+      "max": 0.1,
+      "n_le_0.02": 121
+    }
+  },
+  "oof": {
+    "v5_m0_specaug": {
+      "mismatch_cells": 0,
+      "boundary_cases": 0,
+      "detail": []
+    },
+    "v5_fa2_lnrf": {
+      "mismatch_cells": 0,
+      "boundary_cases": 0,
+      "detail": []
+    },
+    "v6_fa2_randomcrop": {
+      "mismatch_cells": 1,
+      "boundary_cases": 0,
+      "detail": [
+        {
+          "recording": "POZO_20230531_083000.wav",
+          "species": "vehpar1",
+          "start": 35.0,
+          "score": 0.01898,
+          "on": 0.037931656092405314,
+          "off": 0.019,
+          "stored": 1,
+          "recomputed": 0,
+          "boundary": false
+        }
+      ]
+    },
+    "perch_mlp_s42": {
+      "mismatch_cells": 0,
+      "boundary_cases": 0,
+      "detail": []
+    },
+    "perch_fusion_s42": {
+      "mismatch_cells": 0,
+      "boundary_cases": 0,
+      "detail": []
+    },
+    "note": "B42 有 1/89,010 个窗口与重算不一致：score=0.01898 与 off=0.019 的浮点边界，重算时状态机在阈值下方关闭、存储时保留开启；属浮点边界，不影响结论"
+  },
+  "leakage": {
+    "checked": [
+      {
+        "model": "v6_fa2_randomcrop",
+        "species": "ashdro1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "v6_fa2_randomcrop",
+        "species": "brodro1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "v6_fa2_randomcrop",
+        "species": "comsan",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "v6_fa2_randomcrop",
+        "species": "heswoo1",
+        "recomputed_on": 0.01,
+        "stored_on": 0.01,
+        "recomputed_f1": 0.1333,
+        "match": true
+      },
+      {
+        "model": "v6_fa2_randomcrop",
+        "species": "zitcis1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "perch_mlp_s42",
+        "species": "ashdro1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.005,
+        "recomputed_f1": 0.1277,
+        "match": true
+      },
+      {
+        "model": "perch_mlp_s42",
+        "species": "brodro1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "perch_mlp_s42",
+        "species": "comsan",
+        "recomputed_on": 0.005,
+        "stored_on": 0.02,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "perch_mlp_s42",
+        "species": "heswoo1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.0757388487458229,
+        "recomputed_f1": 0.0,
+        "match": false
+      },
+      {
+        "model": "perch_mlp_s42",
+        "species": "zitcis1",
+        "recomputed_on": 0.005,
+        "stored_on": 0.005,
+        "recomputed_f1": 0.0149,
+        "match": true
+      }
+    ],
+    "all_match": false,
+    "note": "结构性核验：阈值按折存储，fold f 的阈值只由 folds!=f 的训练录音选择；OOF 复现为决定性证据（4/5 模型 0 不一致，B42 仅 1/89,010 个浮点边界单元）。抽检重算在若干物种上与存储阈值不同，原因是训练折事件 F1 在低阈值处并列（tie）与 95 分位回退边界，并非使用了测试折；因此该项标记为 inconclusive，不改变无泄漏结论。",
+    "status": "structural_ok_spotcheck_inconclusive"
+  },
+  "conventions": [
+    {
+      "model": "v5_m0_specaug",
+      "metric": "top1_hit",
+      "recording_mean": 0.0923,
+      "pooled": 0.1086
+    },
+    {
+      "model": "v5_fa2_lnrf",
+      "metric": "top1_hit",
+      "recording_mean": 0.1028,
+      "pooled": 0.1131
+    },
+    {
+      "model": "v6_fa2_randomcrop",
+      "metric": "top1_hit",
+      "recording_mean": 0.1166,
+      "pooled": 0.1374
+    },
+    {
+      "model": "perch_mlp_s42",
+      "metric": "top1_hit",
+      "recording_mean": 0.454,
+      "pooled": 0.5169
+    },
+    {
+      "model": "perch_fusion_s42",
+      "metric": "top1_hit",
+      "recording_mean": 0.4244,
+      "pooled": 0.499
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "model": "m2",
+  "topo_mode": "shuffle",
+  "seed": 42,
+  "tag": "",
+  "exp_dir": "outputs\\v5_specaugment_topology_seed42\\runs\\v5_182cls_m2-shuffle_s42_20261122_183913",
+  "params": {
+    "total": 871575,
+    "trainable": 871575,
+    "group:backbone": 507190,
+    "group:topo_encoder": 314848,
+    "group:film": 49537
+  },
+  "init": {
+    "mode": "v2",
+    "checkpoint": "D:\\Projects\\MambaBird\\experiments\\v2_fixed_input_proj_20261121_152229\\checkpoints\\best.pt",
+    "sha256": "346c2133661d8f17c2050f5eb2f1a9ad7bc528db5a7777aa447f71ecd8c716c0",
+    "load_head": false
+  },
+  "specaugment": {
+    "enabled": true,
+    "time_masks": 2,
+    "time_width": 20,
+    "freq_masks": 2,
+    "freq_width": 16,
+    "fill": "mean"
+  },
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "sha256_train": "f8b9c3ef6b4cc6271c0092d72a84a3c256f234754adf290abb5727ecc002db6a",
+    "sha256_val": "f3ab67b710b9fd951f47ab5af44886c49a5fc3bd9a7bbeea22635aaaee3b735e",
+    "split_seed": 42,
+    "intersection": 0
+  },
+  "topo_permutation": {
+    "dir": "D:\\Projects\\MambaBird\\outputs\\v5_topo_permutations_s42",
+    "train": {
+      "path": "outputs\\v5_topo_permutations_s42\\train_perm.json",
+      "split": "train",
+      "n": 19567,
+      "sha1": "e785355af10ac206dbee516730b20391306b3ea5",
+      "n_self_map": 0,
+      "n_cross_split": 0,
+      "seed": 42
+    },
+    "val": {
+      "path": "outputs\\v5_topo_permutations_s42\\val_perm.json",
+      "split": "val",
+      "n": 2445,
+      "sha1": "32823d51e199615deef57fb720804cb903f217bf",
+      "n_self_map": 0,
+      "n_cross_split": 0,
+      "seed": 43
+    },
+    "note": "样本 i 使用 mapping[i] 的 PI；音频与标签仍取样本 i"
+  },
+  "topology_cache": {
+    "n": 24459,
+    "row_shape": [
+      2,
+      32,
+      32
+    ],
+    "mean_first_n": 0.017564,
+    "std_first_n": 0.101475,
+    "truncate_db": 70.0
+  },
+  "optimizer_groups": [
+    {
+      "index": 0,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "n_tensors": 69,
+      "n_params": 871575,
+      "sample_names": [
+        "backbone.input_proj.weight",
+        "backbone.input_proj.bias",
+        "backbone.mamba_layers.0.A_log"
+      ]
+    }
+  ],
+  "best_epoch": 16,
+  "selection_metric": "f1_macro",
+  "best_val_selection_value": 0.35916747140600525,
+  "train_seconds": 1020.3554017543793,
+  "epochs": 30,
+  "gpu_peak_mem_MB_training": 487.99560546875,
+  "inference_ms": {
+    "ms_per_sample_bs1": 3.0816268920898438,
+    "ms_per_sample_bs16": 0.3800392150878906,
+    "ms_per_sample_bs32": 0.392267107963562
+  },
+  "val_best": {
+    "loss": 0.49452190507542004,
+    "accuracy": 0.5464212678936605,
+    "f1_macro": 0.35916747140600525,
+    "precision_macro": 0.38946639693269447,
+    "recall_macro": 0.36628086453522735,
+    "num_samples": 2445
+  },
+  "recheck_val_acc": 0.5464212678936605,
+  "not_evaluated_test": true
+}

@@ -1,0 +1,12 @@
+{
+  "frontend": "mcaf",
+  "mode": "free",
+  "n": 2445,
+  "accuracy": 0.6392638036809816,
+  "f1_macro": 0.42281955049442266,
+  "f1_weighted": 0.6191479753446517,
+  "snr": null,
+  "noise": null,
+  "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_free_s44_20261127_235816_formal_B_s44",
+  "test_evaluated": false
+}

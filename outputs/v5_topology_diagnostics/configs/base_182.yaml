@@ -1,0 +1,108 @@
+# =============================================================================
+# configs/v5/base_182.yaml —— V5 正式 182 类配置（M0 / M1 / M2 共用）
+#
+# 与 base_20.yaml 的差别只有四处（其余完全一致，保证 20 类 → 182 类只换配置）：
+#   1. experiment.name / topology.cache_dir / data.wave_cache_dir 换成 182 类路径
+#   2. data.class_subset_file = null（不筛类别）
+#   3. train.epochs = 30（与历史 V2 一致）
+#   4. topology.on_missing = exclude（182 类里极少数文件可能提取失败；三臂统一剔除同批样本）
+#
+# ⚠ 关于与历史 V2 51.45% 的可比性：
+#   V2 用的是 batch_size=8 / lr=3e-4 / 30 epoch / 训练集随机裁剪；
+#   本配置用 batch_size=32 / lr=5e-4 / 30 epoch / 固定前5秒裁剪（为了与拓扑缓存对齐）。
+#   因此本文件跑出的 M0 才是**公平基线**，不得把 V2 的 51.45% 直接与 M1/M2 比较。
+# =============================================================================
+experiment:
+  name: "v5_182cls"
+  output_root: "experiments_v5"
+  seed: 42
+
+data:
+  raw_data_dir: "data_raw/birdclef2024"
+  metadata_csv: "data_raw/birdclef2024/train_metadata.csv"
+  audio_subdir: "train_audio"
+  filename_column: "filename"
+  label_column: "primary_label"
+  sample_rate: 32000
+  clip_duration: 5.0
+  crop: "head"                                   # 与两个缓存一致，禁止改成 random
+  wave_cache_dir: "outputs/wave_cache_v5_182cls"
+  class_subset_file: null                        # 182 类：不筛选
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42                              # 与 V2 完全一致
+  dataloader:
+    batch_size: 32
+    num_workers: 0                               # 有波形 memmap 缓存时多进程反而慢（Windows 管道）
+    shuffle_train: true
+    pin_memory: true
+
+frontend:                                        # 与 V2/V4 完全一致
+  type: "logmel"
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+
+backbone:                                        # 与 V2 完全一致；num_classes 由代码注入
+  type: "audiomamba"
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  n_mels: 128
+
+model:
+  type: "m0"                                     # 命令行 --model 覆盖
+  init:
+    mode: "v2"
+    checkpoint: "experiments/v2_fixed_input_proj_20261121_152229/checkpoints/best.pt"
+    load_head: false                             # 182→182 也建议 false：三臂分类头同样从头训练
+  topo_control: "none"
+  topology_branch:
+    n_dims: 2
+    resolution: 32
+    embed_dim: 128
+    hidden_channels: [32, 64]
+    dropout: 0.1
+  m1:
+    proj_dim: 64
+    fusion_hidden: 256
+    fusion_dropout: 0.2
+  m2:
+    film_stage: "final"
+    film_hidden: 128
+    alpha_init: 0.5
+    bound: "tanh"
+    init_last_std: 0.0
+
+topology:
+  cache_dir: "outputs/topology_pi_v5_182cls"
+  config_path: "configs/topology/topology_v3.yaml"
+  on_missing: "exclude"
+
+train:
+  epochs: 30
+  device: "cuda"
+  optimizer:
+    type: "adamw"
+    learning_rate: 5.0e-4
+    weight_decay: 1.0e-4
+    backbone_lr_mult: 1.0
+  scheduler:
+    type: "cosine_annealing"
+  loss:
+    type: "focal"
+    alpha: 0.25
+    gamma: 2.0
+  mixed_precision: false
+  gradient_clip_norm: 5.0
+  selection_metric: "f1_macro"
+  strict_param_check: true
+  log_interval_steps: 50

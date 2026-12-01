@@ -1,0 +1,26 @@
+{
+  "perch_mlp": {
+    "n_params": 883382,
+    "keys": [
+      "net.0.weight",
+      "net.0.bias",
+      "net.1.weight",
+      "net.1.bias",
+      "net.4.weight",
+      "net.4.bias"
+    ]
+  },
+  "perch_fusion": {
+    "n_params": 477624,
+    "keys": [
+      "mamba_proj.0.weight",
+      "mamba_proj.0.bias",
+      "mamba_proj.1.weight",
+      "mamba_proj.1.bias",
+      "perch_proj.0.weight",
+      "perch_proj.0.bias",
+      "perch_proj.1.weight",
+      "perch_proj.1.bias"
+    ]
+  }
+}

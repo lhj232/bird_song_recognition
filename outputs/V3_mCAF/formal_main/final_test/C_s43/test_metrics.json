@@ -1,0 +1,14 @@
+{
+  "run": "mcaf_sinkhorn_s43_20261127_224558_formal_C_s43",
+  "seed": 43,
+  "n": 2447,
+  "classes": 182,
+  "accuracy": 0.661626481405803,
+  "f1_macro": 0.4260644057371291,
+  "f1_weighted": 0.6417051946620331,
+  "elapsed_sec": 70.31360054016113,
+  "test_evaluated": true,
+  "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\checkpoints\\best.pt",
+  "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\config_snapshot.yaml",
+  "protocol": "5 windows (0/25/50/75/100%), mean probs, argmax"
+}

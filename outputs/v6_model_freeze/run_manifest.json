@@ -1,0 +1,52 @@
+{
+  "generated": "2026-11-25 07:06",
+  "frozen_models": 6,
+  "sha_all_match": true,
+  "strict_load_all": true,
+  "param_counts": [
+    507248
+  ],
+  "test": {
+    "original": 2447,
+    "final": 2444,
+    "excluded": 3,
+    "classes_present": 169
+  },
+  "deployment": {
+    "recommended": "single_B42",
+    "bench": {
+      "single_B42": {
+        "load_s": 0.429,
+        "per_window_ms": 1.93,
+        "five_window_ms": 9.7,
+        "peak_gpu_mb": 141.4
+      },
+      "ensemble_3": {
+        "load_s": 0.054,
+        "per_window_ms": 5.99,
+        "five_window_ms": 29.9,
+        "peak_gpu_mb": 145.8
+      },
+      "note": "随机张量前向计时（batch=1，GPU），未使用任何测试音频；五窗口耗时 = 单窗口 × 5（不含解码/IO）"
+    }
+  },
+  "scripts": {
+    "01_freeze.py": "92af8893678fee3f79da9518622c6b7151e68589c39a7c7182dccced3fd7c2e1",
+    "02_test_audit.py": "dc457b26ac89ce41e1f179428afe3564c117099476b6e54a544a254f495d8042",
+    "03_preflight_bench.py": "35a64ed00412e56d6a8f02701de8e63349de43bcc365e3c7615937d7f4ba5e50",
+    "04_test_eval_ready.py": "f3117f38adde94b0cbaf08b18e18f4decd5422f0840e2c1388218707af35c3cb",
+    "05_reports.py": "5679412dbc4972874b95eb71a590a8d1042ee6cf92fbe13c764b2fb2cd44e8d6"
+  },
+  "inputs": {
+    "clean_split_manifest_sha256": "849820d8c99153d29c22c478d94208980c7031d93fd7e91c0b6b9c7e43ffbff8",
+    "duplicate_audit_final_sha256": "2721ae0cc692614b2b2eaf7eb5a3ff71afb1233a2e2759954daa000ed9a0e520",
+    "final_evaluation_inventory_sha256": "7f67590b469832bbff9cb53fc428cbfaeb57727f25ba7f65e1ad05a4acdbfab3"
+  },
+  "operations": {
+    "training": "none",
+    "test_inference": "none (dry-run only)",
+    "checkpoints_modified": false,
+    "data_modified": false,
+    "frontend_backend_modified": false
+  }
+}

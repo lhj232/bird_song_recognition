@@ -1,0 +1,23 @@
+﻿model,family,eval_set,n_records,n_classes_evaluated,accuracy,macro_f1_182,macro_f1_present,macro_auc_present,weighted_f1,cross_entropy,window_aggregation,source_file,note
+FA2-A42(head),FA2,test_clean_2444,2444,169,0.6477,0.4343,0.4677,0.9589,0.6368,1.6994,5-window mean,final_test/fa2_randomcrop/test_metrics.json,正式测试，仅一次
+FA2-B-ensemble(3),FA2,test_clean_2444,2444,169,0.6764,0.4538,0.4887,0.9707,0.6642,1.573,3-model × 5-window mean,final_test/test_deltas.json -> ensemble3,正式测试，仅一次
+FA2-B42,FA2,test_clean_2444,2444,169,0.6592,0.4381,0.4718,0.9659,0.6476,1.6569,5-window mean,final_test/fa2_randomcrop/test_metrics.json,正式测试，仅一次
+FA2-B43,FA2,test_clean_2444,2444,169,0.6575,0.4387,0.4725,0.965,0.6449,1.6243,5-window mean,final_test/fa2_randomcrop/test_metrics.json,正式测试，仅一次
+FA2-B44,FA2,test_clean_2444,2444,169,0.6702,0.4484,0.4829,0.9681,0.659,1.6127,5-window mean,final_test/fa2_randomcrop/test_metrics.json,正式测试，仅一次
+Mamba+Perch Fusion-s42,Fusion,val_2445,2445,174,0.8961,0.7752,0.8109,0.9966,0.8915,0.6458,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+Mamba+Perch Fusion-s43,Fusion,val_2445,2445,174,0.8896,0.76,0.795,0.9969,0.8847,0.6512,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+Mamba+Perch Fusion-s44,Fusion,val_2445,2445,174,0.8957,0.7703,0.8058,0.9975,0.8909,0.6249,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+Perch-MLP-s42,Perch,val_2445,2445,174,0.8949,0.7697,0.8051,0.9969,0.8902,0.6291,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+Perch-MLP-s43,Perch,val_2445,2445,174,0.8965,0.7673,0.8026,0.9958,0.8914,0.6585,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+Perch-MLP-s44,Perch,val_2445,2445,174,0.8957,0.7626,0.7977,0.9969,0.8901,0.6516,5-window mean,replication/probs5_*.npz（重算，与 replication_metrics.csv 一致）,无独立测试结果
+FA2-A42(head),FA2,val_clean_2444,2444,174,0.6436,0.4107,0.4295,0.9584,0.6308,1.7215,5-window mean,v6_fa2_randomcrop/final_evaluation/metrics_per_seed.csv,
+FA2-B-ensemble(3),FA2,val_clean_2444,2444,174,0.669,0.45,0.4707,0.9689,0.6571,1.5861,3-model × 5-window mean,final_evaluation/predictions/B4*.npz 重新平均,本次审计由概率重算
+FA2-B42,FA2,val_clean_2444,2444,174,0.6538,0.4461,0.4666,0.9649,0.6453,1.67,5-window mean,v6_fa2_randomcrop/final_evaluation/metrics_per_seed.csv,
+FA2-B43,FA2,val_clean_2444,2444,174,0.6604,0.4361,0.4562,0.9631,0.6457,1.6515,5-window mean,v6_fa2_randomcrop/final_evaluation/metrics_per_seed.csv,
+FA2-B44,FA2,val_clean_2444,2444,174,0.6641,0.4445,0.4649,0.9677,0.6502,1.6179,5-window mean,v6_fa2_randomcrop/final_evaluation/metrics_per_seed.csv,
+Mamba+Perch Fusion-s42,Fusion,val_clean_2444,2444,174,0.8961,0.7752,0.8109,0.9966,0.8915,0.6459,5-window mean,同上，排除隔离录音后重算,无独立测试结果
+Mamba+Perch Fusion-s43,Fusion,val_clean_2444,2444,174,0.8895,0.76,0.795,0.9969,0.8846,0.6513,5-window mean,同上，排除隔离录音后重算,无独立测试结果
+Mamba+Perch Fusion-s44,Fusion,val_clean_2444,2444,174,0.8957,0.7703,0.8057,0.9975,0.8908,0.625,5-window mean,同上，排除隔离录音后重算,无独立测试结果
+Perch-MLP-s42,Perch,val_clean_2444,2444,174,0.8948,0.7697,0.8051,0.9969,0.8901,0.6291,5-window mean,同上，排除隔离录音后重算,无独立测试结果
+Perch-MLP-s43,Perch,val_clean_2444,2444,174,0.8965,0.7673,0.8026,0.9958,0.8914,0.6586,5-window mean,同上，排除隔离录音后重算,无独立测试结果
+Perch-MLP-s44,Perch,val_clean_2444,2444,174,0.8957,0.7626,0.7977,0.9969,0.8901,0.6517,5-window mean,同上，排除隔离录音后重算,无独立测试结果

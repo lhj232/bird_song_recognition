@@ -1,0 +1,27 @@
+[
+  {
+    "file": "outputs\\v6_fa2_randomcrop\\randomcrop_ablation_report.md",
+    "line": 37,
+    "text": "| 42 | 41.07% | 44.61% | +3.25 | [+1.12, +5.43] | 0.999 |"
+  },
+  {
+    "file": "outputs\\v6_fa2_randomcrop\\randomcrop_ablation_report.md",
+    "line": 38,
+    "text": "| 43 | 41.07% | 43.61% | +2.31 | [+0.43, +4.17] | 0.990 |"
+  },
+  {
+    "file": "outputs\\v6_fa2_randomcrop\\randomcrop_ablation_report.md",
+    "line": 39,
+    "text": "| 44 | 41.07% | 44.45% | +3.18 | [+1.09, +5.14] | 0.999 |"
+  },
+  {
+    "file": "outputs\\v6_fa2_randomcrop\\final_evaluation\\randomcrop_ablation_report.md",
+    "line": 62,
+    "text": "| 42 | 41.07% | 44.61% | +3.54 | 64.36% | 65.38% | +1.02 | 95.84% | 96.49% |"
+  },
+  {
+    "file": "outputs\\v6_model_freeze\\deployment_strategy_comparison.md",
+    "line": 19,
+    "text": "| 单模型 B42 | 65.38% | 44.61% |"
+  }
+]

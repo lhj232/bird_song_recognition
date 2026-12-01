@@ -1,0 +1,13 @@
+﻿model,role,checkpoint,exists,build_mode,train_crop,size_mb,sha256,n_params_in_ckpt,epoch
+M0-SpecAug (A′ seed42),M0 基线,outputs\v5_raw_pipeline_ab\runs\v5_182cls_m0-specaug-headraw_s42_20261123_135156\checkpoints\best.pt,True,v5_m0,head,6.11,5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575,573878.0,27.0
+FA2-HeadCrop A42,随机裁剪消融的固定头部控制组,outputs\v5_fa2\runs\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\checkpoints\best.pt,True,v5_fa2,head,6.12,aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee,573938.0,26.0
+FA2-RandomCrop B42,**最终推荐模型**,outputs\v6_fa2_randomcrop\runs\V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936\checkpoints\best.pt,True,v5_fa2,random,6.12,171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b,573938.0,28.0
+FA2-RandomCrop B43,同架构不同种子（非新架构）,outputs\v6_fa2_randomcrop\runs\V5_FA2_RANDCROP_m0lnrf_s43_20261124_210631\checkpoints\best.pt,True,v5_fa2,random,6.12,6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0,573938.0,29.0
+FA2-RandomCrop B44,同架构不同种子（非新架构）,outputs\v6_fa2_randomcrop\runs\V5_FA2_RANDCROP_m0lnrf_s44_20261124_212456\checkpoints\best.pt,True,v5_fa2,random,6.12,a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4,573938.0,29.0
+Perch-MLP seed42,迁移学习对照（Perch 2.0 冻结编码器 + 自研 MLP 头）,outputs\v6_perch_fusion\replication\perch_mlp_seed42.pt,True,perch_mlp,任何,3.37,7b3ebf600d89c71cc3db5ce58f7b5b40a5af08ae37118e682dd8dc81e60da9b4,883382.0,
+Fusion seed42,融合对照（FA2+Mamba 与 Perch 特征）,outputs\v6_perch_fusion\replication\perch_fusion_seed42.pt,True,fusion,任何,1.83,651f415796d759f20cd75159bb1ca2c6069e4af0a79c44d7621eb2e6a736c495,477624.0,
+Perch-MLP seed43,迁移学习对照（Perch 2.0 冻结编码器 + 自研 MLP 头）,outputs\v6_perch_fusion\replication\perch_mlp_seed43.pt,True,perch_mlp,任何,3.37,c9a83ffdb8f89954b4f479d6059badcd67e3e05ea0f06acf136cdc1f62f96a1b,883382.0,
+Fusion seed43,融合对照（FA2+Mamba 与 Perch 特征）,outputs\v6_perch_fusion\replication\perch_fusion_seed43.pt,True,fusion,任何,1.83,5cfe2af2892ea6fb5db00ae8a2a476b875774d2a1817b8db6de2c803148dde9d,477624.0,
+Perch-MLP seed44,迁移学习对照（Perch 2.0 冻结编码器 + 自研 MLP 头）,outputs\v6_perch_fusion\replication\perch_mlp_seed44.pt,True,perch_mlp,任何,3.37,830d89ba2ae5b50a2d689c3d9a97e20483de5d9ab738182b70383eaf64cb8c57,883382.0,
+Fusion seed44,融合对照（FA2+Mamba 与 Perch 特征）,outputs\v6_perch_fusion\replication\perch_fusion_seed44.pt,True,fusion,任何,1.83,b6259d046058cb3c3f9f953bea5f1ee3ce39591a340738f30b9c81f9d010f563,477624.0,
+Perch 2.0 ONNX 编码器,第三方冻结编码器（非本项目原创）,outputs\v6_perch_fusion\third_party\perch_v2_embedding_only.onnx,True,onnxruntime,—,43.03,26ec3494adc6aa693824f5cd08535f038d2cd390921da2515988d9794517ed4d,,

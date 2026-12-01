@@ -1,0 +1,42 @@
+{
+  "Mamba 主干": [
+    "mambabird\\__init__.py",
+    "mambabird\\backbone\\base_backbone.py",
+    "mambabird\\backbone\\registry.py",
+    "mambabird\\backbone\\__init__.py",
+    "mambabird\\backbone\\cnn\\resnet.py",
+    "mambabird\\backbone\\mamba\\audio_mamba.py"
+  ],
+  "LNRF": [
+    "mambabird\\v5\\deploy.py",
+    "mambabird\\v5\\freq_nonlinear.py"
+  ],
+  "SpecAugment": [
+    "mambabird\\v5\\class_sampling.py",
+    "mambabird\\v5\\freq_filter.py",
+    "mambabird\\v5\\freq_nonlinear.py",
+    "mambabird\\v5\\msnet.py",
+    "mambabird\\v5\\random_crop.py",
+    "mambabird\\v5\\specaugment.py"
+  ],
+  "随机裁剪": [
+    "mambabird\\v5\\random_crop.py"
+  ],
+  "拓扑损失": [
+    "mambabird\\v5\\deploy.py",
+    "mambabird\\v5\\models.py"
+  ],
+  "知识蒸馏": [],
+  "量化": [
+    "mambabird\\v5\\trainer_auc.py",
+    "mambabird\\v5\\wave_cache.py"
+  ],
+  "mCAF": [
+    "mambabird\\data\\preprocessing\\audio_cleaning.py",
+    "mambabird\\frontend\\base_frontend.py",
+    "mambabird\\frontend\\logmel_frontend.py",
+    "mambabird\\frontend\\registry.py",
+    "mambabird\\frontend\\__init__.py",
+    "mambabird\\frontend\\mcaf\\__init__.py"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ckpt": "D:\\Projects\\MambaBird\\experiments_v5\\v5_182cls_m0-specaug_s42_20261122_153246\\checkpoints\\best.pt",
+  "ckpt_sha256": "b59a6a5468c004ba6add9dfec8bb7a18e5e05dd22687606aa4d4730224dee278",
+  "ckpt_epoch": 21,
+  "loss": 2.1175071279723925,
+  "accuracy": 0.5464212678936605,
+  "f1_macro": 0.3633714002512054,
+  "precision_macro": 0.39471423751543744,
+  "recall_macro": 0.36975808908191615,
+  "f1_macro_174": 0.38007813129723783,
+  "f1_weighted": 0.5379370692606096,
+  "roc_auc_174": 0.9522715452331983,
+  "roc_auc_n_classes": 174.0,
+  "roc_auc_skipped": 8.0,
+  "eval_seconds": 4.9549970626831055,
+  "val_order_sha256": "f3ab67b710b9fd951f47ab5af44886c49a5fc3bd9a7bbeea22635aaaee3b735e",
+  "n_val": 2445
+}

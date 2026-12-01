@@ -1,0 +1,11 @@
+{
+  "n_train": 19567,
+  "n_val": 2445,
+  "train_head": 19567,
+  "val_head": 2445,
+  "split_seed": 42,
+  "pipeline": "raw_decode",
+  "train_crop": "random",
+  "val_crop": "head",
+  "test_evaluated": false
+}

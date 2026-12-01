@@ -1,0 +1,16 @@
+{
+  "cpu_after_align_sha_min": 44,
+  "cpu_after_align_head": [
+    44,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cuda_states": 1,
+  "dataloader_generator_seed": 44,
+  "note": "构造后恢复为 A′ 构造后的 CPU 状态；此后不再调用 manual_seed"
+}

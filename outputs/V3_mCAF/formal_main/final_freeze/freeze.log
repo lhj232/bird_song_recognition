@@ -1,0 +1,24 @@
+{
+  "all_ok": true,
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "n_test": 2447,
+    "test_names_sha256": "cbb6e0cdcbe9c43a137850c4297082720790a6594e460791390dc97e3537bab9",
+    "test_labels_sha256": "0406eddcbff345dc04f214a7c4f26bd3a92550e0d4e474310ae54232cdd136a2",
+    "overlap_train_test": 0,
+    "overlap_val_test": 0,
+    "class_order_sha256": "4649309f0c01c5e2a847c18e12bc5d85d7ee1d432908cd378bbf86c4109b9b04",
+    "n_classes": 182,
+    "input_samples": 160000,
+    "sample_rate": 32000,
+    "windows": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "freeze_time": "2026-11-28 13:04:10"
+}

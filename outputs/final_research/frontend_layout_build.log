@@ -1,0 +1,48 @@
+
+> mambabird-web-frontend@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2277 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) D:/Projects/MambaBird/web_app/frontend/src/routers/index.ts is dynamically imported by D:/Projects/MambaBird/web_app/frontend/src/api/index.ts but also statically imported by D:/Projects/MambaBird/web_app/frontend/src/main.ts, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/index.html                               0.41 kB │ gzip:   0.32 kB
+dist/assets/BirdThumb-137IYHUt.css            0.17 kB │ gzip:   0.15 kB
+dist/assets/AnalysisPreview-DsOe-I8z.css      0.36 kB │ gzip:   0.22 kB
+dist/assets/AdminUsers-CHK8s7Y_.css           0.50 kB │ gzip:   0.29 kB
+dist/assets/AdminDevices-CvXeZHmI.css         0.52 kB │ gzip:   0.28 kB
+dist/assets/Overview-DyPNX-Sm.css             0.79 kB │ gzip:   0.40 kB
+dist/assets/SpeciesDetail-CA3VWjV4.css        1.96 kB │ gzip:   0.72 kB
+dist/assets/Species-EdKF2yNt.css              2.71 kB │ gzip:   0.89 kB
+dist/assets/MainLayout-CKDCZdsq.css           3.37 kB │ gzip:   1.05 kB
+dist/assets/AnalysisCharts-BvO9NVmS.css       3.67 kB │ gzip:   0.93 kB
+dist/assets/Login-Cz32BykA.css                3.81 kB │ gzip:   1.24 kB
+dist/assets/History-D22510U0.css              3.92 kB │ gzip:   1.22 kB
+dist/assets/Recognize-RmfptZek.css            4.75 kB │ gzip:   1.28 kB
+dist/assets/index-EjytOlzJ.css              365.87 kB │ gzip:  49.54 kB
+dist/assets/BirdThumb-DtZT_0Xe.js             0.94 kB │ gzip:   0.59 kB
+dist/assets/format-CbyjQlYH.js                1.33 kB │ gzip:   0.74 kB
+dist/assets/AnalysisPreview-WURjxr5j.js       2.47 kB │ gzip:   1.39 kB
+dist/assets/AdminUsers-CN0-wwuE.js            3.50 kB │ gzip:   1.71 kB
+dist/assets/MainLayout-BVW0VXzO.js            5.14 kB │ gzip:   2.34 kB
+dist/assets/Species-Dbt51uCS.js               6.31 kB │ gzip:   3.17 kB
+dist/assets/Overview-CpZO0MS5.js              6.78 kB │ gzip:   3.15 kB
+dist/assets/AdminDevices-BoFBJhcY.js          7.13 kB │ gzip:   3.06 kB
+dist/assets/SpeciesDetail-BXzdjE_F.js         9.98 kB │ gzip:   4.28 kB
+dist/assets/Login-CzydqVqM.js                11.75 kB │ gzip:   4.59 kB
+dist/assets/Recognize-D4mkVR1y.js            15.41 kB │ gzip:   5.85 kB
+dist/assets/birds-CwElLk4G.js                19.11 kB │ gzip:   6.04 kB
+dist/assets/AnalysisCharts-hVs9bVki.js       19.37 kB │ gzip:   7.57 kB
+dist/assets/History-DHqpt1XZ.js              20.36 kB │ gzip:   7.24 kB
+dist/assets/useECharts-D4s4y6wV.js        1,035.43 kB │ gzip: 343.63 kB
+dist/assets/index-CIK08tuS.js             1,275.40 kB │ gzip: 412.98 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.26s

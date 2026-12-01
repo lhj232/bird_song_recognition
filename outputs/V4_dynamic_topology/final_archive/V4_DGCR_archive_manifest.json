@@ -1,0 +1,207 @@
+{
+  "status": "STOPPED_AND_ARCHIVED",
+  "route": "V4 DGCR (Dynamic Graph Contraction with Regularization)",
+  "archive_time": "2026-11-28",
+  "decision": "Stopped after pilot and eta diagnostics; D1/D2/D3 did not exceed D0; no formal multi-seed, no G1/G2, no test, no low SNR.",
+  "results": {
+    "D0": 0.38338457838915574,
+    "D1": 0.37325120199384565,
+    "D2": 0.3709936061385775,
+    "D3": 0.3728774566233942,
+    "delta_vs_D0_pp": {
+      "D1": -1.01,
+      "D2": -1.239,
+      "D3": -1.051
+    }
+  },
+  "runs": {
+    "D0": {
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot",
+      "source": "historical",
+      "eta_effective": 0.0,
+      "metrics_f1": 0.38338457838915574,
+      "expected_f1": 0.38338457838915574,
+      "f1_match": true,
+      "accuracy": 0.5959100204498977,
+      "weighted_f1": 0.5762277222870422,
+      "best_epoch": 22,
+      "params": 507190,
+      "test_evaluated": false,
+      "checkpoint": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot\\checkpoints\\best.pt",
+      "checkpoint_sha256": "7b0f944a38509ffe691fa4307e3230818ad5ec932878d99278dded33cd1d5c75",
+      "config": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_A_s42_20261128_151522_pilot\\config_snapshot.yaml",
+      "config_sha256": "eb1988487f981e9cb06f9644f0e72f8417138976baeb7a770c2d540a09128d6b",
+      "metrics_sha256": "cfe9c32e9db819dcfeb222df873edf5b69dc9ad7d6fbb32aa628129287e58373",
+      "has_per_class": true,
+      "has_val_probs": true,
+      "has_graph_diag": false
+    },
+    "D1": {
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_163911_eta005",
+      "source": "new",
+      "eta_effective": 0.05,
+      "metrics_f1": 0.37325120199384565,
+      "expected_f1": 0.37325120199384565,
+      "f1_match": true,
+      "accuracy": 0.5967280163599182,
+      "weighted_f1": 0.5735797023941607,
+      "best_epoch": 29,
+      "params": 507190,
+      "test_evaluated": false,
+      "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_163911_eta005\\checkpoints\\best.pt",
+      "checkpoint_sha256": "7dded2280fc81d3ccc231938946c41fc2f1c0b0f43e855b4f76211e37d7bc166",
+      "config": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_163911_eta005\\config_snapshot.yaml",
+      "config_sha256": "2c646569b543224b228daebbf35f797c76e4b296aeb35436482afeeadc2a3d22",
+      "metrics_sha256": "2e6dae7a7b4d4aac48cb0d4274f875ce876e02dd2b85918a9ca243acbdd2103b",
+      "has_per_class": true,
+      "has_val_probs": true,
+      "has_graph_diag": true
+    },
+    "D2": {
+      "run_dir": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot",
+      "source": "historical",
+      "eta_effective": 0.1,
+      "metrics_f1": 0.3709936061385775,
+      "expected_f1": 0.3709936061385775,
+      "f1_match": true,
+      "accuracy": 0.5881390593047034,
+      "weighted_f1": 0.5667594261074652,
+      "best_epoch": 26,
+      "params": 507190,
+      "test_evaluated": false,
+      "checkpoint": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot\\checkpoints\\best.pt",
+      "checkpoint_sha256": "b754613b5adcd395ac3a9e3449a06a0b372ca8375be8ac449cd09b727d92626b",
+      "config": "outputs\\V4_dynamic_topology\\pilot\\runs\\v4_C_s42_20261128_154846_pilot\\config_snapshot.yaml",
+      "config_sha256": "eb1988487f981e9cb06f9644f0e72f8417138976baeb7a770c2d540a09128d6b",
+      "metrics_sha256": "d4f1b69a5abcb3c6f8d1d411f5340db0c7dbdee27bd98ff0582f311b4edc3777",
+      "has_per_class": true,
+      "has_val_probs": true,
+      "has_graph_diag": true
+    },
+    "D3": {
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_171419_eta020",
+      "source": "new",
+      "eta_effective": 0.2,
+      "metrics_f1": 0.3728774566233942,
+      "expected_f1": 0.3728774566233942,
+      "f1_match": true,
+      "accuracy": 0.5828220858895705,
+      "weighted_f1": 0.5644631614332372,
+      "best_epoch": 26,
+      "params": 507190,
+      "test_evaluated": false,
+      "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_171419_eta020\\checkpoints\\best.pt",
+      "checkpoint_sha256": "e21a29452e3a46eea1dff0dc71c89aa8535a791420d8a9d75c0ebae00ad3a1a9",
+      "config": "D:\\Projects\\MambaBird\\outputs\\V4_dynamic_topology\\diagnostics_eta\\runs\\v4_C_s42_20261128_171419_eta020\\config_snapshot.yaml",
+      "config_sha256": "ee177eaac1bd3edf389840debf8e33eea8f15e102fe87b5613b0e7708f267016",
+      "metrics_sha256": "7172b5c0881f9efb9ab387533ca8f85a1fe17094b2e859214e3c5eddc5f0d745",
+      "has_per_class": true,
+      "has_val_probs": true,
+      "has_graph_diag": true
+    }
+  },
+  "unit_tests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "ok": true
+  },
+  "per_class": {
+    "D0": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D1": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D2": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    },
+    "D3": {
+      "rows": 182,
+      "cols": [
+        "label",
+        "f1"
+      ]
+    }
+  },
+  "energy": {
+    "D1": [
+      51.83241653442383,
+      47.75566864013672
+    ],
+    "D2": [
+      51.83056640625,
+      43.9052848815918
+    ],
+    "D3": [
+      49.709556579589844,
+      35.20719528198242
+    ]
+  },
+  "limitations": [
+    "eta=0 equivalence verified",
+    "residual interpolated 126->501, not native 501-frame graph contraction",
+    "graph diagnostics only 32 validation samples",
+    "degree_mean is weighted degree sum",
+    "D0/D2 historical reuse",
+    "single seed, no statistical significance",
+    "test set not accessed",
+    "low SNR not run"
+  ],
+  "protected": {
+    "V3_modified": false,
+    "V5_V6_V7_modified": false,
+    "dataset_modified": false,
+    "web_modified": false,
+    "environment_modified": false
+  },
+  "test_evaluated": false,
+  "low_snr": false,
+  "formal_multi_seed": false,
+  "code_sha256": {
+    "research/V4_dynamic_topology/models/graph.py": "50f7fede17f462219e1eda9e1babdbda9cb7bff7c6d1852afc6e8747c5a2ad2b",
+    "research/V4_dynamic_topology/models/contraction.py": "e60653faa7f93904fa5e24463c6a3d38f18d905687330fe296373e7dbff5a54a",
+    "research/V4_dynamic_topology/models/diagnostics.py": "3ec32fffb1ec56619bcbe0e51b7f546d962b9de91e6b750de3278ea67690ad47",
+    "research/V4_dynamic_topology/models/v4_model.py": "afc92f9f92411a13bc17db5a819b444226935ffc41eb7fe0b8cf764b1778cff3",
+    "research/V4_dynamic_topology/scripts/train_v4.py": "1e3102f20e8bd77aecce80a5f959ea52bd932117cb8909a390683f488a466ec9",
+    "research/V4_dynamic_topology/scripts/eval_v4.py": "6b165116079a30bb10a219b3dc590e277c17d56a2cd56d2b0dd6b41c38886d1d",
+    "research/V4_dynamic_topology/scripts/run_eta_diagnostic.py": "c70a7eda67094e45daa4976e0dfa8ed426cf32fdf04496a7ec6f6bbf47bc1055",
+    "research/V4_dynamic_topology/scripts/analyze_eta.py": "291271db4dcf9d20be38b9973246559cc2b4445c41e1219e22021b041fb51797",
+    "research/V4_dynamic_topology/tests/test_graph.py": "989d829bc91b76cccd4cd1f0a7ecf84efd5afb4cb495dbad64a7d48411146c5c",
+    "research/V4_dynamic_topology/tests/test_contraction.py": "53e5b7c20c24539a6fe5307bf93aa8fa2ec12322820a14c6dff085e4eed0fb74",
+    "research/V4_dynamic_topology/tests/test_model.py": "c811078819f771147620114e39af3a39b134f97c550cf7910974d320d10a8f13",
+    "research/V4_dynamic_topology/configs/base_182.yaml": "1052f34a26e2cad609e278d7b745ca4d454d4c12bc9db800791f902c2589790c"
+  },
+  "documents": {
+    "V4_DGCR_final_report.md": "47a688ae91a9f981f07df18f17e2d1c3d36e92b98154d809705bece3e61c4aaa",
+    "V4_DGCR_negative_results_analysis.md": "f351925a4ce2909a59356922676d035e0bed6b89c45eff6fc00393a9f5d57ccd",
+    "V4_DGCR_reproduction_guide.md": "4c9cf0b3a651325c390c9c31720d02b474296b87e5d0954b1fc6cbcc2b2e1e4f",
+    "V4_DGCR_integrity_check.md": "98f4eb472bde707268b4811510e0b771fc5ee4784a0002738cf509c9da0bf8cb",
+    "V4_research_status.md": "62f0e991298988c523134e8edc3dc0f0e48afc769c200481c5047d376f2da9d3"
+  },
+  "archive_files": [
+    "V4_DGCR_final_report.md",
+    "V4_DGCR_negative_results_analysis.md",
+    "V4_DGCR_reproduction_guide.md",
+    "V4_DGCR_integrity_check.md",
+    "V4_research_status.md",
+    "V4_DGCR_archive_manifest.json",
+    "integrity_data.json",
+    "verify.log"
+  ],
+  "frozen_at": "2026-11-28",
+  "amendment": "Added section 1.1 (source/inference boundaries) and section 8 (research value); no experiment data changed."
+}

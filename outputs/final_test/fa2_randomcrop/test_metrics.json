@@ -1,0 +1,82 @@
+{
+  "n_test": 2444,
+  "n_classes_present": 169,
+  "models": {
+    "A42": {
+      "head": {
+        "accuracy": 0.563421,
+        "f1_macro_182": 0.372807,
+        "f1_macro_174": 0.401485,
+        "f1_weighted": 0.558242,
+        "roc_auc_174": 0.949757,
+        "ce_on_probs": 2.045604
+      },
+      "five_window": {
+        "accuracy": 0.647709,
+        "f1_macro_182": 0.434298,
+        "f1_macro_174": 0.467705,
+        "f1_weighted": 0.636753,
+        "roc_auc_174": 0.958895,
+        "ce_on_probs": 1.699389
+      },
+      "n_classes_present": 169
+    },
+    "B42": {
+      "head": {
+        "accuracy": 0.557692,
+        "f1_macro_182": 0.371206,
+        "f1_macro_174": 0.39976,
+        "f1_weighted": 0.552611,
+        "roc_auc_174": 0.954624,
+        "ce_on_probs": 1.998217
+      },
+      "five_window": {
+        "accuracy": 0.659165,
+        "f1_macro_182": 0.438083,
+        "f1_macro_174": 0.471781,
+        "f1_weighted": 0.647552,
+        "roc_auc_174": 0.965853,
+        "ce_on_probs": 1.656862
+      },
+      "n_classes_present": 169
+    },
+    "B43": {
+      "head": {
+        "accuracy": 0.560556,
+        "f1_macro_182": 0.362622,
+        "f1_macro_174": 0.390516,
+        "f1_weighted": 0.554777,
+        "roc_auc_174": 0.955695,
+        "ce_on_probs": 1.94251
+      },
+      "five_window": {
+        "accuracy": 0.657529,
+        "f1_macro_182": 0.438749,
+        "f1_macro_174": 0.472499,
+        "f1_weighted": 0.644924,
+        "roc_auc_174": 0.964993,
+        "ce_on_probs": 1.624311
+      },
+      "n_classes_present": 169
+    },
+    "B44": {
+      "head": {
+        "accuracy": 0.56874,
+        "f1_macro_182": 0.382953,
+        "f1_macro_174": 0.412411,
+        "f1_weighted": 0.565271,
+        "roc_auc_174": 0.956813,
+        "ce_on_probs": 1.931202
+      },
+      "five_window": {
+        "accuracy": 0.670213,
+        "f1_macro_182": 0.448415,
+        "f1_macro_174": 0.482908,
+        "f1_weighted": 0.65904,
+        "roc_auc_174": 0.968063,
+        "ce_on_probs": 1.612685
+      },
+      "n_classes_present": 169
+    }
+  }
+}

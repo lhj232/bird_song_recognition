@@ -1,0 +1,75 @@
+{
+  "checkpoints": [
+    {
+      "model": "A42",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\runs\\V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105\\checkpoints\\best.pt",
+      "exists": true,
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "freeze_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "sha_match": true
+    },
+    {
+      "model": "B42",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936\\checkpoints\\best.pt",
+      "exists": true,
+      "sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+      "freeze_sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b",
+      "sha_match": true
+    },
+    {
+      "model": "B43",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s43_20261124_210631\\checkpoints\\best.pt",
+      "exists": true,
+      "sha256": "6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0",
+      "freeze_sha256": "6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0",
+      "sha_match": true
+    },
+    {
+      "model": "B44",
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s44_20261124_212456\\checkpoints\\best.pt",
+      "exists": true,
+      "sha256": "a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4",
+      "freeze_sha256": "a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4",
+      "sha_match": true
+    }
+  ],
+  "test_manifest": {
+    "rows": 2444,
+    "expected": 2444,
+    "quarantined": 3,
+    "quarantined_files": [
+      "houcro1/XC447036.ogg",
+      "rewbul/XC306398.ogg",
+      "wemhar1/XC581045.ogg"
+    ],
+    "quarantined_not_in_manifest": true,
+    "classes_present": 169,
+    "dup_xc_ids_within_test": 0
+  },
+  "label_map": {
+    "n": 182,
+    "first3": [
+      "asbfly",
+      "ashdro1",
+      "ashpri1"
+    ],
+    "unique": true,
+    "covers_test_labels": true
+  },
+  "code": {
+    "five_window_formula": true,
+    "prob_mean": true,
+    "f1_182_labels_all": true,
+    "f1_present_via_present_labels": true,
+    "auc_present_only": true
+  },
+  "prior_test_artifacts": [],
+  "val_artifacts_note": "outputs/v5_random_crop 与 v6_fa2_randomcrop 的 per_class 文件均为验证集产物（含 n_val 字段），不计入测试集使用",
+  "output_dir": {
+    "path": "D:\\Projects\\MambaBird\\outputs\\final_test\\fa2_randomcrop",
+    "exists": true,
+    "result_files_present": [],
+    "non_empty": false
+  },
+  "all_passed": true
+}

@@ -1,0 +1,5 @@
+﻿模型,PI方案,Best Epoch,Val Accuracy,Macro Precision,Macro Recall,Macro-F1,参数量,训练耗时(s),实际加载缓存,truncate_db
+M1,raw16,8,74.25%,74.05%,73.82%,73.71%,861492,208.1,D:\Projects\MambaBird\outputs\topology_pi_v5_abl\raw,
+M1,db70,8,73.53%,73.48%,73.33%,73.00%,861492,204.5,D:\Projects\MambaBird\outputs\topology_pi_v5_abl\db70,70.0
+M2,raw16,8,72.70%,72.63%,72.03%,72.01%,850677,203.5,D:\Projects\MambaBird\outputs\topology_pi_v5_abl\raw,
+M2,db70,8,73.63%,73.46%,73.03%,72.98%,850677,202.2,D:\Projects\MambaBird\outputs\topology_pi_v5_abl\db70,70.0

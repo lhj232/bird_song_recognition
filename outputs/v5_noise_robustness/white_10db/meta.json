@@ -1,0 +1,85 @@
+{
+  "condition": "white_10db",
+  "noise_kind": "white",
+  "snr_target_db": 10.0,
+  "condition_id": 2,
+  "n_samples": 976,
+  "n_ok": 976,
+  "n_failed": 0,
+  "sample_rate": 32000,
+  "num_samples_per_clip": 160000,
+  "crop": "head",
+  "noise_seed_rule": "torch.Generator().manual_seed(2 * 1000003 + row_index)",
+  "noise_seed_condition_base": 2000006,
+  "storage_dtype": "float32（不做峰值归一化、不做 int16 量化）",
+  "snr_definition": "10*log10(mean(clean^2)/mean((mixed-clean)^2))，在模型实际读到的数组上实测",
+  "actual_snr": {
+    "mean": 9.999724293341401,
+    "std": 0.007923482455806518,
+    "min": 9.752634048461914,
+    "max": 10.000000953674316
+  },
+  "actual_snr_inband_500_8000": {
+    "mean": 9.806408992516984,
+    "std": 6.264678568741026,
+    "min": -28.284852382408747,
+    "max": 13.338911903194274,
+    "note": "鸟声主要频段内的实测 SNR；粉红噪声低频占比高，故其频带内 SNR 明显高于全带标称值"
+  },
+  "clipping": {
+    "frac_samples_abs_gt_1_mean": 1.5375256147540984e-05,
+    "frac_samples_abs_gt_1_max": 0.00575,
+    "peak_abs_mean": 0.23975826807105238,
+    "peak_abs_max": 1.2631841897964478
+  },
+  "pi": {
+    "truncate_db": 70.0,
+    "dtype": "float16",
+    "n_dims": 2,
+    "resolution": 32,
+    "topology_cfg": {
+      "persistent_homology": {
+        "max_homology_dim": 1,
+        "homology_dims": [
+          0,
+          1
+        ],
+        "max_points": 150,
+        "metric": "euclidean",
+        "normalize_input": true,
+        "clip_infinite": true
+      },
+      "representation": {
+        "type": "persistence_image",
+        "resolution": 32,
+        "sigma": 0.15,
+        "birth_min": -2.5,
+        "birth_max": 2.5,
+        "persistence_min": 0.0,
+        "persistence_max": 3.5,
+        "weight_type": "linear",
+        "normalize_image": true
+      },
+      "topology_encoder": {
+        "embed_dim": 128,
+        "hidden_channels": [
+          32,
+          64
+        ],
+        "dropout_rate": 0.1
+      }
+    },
+    "frontend_cfg": {
+      "type": "logmel",
+      "n_mels": 128,
+      "n_fft": 1024,
+      "hop_length": 320,
+      "win_length": 1024,
+      "fmin": 0,
+      "fmax": 16000
+    }
+  },
+  "sample_order_sha1": "9747c3b497c6208c400dfb5bf0d2d9c5b113deaf",
+  "wall_seconds": 19.119240045547485,
+  "sample_order_sha1_note": "sha1(按测试集固定顺序拼接的 filename)"
+}

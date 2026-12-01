@@ -1,0 +1,12 @@
+{
+  "frontend": "mcaf",
+  "mode": "sinkhorn",
+  "n": 2445,
+  "accuracy": 0.6306748466257669,
+  "f1_macro": 0.4149526303003288,
+  "f1_weighted": 0.6124858164868683,
+  "snr": null,
+  "noise": null,
+  "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\runs\\mcaf_sinkhorn_s42_20261127_162451_pilot",
+  "test_evaluated": false
+}

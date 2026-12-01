@@ -1,0 +1,12 @@
+{
+  "frontend": "logmel",
+  "mode": "sinkhorn",
+  "n": 2445,
+  "accuracy": 0.6004089979550102,
+  "f1_macro": 0.3962781112334008,
+  "f1_weighted": 0.5801818311682355,
+  "snr": null,
+  "noise": null,
+  "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\runs\\logmel_sinkhorn_s42_20261127_154604_pilot",
+  "test_evaluated": false
+}

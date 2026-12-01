@@ -1,0 +1,873 @@
+{
+  "script_version": "1.0.0",
+  "project_root": "D:\\Projects\\MambaBird",
+  "report_dir": "D:\\Projects\\MambaBird\\outputs\\research_audit_20261121_182902",
+  "args": {
+    "project_root": null,
+    "out_root": null,
+    "csv": null,
+    "cache_dir": null,
+    "only": null,
+    "no_hash": false,
+    "skip_source_snapshot": false,
+    "skip_gpu": false,
+    "skip_knn": false,
+    "knn_queries": 8000,
+    "duration_sample": 300,
+    "logmel_samples": 64,
+    "seed": 0
+  },
+  "overall": {
+    "P1": "WARN",
+    "P2": "FAIL",
+    "P3": "WARN",
+    "P4": "WARN",
+    "P5": "FAIL",
+    "P6": "WARN",
+    "P7": "UNKNOWN",
+    "P8": "WARN"
+  },
+  "p_verdicts": {
+    "P1": [
+      [
+        "C05",
+        "PASS",
+        "静态：input_proj 未在 forward 内惰性创建"
+      ],
+      [
+        "C06",
+        "PASS",
+        "构造时 input_proj 已登记"
+      ],
+      [
+        "C07",
+        "WARN",
+        "V2 优化器登记 48，forward 前参数数 50，无法直接判定（形状吻合=False）"
+      ]
+    ],
+    "P2": [
+      [
+        "C07",
+        "FAIL",
+        "仿真复现不完整加载：missing=0, unexpected=2；unexpected 键名: ['_input_proj.weight', '_input_proj.bias']（完整列表见报告）"
+      ]
+    ],
+    "P3": [
+      [
+        "C06",
+        "PASS",
+        "所有参数在优化器内"
+      ],
+      [
+        "C13",
+        "WARN",
+        "训练代码/脚本中未发现 dummy/warmup 预热前向，优化器极可能先于 input_proj 创建（静态推断）"
+      ]
+    ],
+    "P4": [
+      [
+        "C09",
+        "WARN",
+        "启发式发现某早期块的均值方向偏离大块（可能来自不同编码器随机初始化，需重算确认）"
+      ]
+    ],
+    "P5": [
+      [
+        "C09",
+        "FAIL",
+        "映射结构或与 CSV 的 filename 对照存在缺口（详见表格）"
+      ],
+      [
+        "C09",
+        "UNKNOWN",
+        "“某 filename 对应的行内容确实是该文件的拓扑向量”无法只读验证，需重算抽样（阶段 1b）"
+      ],
+      [
+        "C10",
+        "PASS",
+        "get_batch 含 raise（静态）"
+      ]
+    ],
+    "P6": [
+      [
+        "C10",
+        "WARN",
+        "取值不同：cache=False, dataset=random_crop，需人工判断"
+      ]
+    ],
+    "P7": [
+      [
+        "C11",
+        "UNKNOWN",
+        "kNN 门槛通过且代理 R² 未超阈值；但“同录音不同裁剪相似度”部分尚未测，无法宣告通过 D0"
+      ]
+    ],
+    "P8": [
+      [
+        "C12",
+        "WARN",
+        "频带间均值极差≈全局标准差的 3.35 倍，输入未标准化且量级较大，值得做对照实验（尚未实验）"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "title": "运行环境 / GPU / mamba_ssm",
+      "status": "PASS",
+      "summary": "环境与声明一致",
+      "seconds": 5.75883412361145,
+      "error": null,
+      "data": {
+        "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+        "executable": "D:\\python_soft\\miniconda\\envs\\mamba\\python.exe",
+        "platform": "Windows-10-10.0.26340-SP0",
+        "hostname": "CHINAMI-90H41PV",
+        "conda_env": "mamba",
+        "torch": "2.1.1+cu118",
+        "torch_cuda": "11.8",
+        "cuda_available": true,
+        "cudnn": 8700,
+        "torch_default_cpu_seed(initial_seed)": 60124948490300,
+        "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "gpu_total_mem_GB": 8.0,
+        "gpu_capability": "8.9",
+        "gpu_free_mem_GB_now": 6.93,
+        "packages(importlib.metadata)": {
+          "numpy": "1.26.4",
+          "pandas": "2.3.3",
+          "scipy": "1.15.3",
+          "scikit-learn": "1.7.2",
+          "PyYAML": "6.0.3",
+          "torchaudio": "2.1.1+cu118",
+          "soundfile": "0.12.1",
+          "librosa": "0.10.2.post1",
+          "ripser": "0.6.15",
+          "persim": "0.3.8",
+          "tensorboard": "2.20.0",
+          "einops": "0.8.2",
+          "triton": "2.0.0",
+          "tqdm": "4.68.3",
+          "causal_conv1d": "1.1.1",
+          "causal-conv1d": "1.1.1",
+          "mamba_ssm": "1.1.3",
+          "mamba-ssm": "1.1.3"
+        },
+        "mamba_ssm": {
+          "find_spec": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\mamba_ssm\\__init__.py",
+          "__version__": "1.1.3",
+          "Mamba_class": "mamba_ssm.modules.mamba_simple.Mamba",
+          "find_spec(selective_scan_cuda)": true,
+          "find_spec(causal_conv1d_cuda)": true,
+          "smoke_forward_out_shape": [
+            2,
+            501,
+            128
+          ],
+          "smoke_forward_finite": true
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "title": "项目目录与关键文件",
+      "status": "PASS",
+      "summary": "关键文件齐全",
+      "seconds": 0.014273881912231445,
+      "error": null,
+      "data": {
+        "missing_critical": []
+      }
+    },
+    {
+      "id": "C03",
+      "title": "受保护产物清单与哈希",
+      "status": "INFO",
+      "summary": "已生成清单（224 个文件）protected_artifacts_manifest.csv",
+      "seconds": 5.7371985912323,
+      "error": null,
+      "data": {}
+    },
+    {
+      "id": "C04",
+      "title": "源码与实验文本快照（复制到报告目录）",
+      "status": "INFO",
+      "summary": "源码 97 个、实验文本 15 个已快照",
+      "seconds": 0.21090912818908691,
+      "error": null,
+      "data": {}
+    },
+    {
+      "id": "C05",
+      "title": "AudioMamba 静态结构（input_proj）",
+      "status": "PASS",
+      "summary": "未发现 forward 内惰性创建 input_proj",
+      "seconds": 0.002015829086303711,
+      "error": null,
+      "data": {
+        "lazy_in_forward": false,
+        "dual_registration": false
+      }
+    },
+    {
+      "id": "C06",
+      "title": "AudioMamba 动态检查：Shape / 优化器 / 梯度 / 显存",
+      "status": "PASS",
+      "summary": "所有参数均在优化器内（本构造方式下）",
+      "seconds": 0.5298857688903809,
+      "error": null,
+      "data": {
+        "cfg": {
+          "d_model": 128,
+          "n_layers": 4,
+          "d_state": 16,
+          "d_conv": 4,
+          "expand_factor": 2,
+          "in_channels": 1,
+          "num_classes": 182
+        },
+        "cfg_source": "v2_logmel_audiomamba.yaml 中含 d_model/n_layers 的子字典 + 默认值补全",
+        "children_before_forward": [
+          "input_proj",
+          "mamba_layers",
+          "layer_norms",
+          "final_norm",
+          "dropout",
+          "classifier_head"
+        ],
+        "n_params_before_forward": 50,
+        "n_params_after_first_forward": 50,
+        "params_not_in_optimizer": [],
+        "input_proj_state_dict_keys": [
+          "input_proj.weight",
+          "input_proj.bias"
+        ],
+        "input_proj_named_params_with_duplicates": [
+          "input_proj.weight",
+          "input_proj.bias"
+        ],
+        "_input_proj_is_same_object_as_input_proj": false,
+        "grad_is_None_params": [],
+        "grad_all_zero_params(first_step)": [],
+        "params_unchanged_after_3_optimizer_steps": [],
+        "logits_shape(B=2)": [
+          2,
+          182
+        ],
+        "embedding_shape(B=2, return_embedding=True)": [
+          2,
+          128
+        ],
+        "module_io_shapes_in_call_order": [
+          [
+            "input_proj",
+            "Linear",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "layer_norms.0",
+            "LayerNorm",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "mamba_layers.0",
+            "Mamba",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "layer_norms.1",
+            "LayerNorm",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "mamba_layers.1",
+            "Mamba",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "layer_norms.2",
+            "LayerNorm",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "mamba_layers.2",
+            "Mamba",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "layer_norms.3",
+            "LayerNorm",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "mamba_layers.3",
+            "Mamba",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "final_norm",
+            "LayerNorm",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "dropout",
+            "Dropout",
+            [
+              [
+                2,
+                501,
+                128
+              ]
+            ],
+            [
+              2,
+              501,
+              128
+            ]
+          ],
+          [
+            "classifier_head",
+            "Linear",
+            [
+              [
+                2,
+                128
+              ]
+            ],
+            [
+              2,
+              182
+            ]
+          ]
+        ],
+        "B32_train_step_peak_mem_MB": 480.6,
+        "B32_train_step_seconds(含首次开销)": 0.088,
+        "after_eager_init_params_not_in_optimizer": [],
+        "unique_param_tensors_after_init": 50
+      }
+    },
+    {
+      "id": "C07",
+      "title": "Checkpoint 结构、优化器内容、V2→V4 加载仿真",
+      "status": "FAIL",
+      "summary": "P1:WARN; P2:FAIL",
+      "seconds": 0.2347700595855713,
+      "error": null,
+      "data": {
+        "checkpoints": [
+          {
+            "path": "experiments\\v1_logmel_resnet18_20260621_130845\\checkpoints\\best.pt",
+            "size_bytes": 135550232,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy"
+            ],
+            "epoch": 29,
+            "best_val_accuracy": 0.7132924335378323,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 124,
+            "prefix_counts": {
+              "frontend": 2,
+              "backbone": 122
+            },
+            "input_proj_keys": [],
+            "n_params_numel": 11339914,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                62
+              ],
+              "group_hparams": [
+                {
+                  "lr": 0.0,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.001
+                }
+              ],
+              "n_params_registered": 62,
+              "n_state_entries": 62
+            }
+          },
+          {
+            "path": "experiments\\v2_fixed_input_proj_20261121_152229\\checkpoints\\best.pt",
+            "size_bytes": 6404724,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy",
+              "self_check"
+            ],
+            "epoch": 15,
+            "best_val_accuracy": 0.48384458077709613,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 52,
+            "prefix_counts": {
+              "frontend": 2,
+              "backbone": 50
+            },
+            "input_proj_keys": [
+              "backbone.input_proj.weight",
+              "backbone.input_proj.bias"
+            ],
+            "n_params_numel": 573878,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                50
+              ],
+              "group_hparams": [
+                {
+                  "lr": 0.00013432073050985205,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.0003
+                }
+              ],
+              "n_params_registered": 50,
+              "n_state_entries": 50
+            }
+          },
+          {
+            "path": "experiments\\v2_logmel_audiomamba_20260622_153310\\checkpoints\\best.pt",
+            "size_bytes": 6271058,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy"
+            ],
+            "epoch": 28,
+            "best_val_accuracy": 0.48302658486707567,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 54,
+            "prefix_counts": {
+              "frontend": 2,
+              "backbone": 52
+            },
+            "input_proj_keys": [
+              "backbone._input_proj.weight",
+              "backbone._input_proj.bias",
+              "backbone.input_proj.weight",
+              "backbone.input_proj.bias"
+            ],
+            "n_params_numel": 590390,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                48
+              ],
+              "group_hparams": [
+                {
+                  "lr": 8.217156947589904e-07,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.0003
+                }
+              ],
+              "n_params_registered": 48,
+              "n_state_entries": 48
+            }
+          },
+          {
+            "path": "experiments\\v4_topology_fusion_baseline_20261027_200758\\checkpoints\\best.pt",
+            "size_bytes": 43135522,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy"
+            ],
+            "epoch": 19,
+            "best_val_accuracy": 0.5431492842535788,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 98,
+            "prefix_counts": {
+              "frontend": 2,
+              "audio_encoder": 96
+            },
+            "input_proj_keys": [
+              "audio_encoder._input_proj.weight",
+              "audio_encoder._input_proj.bias",
+              "audio_encoder.input_proj.weight",
+              "audio_encoder.input_proj.bias"
+            ],
+            "n_params_numel": 3686198,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                92
+              ],
+              "group_hparams": [
+                {
+                  "lr": 0.00025000000000000017,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.001
+                }
+              ],
+              "n_params_registered": 92,
+              "n_state_entries": 92
+            }
+          },
+          {
+            "path": "experiments\\v4_topology_fusion_baseline_20261028_112422\\checkpoints\\best.pt",
+            "size_bytes": 6271570,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy"
+            ],
+            "epoch": 22,
+            "best_val_accuracy": 0.5333333333333333,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 54,
+            "prefix_counts": {
+              "frontend": 2,
+              "audio_encoder": 52
+            },
+            "input_proj_keys": [
+              "audio_encoder._input_proj.weight",
+              "audio_encoder._input_proj.bias",
+              "audio_encoder.input_proj.weight",
+              "audio_encoder.input_proj.bias"
+            ],
+            "n_params_numel": 590390,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                48
+              ],
+              "group_hparams": [
+                {
+                  "lr": 0.00012842758726130298,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.001
+                }
+              ],
+              "n_params_registered": 48,
+              "n_state_entries": 48
+            }
+          },
+          {
+            "path": "experiments\\v4_topology_fusion_topology_fusion_20261028_122959\\checkpoints\\best.pt",
+            "size_bytes": 7437152,
+            "top_level_keys": [
+              "epoch",
+              "model_state_dict",
+              "optimizer_state_dict",
+              "best_val_accuracy"
+            ],
+            "epoch": 29,
+            "best_val_accuracy": 0.5186094069529652,
+            "state_dict_key": "model_state_dict",
+            "n_state_dict_keys": 58,
+            "prefix_counts": {
+              "frontend": 2,
+              "audio_encoder": 52,
+              "fusion_mlp": 4
+            },
+            "input_proj_keys": [
+              "audio_encoder._input_proj.weight",
+              "audio_encoder._input_proj.bias",
+              "audio_encoder.input_proj.weight",
+              "audio_encoder.input_proj.bias"
+            ],
+            "n_params_numel": 702956,
+            "optimizer": {
+              "n_param_groups": 1,
+              "group_sizes": [
+                52
+              ],
+              "group_hparams": [
+                {
+                  "lr": 0.0,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.0001,
+                  "amsgrad": false,
+                  "foreach": null,
+                  "maximize": false,
+                  "capturable": false,
+                  "differentiable": false,
+                  "fused": null,
+                  "initial_lr": 0.001
+                }
+              ],
+              "n_params_registered": 52,
+              "n_state_entries": 50
+            }
+          }
+        ],
+        "sim_A_missing": [],
+        "sim_A_unexpected": [
+          "_input_proj.weight",
+          "_input_proj.bias"
+        ],
+        "sim_B_strict_ok": false,
+        "sim_B_missing": [],
+        "sim_B_unexpected": [
+          "_input_proj.weight",
+          "_input_proj.bias"
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "title": "数据集与类别分布",
+      "status": "PASS",
+      "summary": "24459 行, 182 类, 重建划分 19567/2445/2447, 缺失音频 0",
+      "seconds": 2.074075222015381,
+      "error": null,
+      "data": {
+        "n_rows": 24459,
+        "n_classes": 182,
+        "split_train": 19567,
+        "split_val": 2445,
+        "split_test": 2447,
+        "missing_audio": 0
+      }
+    },
+    {
+      "id": "C09",
+      "title": "拓扑缓存完整性与 filename 映射",
+      "status": "WARN",
+      "summary": "N=24459, 映射结构完整=True, 与CSV一致=False, 全零行=11, NaN/Inf=0/0, 有效秩≈2.8",
+      "seconds": 0.2461860179901123,
+      "error": null,
+      "data": {}
+    },
+    {
+      "id": "C10",
+      "title": "拓扑/裁剪/映射 静态代码检查",
+      "status": "WARN",
+      "summary": "P6:WARN; P5:PASS",
+      "seconds": 1.19051194190979,
+      "error": null,
+      "data": {}
+    },
+    {
+      "id": "C11",
+      "title": "拓扑特征类别信息诊断（kNN / 噪声代理）",
+      "status": "UNKNOWN",
+      "summary": "kNN 门槛通过且代理 R² 未超阈值；但“同录音不同裁剪相似度”部分尚未测，无法宣告通过 D0",
+      "seconds": 4.638286828994751,
+      "error": null,
+      "data": {
+        "M": 24442,
+        "nq": 8000,
+        "base_plain": 0.01287543983470398,
+        "base_excl": 0.012570868262613999,
+        "obs": {
+          "plain_k1": 0.022875,
+          "plain_k5": 0.022850000000000002,
+          "excl_k1": 0.02175,
+          "excl_k5": 0.022025000000000003
+        },
+        "gates": {
+          "plain_k1": true,
+          "plain_k5": true,
+          "excl_k1": true,
+          "excl_k5": true
+        },
+        "proxy_r2": {
+          "rating(Xeno-canto 质量评分)": 0.028069865869589705,
+          "log(音频文件字节数)": 0.07439437849380537
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "title": "LogMel 统计（P8 前置）",
+      "status": "WARN",
+      "summary": "频带间均值极差≈全局标准差的 3.35 倍，输入未标准化且量级较大，值得做对照实验（尚未实验）",
+      "seconds": 2.325106143951416,
+      "error": null,
+      "data": {
+        "impl": "torchaudio 复现（⚠ 非项目前端；按 power=2.0 + AmplitudeToDB('power') 假设）",
+        "n": 64,
+        "global_mean": -24.2142391204834,
+        "global_std": 22.592967987060547,
+        "band_mean_spread": 75.58700561523438,
+        "ratio": 3.345598757034693
+      }
+    },
+    {
+      "id": "C13",
+      "title": "配置与训练代码关键参数",
+      "status": "INFO",
+      "summary": "解析 28 个配置；训练代码关键语句已列出",
+      "seconds": 0.12581253051757812,
+      "error": null,
+      "data": {}
+    }
+  ]
+}

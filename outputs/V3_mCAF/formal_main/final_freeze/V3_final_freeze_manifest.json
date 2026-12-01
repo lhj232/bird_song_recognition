@@ -1,0 +1,87 @@
+{
+  "candidate": "C",
+  "model_version": "V3_mCAF_C (AudioMamba + mCAF-Sinkhorn; code hashes below; torch 2.1.1+cu118)",
+  "selection_basis": "3 seeds mean 5-window validation Macro-F1(182) highest (42.40% vs B 41.86%, A 38.54%); C-B difference not statistically significant",
+  "freeze_time": "2026-11-28 13:04:10",
+  "test_evaluated": false,
+  "test_evaluation_planned": true,
+  "runs": {
+    "C_s42": {
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s42_20261127_205826_formal_C_s42",
+      "seed": 42,
+      "best_epoch": 25,
+      "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s42_20261127_205826_formal_C_s42\\checkpoints\\best.pt",
+      "checkpoint_sha256": "3844388e17117f71ccfcf1d81075804ff437de5d09e0d3c279c31975815460f5",
+      "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s42_20261127_205826_formal_C_s42\\config_snapshot.yaml",
+      "config_sha256": "e4b421676775ca3942ab2cfa0c19fe9c890e12a67396032f171e755924c7fd34",
+      "history_sha256": "8faaae8765cba4d38e916cca5fb4bb6b86ea926407e9aec2c91be5149c4db57c",
+      "metrics_sha256": "6cae8e8df3e2187c2b87b2bf15c5375a1150143e38562dcd3a74518c976d4a55"
+    },
+    "C_s43": {
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43",
+      "seed": 43,
+      "best_epoch": 24,
+      "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\checkpoints\\best.pt",
+      "checkpoint_sha256": "5571b89e37a3d25cc9a0de9899c9c6b19b592d5fa6e71f2f00decc47aa679014",
+      "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s43_20261127_224558_formal_C_s43\\config_snapshot.yaml",
+      "config_sha256": "d67bf1f2653b9826f38b62b69c7b5e4a880415435a48528f8382a6be84fb4e0d",
+      "history_sha256": "e68a36920ee4d04075739da3467e3a6c9c01202cb437b345c2f94ae67223a092",
+      "metrics_sha256": "151af89b4f39d4835ca0cff32e5f5468a9ce98751e39dba6c227dff194824f92"
+    },
+    "C_s44": {
+      "run_dir": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s44_20261128_113136_formal_C_s44",
+      "seed": 44,
+      "best_epoch": 25,
+      "checkpoint": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s44_20261128_113136_formal_C_s44\\checkpoints\\best.pt",
+      "checkpoint_sha256": "68a7a3113156152565af6976c21a26959a607d3838b9058ad09920584732f0bc",
+      "config": "D:\\Projects\\MambaBird\\outputs\\V3_mCAF\\formal_main\\runs\\mcaf_sinkhorn_s44_20261128_113136_formal_C_s44\\config_snapshot.yaml",
+      "config_sha256": "11e0b6acf602c988647114333f6c68812bb24b2d92699018fbdd2397fae93194",
+      "history_sha256": "271d7290bdb17465d12e7e72b65ceb858eb46d035c2986bc6b0d8784eaab0b5d",
+      "metrics_sha256": "4cddca36ba23359acc24320745ba628565eda58dfebd1735a45f2d33a28d17ec"
+    }
+  },
+  "code": {
+    "research\\V3_mCAF\\models\\sinkhorn.py": "d4d2b67a10ca6f3a4f7e5b1687674d0272afb4030c93081b1a345fd0212ab64f",
+    "research\\V3_mCAF\\models\\mcaf.py": "8a20a1e6391c84db7cf09c0c97403355b89c408ed6b3e733617388b88d6791e4",
+    "research\\V3_mCAF\\scripts\\train_v3.py": "c9f2a317ecb8303696df06de1054b2cb0cb5538bf2a4f7f0477b936373119248",
+    "research\\V3_mCAF\\scripts\\eval_v3.py": "6c3761c380094e27c99b36e06a9d93e6f5f17f219036ca2ba10adbd806bae173"
+  },
+  "data_code": {
+    "mambabird/data/preprocessing/audio_cleaning.py": "460f794792fa4685cbf4d9d2eb3dcf1c1338c483fa3a6aea27f000cf733b8469",
+    "mambabird/data/preprocessing/label_parser.py": "456bd6ed92766b7150468a484fdd5fa0e059c97d64cb5838a5dbc8072f43b3a5",
+    "mambabird/data/datasets/birdclef_dataset.py": "0c3cb2a5d1b778186df7044492dba8e37bcf00bc4559deaa7759a20942bf314c",
+    "mambabird/v5/random_crop.py": "0f7827cadadf0b3803a7e72b11dc5517114ef9768a3245b8d2816b695fccfb75"
+  },
+  "eval_code": {
+    "research/V3_mCAF/scripts/eval_test_v3.py": "3d2a902106f39370cbcab76a4ccddd8615f413190a930901e4cb3e51febc5986",
+    "research/V3_mCAF/scripts/eval_v3.py": "6c3761c380094e27c99b36e06a9d93e6f5f17f219036ca2ba10adbd806bae173"
+  },
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.1.1+cu118",
+    "torchaudio": "2.1.1+cu118",
+    "cuda": "11.8",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "split": {
+    "n_train": 19567,
+    "n_val": 2445,
+    "n_test": 2447,
+    "test_names_sha256": "cbb6e0cdcbe9c43a137850c4297082720790a6594e460791390dc97e3537bab9",
+    "test_labels_sha256": "0406eddcbff345dc04f214a7c4f26bd3a92550e0d4e474310ae54232cdd136a2",
+    "overlap_train_test": 0,
+    "overlap_val_test": 0,
+    "class_order_sha256": "4649309f0c01c5e2a847c18e12bc5d85d7ee1d432908cd378bbf86c4109b9b04",
+    "n_classes": 182,
+    "input_samples": 160000,
+    "sample_rate": 32000,
+    "windows": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "protocol": "5 windows (0/25/50/75/100%), mean probabilities, argmax; no tuning"
+}

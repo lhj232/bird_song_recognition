@@ -1,0 +1,200 @@
+[
+  {
+    "file": "comsan/XC721325.ogg",
+    "duration": 18.546,
+    "sr": 32000,
+    "window": {
+      "index": 5,
+      "start_s": 12.5,
+      "end_s": 17.5,
+      "contains": "12.5–13.5 s 处单次鸣叫"
+    },
+    "logmel": {
+      "shape": [
+        128,
+        928
+      ],
+      "params": {
+        "sample_rate": 32000,
+        "n_fft": 1024,
+        "win_length": 1024,
+        "hop_length": 320,
+        "n_mels": 128,
+        "fmin": 0,
+        "fmax": 16000,
+        "top_db": 80.0
+      },
+      "params_source": "config_snapshot.yaml:v5_m0_specaug",
+      "db_max": 34.99787521362305
+    },
+    "fft": {
+      "n_fft": 2048,
+      "frames": 578,
+      "resolution_hz": 15.625,
+      "bins": 1025,
+      "window": "hann"
+    },
+    "stft": {
+      "shape": [
+        257,
+        619
+      ],
+      "n_fft": 1024,
+      "hop": 320
+    },
+    "m0": {
+      "layer": "backbone.mamba_layers[3] 的残差和 → backbone.final_norm",
+      "map_shape": [
+        128,
+        501
+      ],
+      "logits_max_abs_diff": 0.0,
+      "feat_mean": -0.0002215078129665926,
+      "feat_std": 2.33774995803833
+    },
+    "fa2": {
+      "layer": "model.lnrf（local/out/beta）与 model.frontend 输出",
+      "beta": 2.5156733989715576,
+      "mu": -23.422597885131836,
+      "sigma": 20.915639877319336,
+      "residual_ratio": 0.4642662377911701,
+      "residual_rms": 10.357951164245605,
+      "residual_min": 1.8673,
+      "residual_max": 50.5252,
+      "residual_all_positive": true,
+      "logits_max_abs_diff": 0.0
+    }
+  },
+  {
+    "file": "comkin1/XC397189.ogg",
+    "duration": 6.687,
+    "sr": 32000,
+    "window": {
+      "index": 0,
+      "start_s": 0.0,
+      "end_s": 5.0,
+      "contains": "0.5–1.2 s 处首个短促高频脉冲"
+    },
+    "logmel": {
+      "shape": [
+        128,
+        669
+      ],
+      "params": {
+        "sample_rate": 32000,
+        "n_fft": 1024,
+        "win_length": 1024,
+        "hop_length": 320,
+        "n_mels": 128,
+        "fmin": 0,
+        "fmax": 16000,
+        "top_db": 80.0
+      },
+      "params_source": "config_snapshot.yaml:v5_m0_specaug",
+      "db_max": 33.79191589355469
+    },
+    "fft": {
+      "n_fft": 2048,
+      "frames": 207,
+      "resolution_hz": 15.625,
+      "bins": 1025,
+      "window": "hann"
+    },
+    "stft": {
+      "shape": [
+        257,
+        669
+      ],
+      "n_fft": 1024,
+      "hop": 320
+    },
+    "m0": {
+      "layer": "backbone.mamba_layers[3] 的残差和 → backbone.final_norm",
+      "map_shape": [
+        128,
+        501
+      ],
+      "logits_max_abs_diff": 0.0,
+      "feat_mean": -0.004838841035962105,
+      "feat_std": 2.318481922149658
+    },
+    "fa2": {
+      "layer": "model.lnrf（local/out/beta）与 model.frontend 输出",
+      "beta": 2.5156733989715576,
+      "mu": -23.422597885131836,
+      "sigma": 20.915639877319336,
+      "residual_ratio": 0.4711907417461089,
+      "residual_rms": 25.8387393951416,
+      "residual_min": 4.0044,
+      "residual_max": 47.176,
+      "residual_all_positive": true,
+      "logits_max_abs_diff": 0.0
+    }
+  },
+  {
+    "file": "grewar3/XC182937.ogg",
+    "duration": 123.0,
+    "sr": 32000,
+    "window": {
+      "index": 38,
+      "start_s": 95.0,
+      "end_s": 100.0,
+      "contains": "约 95–97 s 处稀疏哨音"
+    },
+    "logmel": {
+      "shape": [
+        128,
+        1119
+      ],
+      "params": {
+        "sample_rate": 32000,
+        "n_fft": 1024,
+        "win_length": 1024,
+        "hop_length": 320,
+        "n_mels": 128,
+        "fmin": 0,
+        "fmax": 16000,
+        "top_db": 80.0
+      },
+      "params_source": "config_snapshot.yaml:v5_m0_specaug",
+      "db_max": 38.89039993286133
+    },
+    "fft": {
+      "n_fft": 2048,
+      "frames": 3842,
+      "resolution_hz": 15.625,
+      "bins": 1025,
+      "window": "hann"
+    },
+    "stft": {
+      "shape": [
+        257,
+        879
+      ],
+      "n_fft": 1024,
+      "hop": 320
+    },
+    "m0": {
+      "layer": "backbone.mamba_layers[3] 的残差和 → backbone.final_norm",
+      "map_shape": [
+        128,
+        501
+      ],
+      "logits_max_abs_diff": 0.0,
+      "feat_mean": -0.005870597902685404,
+      "feat_std": 2.3137927055358887
+    },
+    "fa2": {
+      "layer": "model.lnrf（local/out/beta）与 model.frontend 输出",
+      "beta": 2.5156733989715576,
+      "mu": -23.422597885131836,
+      "sigma": 20.915639877319336,
+      "residual_ratio": 0.45805031349449055,
+      "residual_rms": 13.10132122039795,
+      "residual_min": 1.7331,
+      "residual_max": 47.176,
+      "residual_all_positive": true,
+      "logits_max_abs_diff": 0.0
+    }
+  }
+]

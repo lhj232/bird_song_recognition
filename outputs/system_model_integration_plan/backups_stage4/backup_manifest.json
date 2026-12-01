@@ -1,0 +1,68 @@
+[
+  {
+    "path": "web_app/frontend/src/views/Recognize.vue",
+    "sha256": "8016aff93f3e3a7d153024f8c4976b20d2141d6da9a9e7394aabf9fd7e4b519f",
+    "bytes": 22752,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\views\\Recognize.vue"
+  },
+  {
+    "path": "web_app/frontend/src/views/About.vue",
+    "sha256": "fc84988259d8b4ec3a9ccd80acc7c4722774018c1d44614211d38801338e5f87",
+    "bytes": 3254,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\views\\About.vue"
+  },
+  {
+    "path": "web_app/frontend/src/views/CompareView.vue",
+    "sha256": "10881011c24cdf2e7eef57e0554c8ff718f044f14528a0b6a8ee9e0564cea02a",
+    "bytes": 5171,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\views\\CompareView.vue"
+  },
+  {
+    "path": "web_app/frontend/src/views/ModelIntro.vue",
+    "sha256": "a8a8ab23a36da57ec2840c2adacf4952a9d27771a3a29fad62de85c5b9eeead8",
+    "bytes": 4277,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\views\\ModelIntro.vue"
+  },
+  {
+    "path": "web_app/frontend/src/views/ExternalValidation.vue",
+    "sha256": "187e6af3b3df9a26ce9df50ced1af1541a09526db49b604b790d3a2730f6785d",
+    "bytes": 6185,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\views\\ExternalValidation.vue"
+  },
+  {
+    "path": "web_app/frontend/src/routers/index.ts",
+    "sha256": "47f05d3f562e69dd9b082dd8d9f3ad8ea951cf04e4ae44b054dd1ba1ffc4925f",
+    "bytes": 4015,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\routers\\index.ts"
+  },
+  {
+    "path": "web_app/frontend/src/layouts/MainLayout.vue",
+    "sha256": "abdeef3c7db3f61d4d7b27611ca25c651dda1666e5ef1ceca746526ca5ad5315",
+    "bytes": 10811,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\layouts\\MainLayout.vue"
+  },
+  {
+    "path": "web_app/frontend/src/api/index.ts",
+    "sha256": "97b24f8fb0fc287936744c83b0658ba3c3668df587cbc60452b0e22bfb6d1468",
+    "bytes": 18981,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\api\\index.ts"
+  },
+  {
+    "path": "web_app/frontend/src/components/RecognitionTimeline.vue",
+    "sha256": "58ae5e9bfabc3e0412753f792c35a39b3911c21550e17922f7640d3f7d91dd73",
+    "bytes": 9497,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\components\\RecognitionTimeline.vue"
+  },
+  {
+    "path": "web_app/frontend/src/components/AnalysisCharts.vue",
+    "sha256": "b726ef2ecef53eb4477b949a811577e85f617cc2c4b54de64dddab7d51aa5f51",
+    "bytes": 1368,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\components\\AnalysisCharts.vue"
+  },
+  {
+    "path": "web_app/frontend/src/components/SpectrumViewer.vue",
+    "sha256": "f53b2c61add2f6fc32f4eb12bd6daf1e2146d7ca8ef9fd3732a63c8da3b2942a",
+    "bytes": 5945,
+    "backup": "outputs\\system_model_integration_plan\\backups_stage4\\components\\SpectrumViewer.vue"
+  }
+]

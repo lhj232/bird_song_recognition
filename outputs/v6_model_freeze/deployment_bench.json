@@ -1,0 +1,15 @@
+{
+  "single_B42": {
+    "load_s": 0.429,
+    "per_window_ms": 1.93,
+    "five_window_ms": 9.7,
+    "peak_gpu_mb": 141.4
+  },
+  "ensemble_3": {
+    "load_s": 0.054,
+    "per_window_ms": 5.99,
+    "five_window_ms": 29.9,
+    "peak_gpu_mb": 145.8
+  },
+  "note": "随机张量前向计时（batch=1，GPU），未使用任何测试音频；五窗口耗时 = 单窗口 × 5（不含解码/IO）"
+}

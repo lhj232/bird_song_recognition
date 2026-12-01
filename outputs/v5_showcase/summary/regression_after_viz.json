@@ -1,0 +1,318 @@
+{
+  "checkpoints": {
+    "v5_m0_specaug": {
+      "sha256": "5f2cb4ac8c67c40681055adf9c045a230876c94dd34f66e39eebc2212794c575",
+      "unchanged": true
+    },
+    "v5_fa2_lnrf": {
+      "sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee",
+      "unchanged": true
+    }
+  },
+  "files": [
+    {
+      "file": "comsan/XC721325.ogg",
+      "models": {
+        "v5_m0_specaug": {
+          "before_top5": [
+            [
+              "comsan",
+              0.596479
+            ],
+            [
+              "bcnher",
+              0.069413
+            ],
+            [
+              "woosan",
+              0.060012
+            ],
+            [
+              "commoo3",
+              0.049962
+            ],
+            [
+              "litgre1",
+              0.044994
+            ]
+          ],
+          "after_top5": [
+            [
+              "comsan",
+              0.596479
+            ],
+            [
+              "bcnher",
+              0.069413
+            ],
+            [
+              "woosan",
+              0.060012
+            ],
+            [
+              "commoo3",
+              0.049962
+            ],
+            [
+              "litgre1",
+              0.044994
+            ]
+          ],
+          "num_windows": 7,
+          "identical": true
+        },
+        "v5_fa2_lnrf": {
+          "before_top5": [
+            [
+              "comsan",
+              0.699031
+            ],
+            [
+              "woosan",
+              0.076091
+            ],
+            [
+              "litgre1",
+              0.071326
+            ],
+            [
+              "bcnher",
+              0.03417
+            ],
+            [
+              "commoo3",
+              0.021456
+            ]
+          ],
+          "after_top5": [
+            [
+              "comsan",
+              0.699031
+            ],
+            [
+              "woosan",
+              0.076091
+            ],
+            [
+              "litgre1",
+              0.071326
+            ],
+            [
+              "bcnher",
+              0.03417
+            ],
+            [
+              "commoo3",
+              0.021456
+            ]
+          ],
+          "num_windows": 7,
+          "identical": true
+        }
+      }
+    },
+    {
+      "file": "comkin1/XC397189.ogg",
+      "models": {
+        "v5_m0_specaug": {
+          "before_top5": [
+            [
+              "comkin1",
+              0.859448
+            ],
+            [
+              "grywag",
+              0.044738
+            ],
+            [
+              "eurcoo",
+              0.040459
+            ],
+            [
+              "comsan",
+              0.016371
+            ],
+            [
+              "zitcis1",
+              0.015423
+            ]
+          ],
+          "after_top5": [
+            [
+              "comkin1",
+              0.859448
+            ],
+            [
+              "grywag",
+              0.044738
+            ],
+            [
+              "eurcoo",
+              0.040459
+            ],
+            [
+              "comsan",
+              0.016371
+            ],
+            [
+              "zitcis1",
+              0.015423
+            ]
+          ],
+          "num_windows": 2,
+          "identical": true
+        },
+        "v5_fa2_lnrf": {
+          "before_top5": [
+            [
+              "comkin1",
+              0.826765
+            ],
+            [
+              "grywag",
+              0.040317
+            ],
+            [
+              "eurcoo",
+              0.031173
+            ],
+            [
+              "vehpar1",
+              0.022805
+            ],
+            [
+              "zitcis1",
+              0.021148
+            ]
+          ],
+          "after_top5": [
+            [
+              "comkin1",
+              0.826765
+            ],
+            [
+              "grywag",
+              0.040317
+            ],
+            [
+              "eurcoo",
+              0.031173
+            ],
+            [
+              "vehpar1",
+              0.022805
+            ],
+            [
+              "zitcis1",
+              0.021148
+            ]
+          ],
+          "num_windows": 2,
+          "identical": true
+        }
+      }
+    },
+    {
+      "file": "grewar3/XC182937.ogg",
+      "models": {
+        "v5_m0_specaug": {
+          "before_top5": [
+            [
+              "grewar3",
+              0.513249
+            ],
+            [
+              "gybpri1",
+              0.050495
+            ],
+            [
+              "hoopoe",
+              0.037576
+            ],
+            [
+              "comior1",
+              0.035225
+            ],
+            [
+              "grnwar1",
+              0.033001
+            ]
+          ],
+          "after_top5": [
+            [
+              "grewar3",
+              0.513249
+            ],
+            [
+              "gybpri1",
+              0.050495
+            ],
+            [
+              "hoopoe",
+              0.037576
+            ],
+            [
+              "comior1",
+              0.035225
+            ],
+            [
+              "grnwar1",
+              0.033001
+            ]
+          ],
+          "num_windows": 49,
+          "identical": true
+        },
+        "v5_fa2_lnrf": {
+          "before_top5": [
+            [
+              "grewar3",
+              0.516161
+            ],
+            [
+              "gybpri1",
+              0.041764
+            ],
+            [
+              "comior1",
+              0.033813
+            ],
+            [
+              "hoopoe",
+              0.033229
+            ],
+            [
+              "labcro1",
+              0.031057
+            ]
+          ],
+          "after_top5": [
+            [
+              "grewar3",
+              0.516161
+            ],
+            [
+              "gybpri1",
+              0.041764
+            ],
+            [
+              "comior1",
+              0.033813
+            ],
+            [
+              "hoopoe",
+              0.033229
+            ],
+            [
+              "labcro1",
+              0.031057
+            ]
+          ],
+          "num_windows": 49,
+          "identical": true
+        }
+      }
+    }
+  ],
+  "all_identical": true
+}

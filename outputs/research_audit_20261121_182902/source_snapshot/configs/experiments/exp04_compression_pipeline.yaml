@@ -1,0 +1,21 @@
+# 实验四：轻量化联合优化实验
+# 目的：验证"蒸馏 + 剪枝 + 量化"联合优化策略的效果
+experiment:
+  name: "exp04_compression_pipeline"
+  description: "验证知识蒸馏、结构化剪枝、量化感知训练联合流水线对模型体积与速度的优化效果"
+
+  distill_config: "configs/distill/kd_config.yaml"
+  pruning_config: "configs/quantize/pruning.yaml"
+  qat_config: "configs/quantize/qat.yaml"
+
+  export_formats: ["onnx", "tensorrt", "tflite"]
+
+  edge_devices:
+    - "raspberry_pi_4b"
+    - "jetson_nano"
+
+  metrics_to_record:
+    - "model_size_mb"
+    - "inference_latency_ms"
+    - "memory_usage_mb"
+    - "accuracy_drop"

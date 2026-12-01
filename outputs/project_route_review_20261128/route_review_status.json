@@ -1,0 +1,56 @@
+{
+  "stage": "大创项目总体研究路线复审",
+  "status": "completed_readonly",
+  "date": "2026-11-28",
+  "no_training": true,
+  "no_test_access": true,
+  "frozen_files_modified": false,
+  "summary": {
+    "mainline": "V5/V6/V7: M0/A42/B42 + LNRF/random crop + WABAD + event postprocess + system V1.0; default B42",
+    "v3": "conditional positive: C-A +3.86pp val (3 seeds, CI excludes 0); C-B +0.54pp n.s.; C test 42.68 only C; not deployed",
+    "v4": "negative: D1/D2/D3 below D0; energy down but F1 no gain; single seed; STOPPED_AND_ARCHIVED",
+    "proposal_goal_status": {
+      "mCAF": "partial_redefined_not_original",
+      "topology_contraction": "not_completed_as_defined_negative_explorations",
+      "mamba_multimodel": "partial",
+      "compression_edge": "not_done",
+      "system": "done",
+      "accuracy_plus_5_10": "not_achieved"
+    },
+    "route_judgment": "one deployable mainline plus two exploratory branches; not a cumulative manifold+topology pipeline",
+    "recommended_next": "evidence consolidation, thesis/report, demo; no new model experiments",
+    "all_models_comparison": "Corrected: includes Accuracy, V1/V2 checkpoint metrics, WABAD 5-model coverage, 20-class noise M0/M1/M2, seed roles.",
+    "cleanup": "Removed 289 cache dirs, 3 incomplete runs, 1 failed log, 1 temp lock; final evidence preserved.",
+    "final_report": "Content draft, outline, material directory generated under outputs/final_project_report_20261128."
+  },
+  "files": {
+    "V3_V4_V5_V6_V7_route_review.md": "930de55099c8f425434202542fb4b2fbc206c1e2345e28971ffe3a44cc8516c5",
+    "claim_evidence_matrix.csv": "d01ac56bcbd0df6a73f522209fdd26cdf4d0090f2b016e10e4401589addc08c3",
+    "remaining_cycle_plan.md": "7e127ca0eab61061542add700b88b57800a7f10f3280b9bcdb1c4977704303d0",
+    "proposal_completion_extract.txt": "90231b72f8c379535f7cbfe5f084efd45df594f8dd6ac6859558e4a06893d73b",
+    "V3_V4_completion_supplement.md": "3f0c069374233f9580e6249de44450a3c4dc375b8efd2db60636acfa8b7010d5",
+    "all_models_comparison.md": "3d36a075e6eec83c2fa337a28558148737603580078f4ecaf9bd5ba628c29e55",
+    "all_models_clean_comparison.csv": "292a795d7d52838b6677ed645f0ae2dd2d6f9708e89d969a9889509203bf98f4",
+    "all_models_wabad.csv": "f02f290303d55f0cffb7b7928b65e5e8c52118494f191f532ef478774ca5d870",
+    "all_models_synthetic_noise.csv": "2fceadeb7fb8c1cb96eb3214ca6ce048c82d91c337a9272a0ac6196fce42d768",
+    "model_seed_roles.csv": "f252ab07ab02da21b409e702b2eee5944946e579f5fe775d6f9900b3592de2a4",
+    "cleanup_manifest.md": "80365fa25b6cedb8f93614bb051201d5a6708c6a50b20ba9120e8309e71de8e0",
+    "cleanup_manifest.json": "72b628200c1a906a33da68cda86cfef9edfb30a3f7c40198d959e3f7f50a1904",
+    "final_project_report_20261128/结项报告_内容稿.md": "a0188678f21c07adcd55a166a2f0a27e7c2b0a7b030410e1080254d1823dba64",
+    "final_project_report_20261128/结项报告_大纲.md": "9f46accb25add9d6ae9588174d236982a28cae181ec23cc93cf4d12d01833da9",
+    "final_project_report_20261128/结项材料目录.md": "532c2077127cc7cce6e8cb2958d351082b38582c07d3c253e154ac70e14d32fb",
+    "final_project_report_20261128/MambaBird_结题报告_V1.0.docx": "fe9e613a1703789a130475f9d2ad6f99e54ee5366d20cb133ac00bfc198a2325",
+    "final_project_report_20261128/MambaBird_结题报告_V1.0.pdf": "c30f31e2ba98b1f187769fcb7379ddb6ffa6db8767e6fd7dbe7e8c0578032c72",
+    "final_project_report_20261128/figures/fig_b42_pipeline.png": "0dee8f7c43df05dc9b7ff8344dc308f990d950041ea40ca63001e04a823707ad",
+    "final_project_report_20261128/figures/fig_model_route.png": "c6067d9f2f7eba25f87e32509c907a6967f05879995e94bd277a281054389248",
+    "final_project_report_20261128/figures/fig_system_architecture.png": "af4eb091bf067eef0dbdaceda5246d7a9b3f98d09c7bd200f39284853c8ae71a",
+    "final_project_report_20261128/figures/fig_v3_mcaf.png": "1116a1838adb1c5e76148e52b07ae1577861654f0312d3b4caff9cf9e28fa6f8",
+    "final_project_report_20261128/figures/fig_v4_dgcr.png": "2f631b98f8748e61b66c2ba93933d66cb6f637089ab262d8b8f20cdf362282b2"
+  },
+  "open_questions": [
+    "结题截止日期/剩余周期未提供",
+    "最终论文定位（应用/系统 vs 负结果方法）需导师确认",
+    "是否新增 V3/V4 完成情况补充说明需团队确认",
+    "系统演示时间/环境需确认"
+  ]
+}

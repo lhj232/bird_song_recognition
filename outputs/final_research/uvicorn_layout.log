@@ -1,0 +1,41 @@
+2026-11-30 14:19:24,449 WARNING [backend.auth] JWT_SECRET_KEY 使用的是默认值,仅限本地开发。请设置环境变量 JWT_SECRET_KEY。
+2026-11-30 14:19:24,662 INFO [mambabird] 注册路由:auth
+D:\python_soft\miniconda\envs\mamba\lib\site-packages\pydantic\_internal\_fields.py:160: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+2026-11-30 14:19:24,695 INFO [mambabird] 注册路由:recognition
+2026-11-30 14:19:24,695 INFO [mambabird] 注册路由:stats
+2026-11-30 14:19:24,704 INFO [mambabird] 注册路由:species
+2026-11-30 14:19:24,712 INFO [mambabird] 注册路由:devices
+2026-11-30 14:19:24,712 INFO [mambabird] 注册路由(自动发现):audio
+2026-11-30 14:19:26,599 INFO [mambabird] 注册路由(自动发现):audio_features_api
+2026-11-30 14:19:26,603 INFO [backend.routers.audio_formats] [audio_formats] 已为 load_audio 增加格式相关错误提示
+2026-11-30 14:19:26,603 INFO [backend.routers.audio_formats] [audio_formats] 已启用音频格式: ['.flac', '.mp3', '.oga', '.ogg', '.wav'] | 探测={'libsndfile': '1.2.0', 'ogg': True, 'mp3': True, 'flac': True, 'wav': True, 'm4a': False, 'aac': False, 'opus': False}
+2026-11-30 14:19:26,603 INFO [mambabird] 注册路由(自动发现):audio_formats
+2026-11-30 14:19:26,607 INFO [mambabird] 注册路由(自动发现):audio_windows_api
+2026-11-30 14:19:26,616 INFO [mambabird] 注册路由(自动发现):bird_audio
+2026-11-30 14:19:26,620 INFO [mambabird] 注册路由(自动发现):model_features_api
+2026-11-30 14:19:26,620 INFO [mambabird] 注册路由(自动发现):models_meta
+2026-11-30 14:19:26,624 INFO [mambabird] 注册路由(自动发现):system
+2026-11-30 14:19:26,624 INFO [mambabird] 注册路由(自动发现):wabad
+INFO:     Started server process [23220]
+INFO:     Waiting for application startup.
+2026-11-30 14:19:26,628 INFO [mambabird] 连接数据库并建表:localhost:5432/mambabird
+2026-11-30 14:19:38,722 INFO [mambabird] 模型加载:调用 model_service.load_all()
+2026-11-30 14:19:38,722 INFO [mambabird]   模型 v5_fa2_lnrf        loaded=True device=cuda 
+2026-11-30 14:19:38,722 INFO [mambabird]   模型 v5_m0_specaug      loaded=True device=cuda 
+2026-11-30 14:19:38,722 INFO [mambabird]   模型 v6_fa2_randomcrop  loaded=True device=cuda 
+2026-11-30 14:19:38,722 INFO [mambabird]   模型 perch_mlp_s42      loaded=True device=lazy 
+2026-11-30 14:19:38,722 INFO [mambabird]   模型 perch_fusion_s42   loaded=True device=lazy 
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52196 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59653 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59653 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58632 - "OPTIONS /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58632 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58632 - "OPTIONS /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54432 - "OPTIONS /api/devices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58632 - "GET /api/system/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65425 - "GET /api/devices HTTP/1.1" 200 OK

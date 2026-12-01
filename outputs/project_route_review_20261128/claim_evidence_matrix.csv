@@ -1,0 +1,25 @@
+﻿claim_id,claim,status,evidence_level,evidence_source,allowed_wording,caveat
+C01,V1.0 Web 系统可运行并通过功能验收,SUPPORTED,A,outputs/final_research/system_acceptance_report.md,V1.0 系统完成验收（五模型、182 类、窗口、历史、权限）,浏览器交互未实测；事件检测未接入
+C02,自研 Mamba 基线/FA2-LNRF/B42 完成,SUPPORTED,A,outputs/final_project_archive/final_model_positioning.md; final_experiment_inventory.md,自研 AudioMamba + LNRF + 随机裁剪 B42 为部署候选,B42 与 A42 测试差异不显著
+C03,随机裁剪在测试集显著提升,NOT_SUPPORTED,B,outputs/final_research/final_experiment_report.md §3.1,"随机裁剪验证 +2.82 pp；测试 +0.38 pp CI [-1.32,2.92]",不能宣称测试显著
+C04,五窗口平均推理有效,SUPPORTED,A,final_experiment_report.md; system_acceptance_report.md,五窗口平均与系统协议一致,头尾窗口差异大，需报告
+C05,V3 mCAF 实现矩形 OT 可学习前端,SUPPORTED,A,outputs/V3_mCAF/formal_main/V3_phase2_report.md; mcaf_math_design.md,实现矩形 OT（列和=1，行和=F/M）mCAF,不是原申请书的方阵双随机+能量守恒
+C06,V3 C 相对 A 在验证集提升,SUPPORTED,B,V3_formal_main_report.md,"C−A +3.86 pp [2.64,5.08]（3 seeds 验证）",仅验证集；A 未测试；C 与 B42 不可比
+C07,V3 Sinkhorn 约束有独立收益,NOT_SUPPORTED,B,V3_formal_main_report.md,"C−B +0.54 pp [-2.34,3.42]，p=0.505；无显著证据",不能称约束有效，也不能称等价（未做等效性检验）
+C08,V3 C 的测试集表现,PARTIAL,B,V3_final_test_report.md,C 测试 Macro-F1 42.68±0.10（仅 C42/43/44，一次性）,无 A/B 测试；测试 2447 vs V5 2444，不可横比
+C09,V4 DGCR 数值上降低 Dirichlet 能量,SUPPORTED,C,V4_DGCR_final_report.md,η 增大能量下降 7.9%/15.3%/29.2%，32/32 样本下降,单 seed；仅 32 样本诊断；不等于分类收益
+C10,V4 DGCR 提升分类性能,NOT_SUPPORTED,C,V4_eta_diagnostic_report.md,D0 38.34%，D1 37.33%，D2 37.10%，D3 37.29%,单 seed；四组均低于 D0
+C11,V5 PI 拓扑融合提升性能,NOT_SUPPORTED,B,docs/v5_specaugment_topology_seed42_report.md; v5_topology_ablation_seed42_report.md,SpecAug 下 M2−M0 −0.43 pp，M2-normal−shuffle −0.01 pp,单 seed；无稳定收益；最终模型未采用
+C12,Perch 外部验证优于 B42,PARTIAL,A,outputs/final_research/final_external_validation.md,WABAD DONG/PITI Perch-MLP cmAP 显著优于 B42；POZO 不领先,30 物种、三站点；Perch 非自研；cmAP/AUROC 不可与 F1 比
+C13,Fusion 有稳定融合增益,NOT_SUPPORTED,B,final_external_validation.md; final_model_comparison.csv,Fusion 相对 Perch 无稳定增益；Fusion−Perch 0.20±0.81 pp,不能宣称融合有效
+C14,V7 事件检测优于 B42,SUPPORTED,A,final_experiment_report.md §3.4,Perch/Fusion 事件 F1 0.129/0.123 vs B42 0.031，CI 不含 0,事件级指标，不是 182 类分类
+C15,准确率相对基线 +5–10%,NOT_DONE,D,大创申请书完成情况对照报告.docx; final_experiment_report.md,未达到；B42−A42 测试 +0.38 pp CI 跨 0,不得写完成
+C16,蒸馏/剪枝/量化/边缘部署完成,NOT_DONE,D,大创申请书完成情况对照报告.docx §4.4,未开展；压缩子包为空,不得写完成
+C17,原申请书的 Betti 惩罚+RL 动态拓扑收缩完成,NOT_DONE,D,大创申请书完成情况对照报告.docx §4.2,未实现；只做 PI 特征融合与 DGCR 图收缩,两种探索均未达原定义
+C18,真正多模态（声学+视觉/环境）完成,NOT_DONE,D,final_external_validation.md; final_experiment_report.md,仅 Perch 声学预训练+自研头/融合,不能称多模态传感器融合
+C19,182 类低 SNR 正式鲁棒性实验完成,NOT_DONE,D,reports/v5_noise_robustness_multiseed.md,只有 20 类子集合成噪声；182 类未做,不能写 182 类噪声结论
+C20,系统默认模型为 B42,SUPPORTED,A,web_app/model_config.py; system_acceptance_report.md,默认 v6_fa2_randomcrop（B42）,B42 是部署候选，不是研究最优
+C21,V3/V4 已集成进 Web/部署主线,NOT_SUPPORTED,A,web_app/model_config.py; V3/V4 archive,V3/V4 未注册、未部署,演示不能把 V3/V4 当系统模型
+C22,V3 C 与 B42 可直接比较,NOT_COMPARABLE,B,V3_final_test_report.md; final_experiment_inventory.md,"C 572,854 前端 mCAF；B42 507,248 LNRF；划分 2447 vs 2444",不可用 42.68 与 43.81 直接排名
+C23,V5 M2 的 +0.84 pp 可宣称拓扑有效,NOT_SUPPORTED,B,v5_m0_m1_m2_comparison_report.md; v5_specaugment_topology_seed42_report.md,无 SpecAug +0.84；SpecAug 后 −0.43；shuffle 对照 −0.01,必须写条件，不能挑 +0.84
+C24,开源代码库/论文/软著完成,NOT_DONE,D,大创申请书完成情况对照报告.docx §8,无公开仓库/LICENSE；软著未提交；无论文成稿,只能写准备中/未完成

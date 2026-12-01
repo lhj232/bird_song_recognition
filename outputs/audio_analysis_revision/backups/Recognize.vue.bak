@@ -1,0 +1,1092 @@
+<template>
+  <div class="recognize">
+    <div class="page-head">
+      <div>
+        <h2>声音识别</h2>
+        <p>上传鸟鸣音频,选择模型识别;长音频自动滑窗分段,可做多模型对比与特征分析</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ================= 左栏:上传与设置 ================= -->
+      <div class="col-left">
+        <div class="mb-card">
+          <h3 class="mb-card-title">音频文件</h3>
+
+          <el-upload
+            drag
+            :auto-upload="false"
+            :show-file-list="false"
+            accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.opus"
+            :on-change="onFileChange"
+          >
+            <el-icon class="up-icon"><UploadFilled /></el-icon>
+            <div class="el-upload__text">拖拽音频到此处,或 <em>点击选择</em></div>
+            <template #tip>
+              <div class="up-tip">支持 wav / mp3 / flac / ogg / m4a 等常见音频格式</div>
+            </template>
+          </el-upload>
+
+          <div v-if="file" class="file-box">
+            <div class="file-line">
+              <el-icon><Headset /></el-icon>
+              <span class="file-name" :title="file.name">{{ file.name }}</span>
+              <span class="muted">{{ fmtSize(file.size) }}</span>
+              <el-button link type="danger" :icon="Delete" @click="clearAll">移除</el-button>
+            </div>
+            <audio v-if="previewUrl" :src="previewUrl" controls preload="metadata" />
+          </div>
+        </div>
+
+        <div class="mb-card">
+          <h3 class="mb-card-title">识别设置</h3>
+
+          <el-form label-position="top" class="settings">
+            <el-form-item label="识别模型">
+              <el-select
+                v-model="selectedModel"
+                :disabled="compareAll"
+                :loading="modelsLoading"
+                placeholder="请选择模型"
+                style="width: 100%"
+              >
+                <el-option
+                  v-for="m in models"
+                  :key="m.name"
+                  :value="m.name"
+                  :label="m.display_name + (m.loaded ? '' : '(未加载)')"
+                  :disabled="!m.loaded"
+                >
+                  <div class="opt">
+                    <span>{{ m.display_name }}</span>
+                    <el-tag v-if="m.loaded" size="small" effect="plain" round>
+                      {{ m.device || 'cpu' }}
+                    </el-tag>
+                    <el-tag v-else size="small" type="danger" effect="plain" round>未加载</el-tag>
+                  </div>
+                </el-option>
+              </el-select>
+              <div v-if="selectedInfo" class="model-note">
+                {{ selectedInfo.num_classes ?? '—' }} 类 · 运行于 {{ selectedInfo.device || '—' }}
+              </div>
+            </el-form-item>
+
+            <el-form-item>
+              <div class="switch-line">
+                <el-switch v-model="compareAll" :disabled="loadedModels.length < 2" />
+                <span>多模型对比(同时运行全部已加载模型)</span>
+              </div>
+            </el-form-item>
+
+            <el-form-item v-if="isAdmin" label="归属设备(仅管理员可选)">
+              <el-select v-model="deviceCode" clearable placeholder="默认:USER-UPLOAD" style="width: 100%">
+                <el-option
+                  v-for="d in devices"
+                  :key="d.code"
+                  :value="d.code"
+                  :label="`${d.code} · ${d.name}`"
+                  :disabled="!d.is_active"
+                />
+              </el-select>
+            </el-form-item>
+          </el-form>
+
+          <div class="actions">
+            <el-button
+              type="primary"
+              size="large"
+              :icon="Microphone"
+              :loading="predicting"
+              :disabled="!file || (!compareAll && !selectedModel)"
+              @click="runPredict"
+            >
+              {{ predicting ? '识别中…' : compareAll ? '开始对比识别' : '开始识别' }}
+            </el-button>
+            <el-button
+              size="large"
+              :icon="DataLine"
+              :loading="analyzing"
+              :disabled="!file"
+              @click="runAnalyze"
+            >
+              特征分析
+            </el-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 右栏:结果 ================= -->
+      <div class="col-right">
+        <!-- 识别中 -->
+        <div v-if="predicting" class="mb-card state-card">
+          <el-icon class="is-loading" :size="34"><Loading /></el-icon>
+          <p>模型推理中,长音频或多模型对比可能需要较长时间…</p>
+        </div>
+
+        <!-- 空状态 -->
+        <div v-else-if="!result" class="mb-card state-card">
+          <el-empty :image-size="96" description="选择音频并点击「开始识别」,结果会显示在这里" />
+        </div>
+
+        <template v-else>
+          <!-- 对比汇总 -->
+          <div v-if="result.results.length > 1" class="mb-card">
+            <h3 class="mb-card-title">多模型对比</h3>
+            <el-table :data="result.results" size="default" stripe>
+              <el-table-column label="模型" min-width="150">
+                <template #default="{ row }">
+                  <b>{{ row.display_name || row.model }}</b>
+                  <el-tag v-if="row.model === result.primary_model" size="small" type="warning" round class="ml">
+                    主结果
+                  </el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column label="Top-1 鸟种" min-width="170">
+                <template #default="{ row }">
+                  <span v-if="row.error" class="err-text">{{ row.error }}</span>
+                  <template v-else-if="row.top5?.length">
+                    <span class="zh-name">{{ nm(row.top5[0]) }}</span>
+                    <div class="latin small">{{ sc(row.top5[0]) }}</div>
+                  </template>
+                  <span v-else class="muted">—</span>
+                </template>
+              </el-table-column>
+              <el-table-column label="置信度" width="150">
+                <template #default="{ row }">
+                  <div v-if="!row.error && row.top5?.length" class="conf-bar">
+                    <div class="track"><div class="fill" :style="{ width: pctW(row.top5[0].confidence) }" /></div>
+                    <span class="num">{{ fmtPct(row.top5[0].confidence) }}</span>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="窗口数" width="80" align="center">
+                <template #default="{ row }">{{ row.error ? '—' : row.num_windows }}</template>
+              </el-table-column>
+            </el-table>
+
+            <div class="switcher">
+              <span class="muted">查看详细结果:</span>
+              <el-radio-group v-model="activeModel" size="small">
+                <el-radio-button v-for="r in okResults" :key="r.model" :value="r.model">
+                  {{ r.display_name || r.model }}
+                </el-radio-button>
+              </el-radio-group>
+            </div>
+          </div>
+
+          <template v-if="activeResult && top1">
+            <!-- 主结果卡片 -->
+            <div class="mb-card hero">
+              <BirdThumb :label="top1.label" :size="116" :radius="16" />
+              <div class="hero-main">
+                <div class="hero-tag">识别结果 · {{ activeResult.display_name || activeResult.model }}</div>
+                <div class="hero-name zh-name">{{ nm(top1) }}</div>
+                <div class="hero-sub">
+                  <span class="latin">{{ sc(top1) }}</span>
+                  <span class="mono muted">{{ top1.label }}</span>
+                </div>
+                <el-button link type="primary" @click="goSpecies(top1.label)">查看鸟类科普 →</el-button>
+              </div>
+              <div class="hero-conf">
+                <b>{{ fmtPct(top1.confidence) }}</b>
+                <span>置信度</span>
+              </div>
+            </div>
+
+            <el-alert
+              v-if="activeResult.warning"
+              :title="activeResult.warning"
+              type="warning"
+              show-icon
+              :closable="false"
+              class="gap"
+            />
+
+            <!-- 元信息 -->
+            <div class="mb-card">
+              <h3 class="mb-card-title">音频与推理信息</h3>
+              <div class="meta-grid">
+                <div><label>时长</label><span>{{ fmtDuration(result.info?.duration) }}</span></div>
+                <div><label>采样率</label><span>{{ result.info?.sample_rate ?? '—' }} Hz</span></div>
+                <div><label>声道</label><span>{{ result.info?.channels ?? '—' }}</span></div>
+                <div><label>格式</label><span>{{ result.info?.audio_format ?? '—' }}</span></div>
+                <div><label>推理耗时</label><span>{{ fmtMs(result.inference_ms) }}</span></div>
+                <div><label>滑窗数</label><span>{{ activeResult.num_windows }}{{ activeResult.is_long_audio ? '(长音频)' : '' }}</span></div>
+                <div class="wide"><label>硬件</label><span>{{ result.hardware || '—' }}</span></div>
+                <div>
+                  <label>归属设备</label>
+                  <span>{{ result.device ? `${result.device.code}` : '—' }}</span>
+                </div>
+                <div>
+                  <label>复核状态</label>
+                  <el-tag
+                    v-if="result.review_status"
+                    size="small"
+                    :type="REVIEW_META[result.review_status].tag"
+                    round
+                  >
+                    {{ REVIEW_META[result.review_status].label }}
+                  </el-tag>
+                </div>
+              </div>
+              <div class="meta-foot">
+                <span class="muted">记录 #{{ result.record_id }} 已保存</span>
+                <el-button link type="primary" @click="goRecord(result.record_id)">在识别记录中查看 →</el-button>
+              </div>
+            </div>
+
+            <!-- Top5 -->
+            <div class="mb-card">
+              <h3 class="mb-card-title">Top-5 候选鸟种(整段音频)</h3>
+              <div class="top5">
+                <div v-for="(t, i) in activeResult.top5" :key="t.label" class="top5-row">
+                  <span class="rank" :class="{ first: i === 0 }">{{ i + 1 }}</span>
+                  <div class="top5-name">
+                    <a class="zh-name link" @click="goSpecies(t.label)">{{ nm(t) }}</a>
+                    <div class="small">
+                      <span v-if="sc(t)" class="latin">{{ sc(t) }}</span>
+                      <span class="mono muted"> {{ t.label }}</span>
+                    </div>
+                  </div>
+                  <div class="conf-bar">
+                    <div class="track"><div class="fill" :style="{ width: pctW(t.confidence) }" /></div>
+                    <span class="num">{{ fmtPct(t.confidence) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 分段 -->
+            <div v-if="segRows.length" class="mb-card">
+              <h3 class="mb-card-title">滑窗分段结果({{ segRows.length }} 段)</h3>
+
+              <div v-if="segRows.length > 1" class="timeline" title="颜色越深,该段置信度越高">
+                <div
+                  v-for="s in segRows"
+                  :key="s.index"
+                  class="tl-seg"
+                  :style="{ flexGrow: Math.max(s.end - s.start, 0.1), background: segColor(s.top1?.confidence) }"
+                  :title="`${fmtTimeMark(s.start)} - ${fmtTimeMark(s.end)}  ${nm(s.top1)}  ${fmtPct(s.top1?.confidence)}`"
+                />
+              </div>
+
+              <el-table :data="segRows" size="default" stripe max-height="420" row-key="index">
+                <el-table-column type="expand">
+                  <template #default="{ row }">
+                    <div class="expand-box">
+                      <div v-for="t in row.top5" :key="t.label" class="exp-row">
+                        <span class="zh-name">{{ nm(t) }}</span>
+                        <span class="mono muted">{{ t.label }}</span>
+                        <span class="exp-conf">{{ fmtPct(t.confidence) }}</span>
+                      </div>
+                    </div>
+                  </template>
+                </el-table-column>
+                <el-table-column prop="index" label="#" width="56" />
+                <el-table-column label="时间段" width="150">
+                  <template #default="{ row }" >
+                    <span class="mono">{{ fmtTimeMark(row.start) }} – {{ fmtTimeMark(row.end) }}</span>
+                  </template>
+                </el-table-column>
+                <el-table-column label="识别结果" min-width="170">
+                  <template #default="{ row }">
+                    <span class="zh-name">{{ nm(row.top1) }}</span>
+                    <div class="latin small">{{ sc(row.top1) }}</div>
+                  </template>
+                </el-table-column>
+                <el-table-column label="置信度" width="160">
+                  <template #default="{ row }">
+                    <div class="conf-bar">
+                      <div class="track"><div class="fill" :style="{ width: pctW(row.top1?.confidence) }" /></div>
+                      <span class="num">{{ fmtPct(row.top1?.confidence) }}</span>
+                    </div>
+                  </template>
+                </el-table-column>
+              </el-table>
+            </div>
+          </template>
+
+          <el-alert
+            v-else
+            title="没有可展示的成功结果"
+            type="error"
+            show-icon
+            :closable="false"
+          />
+        </template>
+
+        <!-- 特征分析 -->
+        <div class="mb-card" v-if="file || analysis">
+          <h3 class="mb-card-title">音频特征分析</h3>
+          <div v-if="analyzing" class="state-inline">
+            <el-icon class="is-loading"><Loading /></el-icon> 正在计算波形、Log-Mel 与 RMS…
+          </div>
+          <div v-else-if="!analysis" class="state-inline muted">
+            点击左侧「特征分析」查看波形、Log-Mel、FFT/STFT 频谱与模型特征
+          </div>
+          <template v-else>
+            <div class="meta-grid small-meta">
+              <div><label>文件</label><span>{{ analysis.info?.filename }}</span></div>
+              <div><label>时长</label><span>{{ fmtDuration(analysis.info?.duration) }}</span></div>
+              <div><label>采样率</label><span>{{ analysis.info?.sample_rate }} Hz</span></div>
+              <div><label>声道</label><span>{{ analysis.info?.channels }}</span></div>
+            </div>
+
+            <AnalysisCharts :analysis="analysis" />
+            <ModelFeatureCharts v-if="analysis" :file="file" />
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, type UploadFile } from 'element-plus'
+import { Delete } from '@element-plus/icons-vue'
+import type { EChartsOption } from 'echarts'
+import {
+  api,
+  type AudioAnalyzeResponse,
+  type DeviceItem,
+  type ModelInfoItem,
+  type PredictResponse,
+  type SinglePredictResult,
+  type Top5Item,
+} from '@/api'
+import BirdThumb from '@/components/BirdThumb.vue'
+import AnalysisCharts from '@/components/AnalysisCharts.vue'
+import ModelFeatureCharts from '@/components/ModelFeatureCharts.vue'
+import { useECharts } from '@/utils/useECharts'
+import { isAdmin } from '@/utils/auth'
+import { pendingUpload } from '@/utils/pending'
+import { displayName, subName } from '@/utils/birds'
+import { REVIEW_META, fmtDuration, fmtMs, fmtPct, fmtTimeMark } from '@/utils/format'
+
+const router = useRouter()
+
+/* ------------------------------ 状态 ------------------------------ */
+const file = ref<File | null>(null)
+const previewUrl = ref('')
+
+const models = ref<ModelInfoItem[]>([])
+const modelsLoading = ref(false)
+const selectedModel = ref('')
+const compareAll = ref(false)
+const devices = ref<DeviceItem[]>([])
+const deviceCode = ref('')
+
+const predicting = ref(false)
+const result = ref<PredictResponse | null>(null)
+const activeModel = ref('')
+
+const analyzing = ref(false)
+const analysis = ref<AudioAnalyzeResponse | null>(null)
+
+const loadedModels = computed(() => models.value.filter((m) => m.loaded))
+const selectedInfo = computed(() => models.value.find((m) => m.name === selectedModel.value))
+
+const okResults = computed<SinglePredictResult[]>(() =>
+  (result.value?.results ?? []).filter((r) => !r.error && r.top5?.length),
+)
+const activeResult = computed(
+  () => okResults.value.find((r) => r.model === activeModel.value) ?? okResults.value[0] ?? null,
+)
+const top1 = computed(() => activeResult.value?.top5?.[0] ?? null)
+
+const segRows = computed(() =>
+  (activeResult.value?.windows ?? []).map((w) => ({ ...w, top1: w.top5?.[0] ?? null })),
+)
+
+/* ------------------------------ 名称/样式辅助 ------------------------------ */
+const nm = (t?: Top5Item | null) => (t ? displayName(t.label, t.english_name, t.scientific_name) : '—')
+const sc = (t?: Top5Item | null) => (t ? subName(t.label, t.english_name, t.scientific_name) : '')
+const pctW = (v?: number | null) => `${Math.max(0, Math.min(1, v ?? 0)) * 100}%`
+const segColor = (v?: number | null) => `rgba(47,128,98,${0.18 + Math.max(0, Math.min(1, v ?? 0)) * 0.82})`
+
+function fmtSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / 1024 / 1024).toFixed(2)} MB`
+}
+
+/* ------------------------------ 文件 ------------------------------ */
+function revokePreview() {
+  if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+  previewUrl.value = ''
+}
+
+function setFile(f: File) {
+  revokePreview()
+  file.value = f
+  previewUrl.value = URL.createObjectURL(f)
+  // 换了文件,旧结果与旧分析都已过期
+  result.value = null
+  analysis.value = null
+}
+
+function onFileChange(uf: UploadFile) {
+  if (uf.raw) setFile(uf.raw)
+}
+
+function clearAll() {
+  revokePreview()
+  file.value = null
+  result.value = null
+  analysis.value = null
+}
+
+// 顶栏"上传识别"按钮交接过来的文件
+watch(
+  pendingUpload,
+  (f) => {
+    if (f) {
+      setFile(f)
+      pendingUpload.value = null
+    }
+  },
+  { immediate: true },
+)
+
+/* ------------------------------ 加载模型/设备 ------------------------------ */
+async function loadModels() {
+  modelsLoading.value = true
+  try {
+    const resp = await api.listModels()
+    models.value = resp.models
+    const def = resp.models.find((m) => m.name === resp.default_model && m.loaded)
+    selectedModel.value = def?.name ?? resp.models.find((m) => m.loaded)?.name ?? ''
+  } catch {
+    /* 拦截器已提示 */
+  } finally {
+    modelsLoading.value = false
+  }
+}
+
+async function loadDevices() {
+  if (!isAdmin.value) return
+  try {
+    devices.value = (await api.listDevices()).items
+  } catch {
+    /* 拦截器已提示 */
+  }
+}
+
+onMounted(() => {
+  loadModels()
+  loadDevices()
+})
+onBeforeUnmount(revokePreview)
+
+/* ------------------------------ 识别 ------------------------------ */
+async function runPredict() {
+  if (!file.value || predicting.value) return
+  predicting.value = true
+  try {
+    const res = await api.predict(
+      file.value,
+      selectedModel.value,
+      compareAll.value,
+      isAdmin.value ? deviceCode.value : '',
+    )
+    result.value = res
+    const primary = res.results.find((r) => r.model === res.primary_model && !r.error)
+    activeModel.value = primary?.model ?? res.results.find((r) => !r.error)?.model ?? ''
+    ElMessage.success(res.message || '识别完成')
+  } catch {
+    /* 拦截器已提示 */
+  } finally {
+    predicting.value = false
+  }
+}
+
+function goSpecies(label: string) {
+  router.push(`/species/${encodeURIComponent(label)}`)
+}
+function goRecord(id: number) {
+  router.push({ path: '/history', query: { open: String(id) } })
+}
+
+/* ------------------------------ 特征分析 ------------------------------ */
+const waveEl = ref<HTMLElement>()
+const melEl = ref<HTMLElement>()
+const rmsEl = ref<HTMLElement>()
+const waveChart = useECharts(waveEl)
+const melChart = useECharts(melEl)
+const rmsChart = useECharts(rmsEl)
+const vizOk = reactive({ wave: true, mel: true, rms: true })
+
+type Series = { x: number[]; y: number[] }
+
+const X_KEYS = ['times', 'time', 't', 'x', 'timestamps', 'time_axis']
+const Y_KEYS = ['values', 'value', 'y', 'data', 'amplitude', 'rms', 'samples', 'waveform', 'peaks']
+
+function isNumArr(a: any): a is number[] {
+  return Array.isArray(a) && a.length > 0 && typeof a[0] === 'number'
+}
+
+/** 把后端返回的各种一维曲线结构统一成 {x, y};不认识返回 null */
+function toSeries(raw: any, duration: number): Series | null {
+  if (raw == null) return null
+
+  if (isNumArr(raw)) {
+    const n = raw.length
+    const step = n > 1 ? duration / (n - 1) : 0
+    return { x: raw.map((_, i) => i * step), y: raw }
+  }
+
+  if (Array.isArray(raw) && raw.length > 0) {
+    // [[x,y], ...]
+    // 单通道包一层:[[0.1, 0.2, ...]]  →  展开成 [0.1, 0.2, ...]
+    if (Array.isArray(raw[0]) && typeof raw[0][0] === 'number' && raw[0].length !== 2) {
+      return toSeries(raw[0], duration)
+    }
+    // 多通道 [[...],[...]]:取第一个通道
+    if (Array.isArray(raw) && raw.length > 1 && Array.isArray(raw[0]) && typeof raw[0][0] === 'number') {
+      return toSeries(raw[0], duration)
+    }
+    if (Array.isArray(raw[0]) && raw[0].length === 2 && typeof raw[0][0] === 'number') {
+      return { x: raw.map((p: number[]) => p[0]), y: raw.map((p: number[]) => p[1]) }
+    }
+    // [{time, value}, ...]
+    if (raw[0] && typeof raw[0] === 'object') {
+      const o = raw[0]
+      const yk = Y_KEYS.find((k) => k in o)
+      const xk = X_KEYS.find((k) => k in o)
+      if (yk) {
+        const step = raw.length > 1 ? duration / (raw.length - 1) : 0
+        return {
+          x: raw.map((p: any, i: number) => (xk ? Number(p[xk]) : i * step)),
+          y: raw.map((p: any) => Number(p[yk])),
+        }
+      }
+    }
+    return null
+  }
+
+  if (typeof raw === 'object') {
+    const xs = X_KEYS.map((k) => raw[k]).find(isNumArr)
+    const ys = Y_KEYS.map((k) => raw[k]).find(isNumArr)
+    if (ys) {
+      if (xs && xs.length === ys.length) return { x: xs, y: ys }
+      return toSeries(ys, duration)
+    }
+    for (const k of Y_KEYS) {
+      if (raw[k] && typeof raw[k] === 'object') {
+        const r = toSeries(raw[k], duration)
+        if (r) return r
+      }
+    }
+  }
+  return null
+}
+
+function stride(s: Series, max: number): Series {
+  const n = s.y.length
+  if (n <= max) return s
+  const k = Math.ceil(n / max)
+  const x: number[] = []
+  const y: number[] = []
+  for (let i = 0; i < n; i += k) {
+    x.push(s.x[i])
+    y.push(s.y[i])
+  }
+  return { x, y }
+}
+
+function transpose(m: number[][]): number[][] {
+  const rows = m.length
+  const cols = m[0].length
+  const out: number[][] = Array.from({ length: cols }, () => new Array(rows))
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) out[j][i] = m[i][j]
+  return out
+}
+
+/** 统一成 [freq][time] 的二维矩阵;不认识返回 null(扁平数组按 freq×time 行优先重排) */
+function toMatrix(raw: any, fb: number, tf: number): number[][] | null {
+  if (raw == null) return null
+  if (!Array.isArray(raw) && typeof raw === 'object') {
+    for (const k of ['data', 'values', 'matrix', 'z', 'logmel', 'mel']) {
+      if (raw[k] != null) {
+        const m = toMatrix(raw[k], fb, tf)
+        if (m) return m
+      }
+    }
+    return null
+  }
+  if (!Array.isArray(raw) || raw.length === 0) return null
+  if (Array.isArray(raw[0])) {
+    const rows = raw as number[][]
+    if (fb && rows.length === fb) return rows
+    if (fb && rows[0].length === fb) return transpose(rows)
+    return rows
+  }
+  if (typeof raw[0] === 'number' && fb && tf && raw.length === fb * tf) {
+    return Array.from({ length: fb }, (_, f) => raw.slice(f * tf, (f + 1) * tf))
+  }
+  return null
+}
+
+const AXIS_STYLE = {
+  axisLine: { lineStyle: { color: '#c5d4cb' } },
+  axisLabel: { color: '#55655d' },
+  splitLine: { lineStyle: { color: '#e9efe9' } },
+}
+
+function lineOption(s: Series, name: string, color: string, area: boolean): EChartsOption {
+  return {
+    grid: { left: 52, right: 20, top: 16, bottom: 36 },
+    tooltip: {
+      trigger: 'axis',
+      formatter: (p: any) =>
+        `${Number(p[0].value[0]).toFixed(2)} 秒<br/>${name}: <b>${Number(p[0].value[1]).toPrecision(4)}</b>`,
+    },
+    dataZoom: [{ type: 'inside' }],
+    xAxis: { type: 'value', name: '秒', nameLocation: 'end', min: 'dataMin', max: 'dataMax', ...AXIS_STYLE },
+    yAxis: { type: 'value', scale: true, ...AXIS_STYLE },
+    series: [
+      {
+        type: 'line',
+        showSymbol: false,
+        sampling: 'lttb',
+        data: s.x.map((x, i) => [x, s.y[i]]),
+        lineStyle: { width: 1.2, color },
+        areaStyle: area ? { color, opacity: 0.18 } : undefined,
+      },
+    ],
+  }
+}
+
+function renderAnalysis() {
+  const a = analysis.value
+  if (!a) return
+  const duration = Number(a.info?.duration) || 0
+
+  // 波形
+  const wave = toSeries(a.waveform, duration)
+  vizOk.wave = !!wave
+  if (wave) waveChart.setOption(lineOption(stride(wave, 6000), '振幅', '#2f8062', false))
+  else console.warn('[analyze] 无法解析 waveform', typeOfShape(a.waveform))
+
+  // RMS
+  const rms = toSeries(a.rms, duration)
+  vizOk.rms = !!rms
+  if (rms) rmsChart.setOption(lineOption(stride(rms, 4000), 'RMS', '#d9a441', true))
+  else console.warn('[analyze] 无法解析 rms', typeOfShape(a.rms))
+
+  // Log-Mel
+  const fbLen = Array.isArray(a.logmel_freq_bins) ? a.logmel_freq_bins.length : a.logmel_freq_bins
+  const tfLen = Array.isArray(a.logmel_time_frames) ? a.logmel_time_frames.length : a.logmel_time_frames
+  const m = toMatrix(a.logmel, fbLen, tfLen)
+  vizOk.mel = !!(m && m.length && m[0].length)
+  if (m && vizOk.mel) {
+    const F = m.length
+    const T = m[0].length
+    const tStep = Math.max(1, Math.ceil(T / 240))
+    const fStep = Math.max(1, Math.ceil(F / 128))
+    const tCols = Math.ceil(T / tStep)
+    const fRows = Math.ceil(F / fStep)
+    const data: [number, number, number][] = []
+    let vmin = Infinity
+    let vmax = -Infinity
+    for (let fi = 0; fi < fRows; fi++) {
+      for (let ti = 0; ti < tCols; ti++) {
+        const v = Number(m[fi * fStep][ti * tStep])
+        if (!Number.isFinite(v)) continue
+        data.push([ti, fi, v])
+        if (v < vmin) vmin = v
+        if (v > vmax) vmax = v
+      }
+    }
+    const xLabels = Array.from({ length: tCols }, (_, ti) =>
+      ((ti * tStep) / T * duration).toFixed(1),
+    )
+    melChart.setOption({
+      grid: { left: 56, right: 76, top: 16, bottom: 40 },
+      tooltip: {
+        formatter: (p: any) =>
+          `时间 ${xLabels[p.value[0]]} 秒<br/>Mel 频带 ${p.value[1] * fStep}<br/>能量 <b>${Number(p.value[2]).toFixed(2)}</b>`,
+      },
+      xAxis: {
+        type: 'category',
+        data: xLabels,
+        name: '秒',
+        axisLabel: { color: '#55655d', interval: Math.max(0, Math.floor(tCols / 10) - 1) },
+        axisLine: { lineStyle: { color: '#c5d4cb' } },
+        splitArea: { show: false },
+      },
+      yAxis: {
+        type: 'category',
+        data: Array.from({ length: fRows }, (_, i) => String(i * fStep)),
+        name: 'Mel 频带',
+        axisLabel: { color: '#55655d', interval: Math.max(0, Math.floor(fRows / 6) - 1) },
+        axisLine: { lineStyle: { color: '#c5d4cb' } },
+        splitArea: { show: false },
+      },
+      visualMap: {
+        min: vmin,
+        max: vmax,
+        calculable: true,
+        orient: 'vertical',
+        right: 0,
+        top: 'middle',
+        itemHeight: 140,
+        textStyle: { color: '#55655d' },
+        inRange: { color: ['#0b211a', '#1d5a43', '#5aa98a', '#fbf1d9', '#d9a441'] },
+      },
+      series: [{ type: 'heatmap', data, progressive: 0, emphasis: { disabled: true } }],
+    } as EChartsOption)
+  } else {
+    console.warn('[analyze] 无法解析 logmel', typeOfShape(a.logmel))
+  }
+}
+
+/** 控制台诊断:只输出数据形态,不输出大数组本体 */
+function typeOfShape(v: any): string {
+  if (v == null) return String(v)
+  if (Array.isArray(v)) {
+    return `Array(len=${v.length}) first=${Array.isArray(v[0]) ? `Array(len=${v[0].length})` : typeof v[0]}`
+  }
+  if (typeof v === 'object') {
+    return `Object keys=[${Object.keys(v).join(', ')}]`
+  }
+  return typeof v
+}
+
+async function runAnalyze() {
+  if (!file.value || analyzing.value) return
+  analyzing.value = true
+  try {
+    analysis.value = await api.analyzeAudio(file.value)
+    analyzing.value = false
+    await nextTick()
+    renderAnalysis()
+  } catch {
+    /* 拦截器已提示 */
+  } finally {
+    analyzing.value = false
+  }
+}
+</script>
+
+<style scoped>
+.grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.col-left,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.col-left {
+  position: sticky;
+  top: 0;
+}
+
+/* ---------- 上传 ---------- */
+.up-icon {
+  font-size: 44px;
+  color: var(--mb-green-400);
+  margin-bottom: 4px;
+}
+.up-tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--mb-text-3);
+}
+:deep(.el-upload-dragger) {
+  border-radius: 12px;
+  border-color: var(--mb-green-100);
+  background: var(--mb-green-50);
+  padding: 26px 10px;
+}
+:deep(.el-upload-dragger:hover) {
+  border-color: var(--mb-primary);
+}
+.file-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--mb-green-50);
+}
+.file-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--mb-green-800);
+}
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.file-box audio {
+  width: 100%;
+  height: 36px;
+}
+
+/* ---------- 设置 ---------- */
+.settings :deep(.el-form-item) {
+  margin-bottom: 14px;
+}
+.opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.model-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--mb-text-3);
+}
+.switch-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mb-text-2);
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+.actions .el-button--primary {
+  flex: 1;
+  background: linear-gradient(135deg, var(--mb-green-600), var(--mb-primary));
+  border: 0;
+}
+
+/* ---------- 状态 ---------- */
+.state-card {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  text-align: center;
+  color: var(--mb-text-3);
+}
+.state-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+}
+.gap {
+  border-radius: 10px;
+}
+
+/* ---------- 主结果 ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background:
+    radial-gradient(500px 200px at 100% 0%, rgba(217, 164, 65, 0.16), transparent 60%),
+    linear-gradient(135deg, #fff, var(--mb-green-50));
+}
+.hero-main {
+  flex: 1;
+  min-width: 0;
+}
+.hero-tag {
+  font-size: 12px;
+  color: var(--mb-green-600);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.hero-name {
+  margin: 4px 0 2px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.hero-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.hero-conf {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--mb-border);
+}
+.hero-conf b {
+  font-size: 30px;
+  color: var(--mb-primary);
+  font-variant-numeric: tabular-nums;
+}
+.hero-conf span {
+  font-size: 12px;
+  color: var(--mb-text-3);
+}
+
+/* ---------- 元信息 ---------- */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 18px;
+}
+.meta-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.meta-grid .wide {
+  grid-column: span 2;
+}
+.meta-grid label {
+  font-size: 12px;
+  color: var(--mb-text-3);
+}
+.meta-grid span {
+  font-size: 14px;
+  color: var(--mb-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.small-meta {
+  margin-bottom: 10px;
+}
+.meta-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--mb-border);
+  font-size: 13px;
+}
+
+/* ---------- Top5 ---------- */
+.top5 {
+  display: grid;
+  gap: 12px;
+}
+.top5-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 12px;
+}
+.rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mb-text-2);
+  background: var(--mb-green-50);
+}
+.rank.first {
+  color: #fff;
+  background: linear-gradient(135deg, #c98c25, var(--mb-amber));
+}
+.top5-name .link {
+  cursor: pointer;
+}
+.top5-name .link:hover {
+  color: var(--mb-primary);
+  text-decoration: underline;
+}
+.small {
+  font-size: 12px;
+}
+.err-text {
+  color: var(--mb-clay);
+  font-size: 13px;
+}
+.ml {
+  margin-left: 6px;
+}
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ---------- 分段 ---------- */
+.timeline {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.tl-seg {
+  flex-basis: 0;
+  min-width: 3px;
+  cursor: default;
+}
+.expand-box {
+  padding: 6px 20px 10px 64px;
+  display: grid;
+  gap: 4px;
+}
+.exp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.exp-conf {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--mb-text-2);
+}
+
+/* ---------- 特征图 ---------- */
+.viz-block {
+  margin-top: 14px;
+}
+.viz-block h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--mb-green-800);
+}
+.viz {
+  width: 100%;
+  height: 200px;
+}
+.viz.tall {
+  height: 280px;
+}
+.viz.short {
+  height: 170px;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .col-left {
+    position: static;
+  }
+  .top5-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .top5-row .conf-bar {
+    grid-column: 2;
+  }
+}
+</style>

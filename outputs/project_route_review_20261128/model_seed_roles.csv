@@ -1,0 +1,10 @@
+﻿group,models,seeds,purpose,representative
+V1,ResNet18,42,单次早期基线,否
+V2,AudioMamba old,42,单次早期基线,否
+V2,AudioMamba fixed,42,单次早期修正基线/V5初始化,否
+V5 A,A42/A43/A44,42/43/44,HeadCrop FA2 三种子对照,A42 为对照代表
+V5 B,B42/B43/B44,42/43/44,RandomCrop FA2 三种子复现,B42 预注册代表
+V5 拓扑,M0/M1/M2/shuffle,42,SpecAug 单 seed 拓扑消融,否
+V3,A/B/C,42/43/44,三前端 × 三种子正式消融,C 为候选
+V4,D0-D3,42,单 seed η 诊断,否
+V6,Perch/Fusion,42/43/44,同一头/融合三种子复现,s42 代表

@@ -1,0 +1,152 @@
+--- model_service.py (备份)
++++ model_service.py (阶段2)
+@@ -57,4 +57,11 @@
+         self._use_topology: bool = False
+         self._topology_cache = None  # 延迟初始化
++        # ---- 2026-11-25 阶段2：适配器与注册元数据 ----
++        self._adapter: Any = None
++        self.family: str = str(cfg.get("family") or "")
++        self.n_params: int = int(cfg.get("n_params") or 0)
++        self.size_mb: float = float(cfg.get("size_mb") or 0.0)
++        self.lazy: bool = bool(cfg.get("lazy", False))
++        self.weights_loaded: bool = False
+ 
+     def _get_topology_cache(self):
+@@ -122,4 +129,9 @@
+         build_kind = self.cfg.get("build", "bird_sound_classifier")
+ 
++        # ---- 阶段2：Perch / Fusion 采用懒加载适配器（启动时不加载权重）----
++        if build_kind in ("perch_mlp", "perch_fusion"):
++            self._init_lazy_adapter(build_kind, metadata_path, yaml_path)
++            return
++
+         if build_kind == "bird_sound_classifier":
+             backbone_cfg["num_classes"] = num_classes
+@@ -231,4 +243,67 @@
+         self.device = str(device)
+         self.checkpoint_path = str(ckpt_path)
++        # ---- 阶段2：Mamba 系统一包装（仅格式归一，计算逻辑不变）----
++        if build_kind in ("v5_m0", "v5_fa2"):
++            from backend.services.adapters import MambaAdapter
++
++            self._adapter = MambaAdapter(
++                self.name, self.display_name, self.model, self.device,
++                self.idx_to_label, self.sample_rate,
++                n_params=self.n_params, size_mb=self.size_mb,
++                window_s=_model_cfg.WINDOW_SECONDS, hop_s=_model_cfg.HOP_SECONDS,
++            )
++            self.weights_loaded = True
++
++    # ---------------- 阶段2：懒加载适配器初始化 ----------------
++    def _init_lazy_adapter(self, build_kind: str, metadata_path: Path, yaml_path: Path) -> None:
++        import json
++
++        from backend.services.adapters import FusionAdapter, PerchMLPAdapter
++
++        label_map = _WEB_APP_ROOT.parent / "outputs" / "v6_perch_fusion" / "features" / "label_map.json"
++        if label_map.is_file():
++            codes = json.loads(label_map.read_text(encoding="utf-8"))
++            self.idx_to_label = {i: c for i, c in enumerate(codes)}
++            self.num_classes = len(codes)
++        else:
++            import yaml as _yaml
++
++            from mambabird.data.preprocessing.label_parser import build_label_mapping
++
++            with yaml_path.open("r", encoding="utf-8") as f:
++                _cfg = _yaml.safe_load(f)
++            l2i, self.idx_to_label = build_label_mapping(
++                metadata_csv=metadata_path, label_column=_cfg["data"]["label_column"])
++            self.num_classes = len(l2i)
++
++        self.sample_rate = 32000
++        extra = self.cfg.get("extra") or {}
++        onnx_path = extra.get("onnx_path")
++        if not onnx_path:
++            raise KeyError(f"模型 {self.name} 缺少 extra.onnx_path")
++
++        if build_kind == "perch_mlp":
++            self._adapter = PerchMLPAdapter(
++                self.name, self.display_name, self.cfg["checkpoint"], onnx_path,
++                self.idx_to_label, self.sample_rate,
++                n_params=self.n_params, size_mb=self.size_mb,
++                window_s=_model_cfg.WINDOW_SECONDS, hop_s=_model_cfg.HOP_SECONDS,
++            )
++        else:
++            if not extra.get("mamba_checkpoint"):
++                raise KeyError(f"模型 {self.name} 缺少 extra.mamba_checkpoint（Fusion 的 A42 分支）")
++            self._adapter = FusionAdapter(
++                self.name, self.display_name, self.cfg["checkpoint"], onnx_path,
++                extra["mamba_checkpoint"], yaml_path, self.idx_to_label,
++                expected_mamba_sha256=extra.get("mamba_checkpoint_sha256"),
++                sample_rate=self.sample_rate,
++                n_params=self.n_params, size_mb=self.size_mb,
++                window_s=_model_cfg.WINDOW_SECONDS, hop_s=_model_cfg.HOP_SECONDS,
++            )
++
++        self.loaded = True        # 注册项可用（权重在首次推理时加载）
++        self.weights_loaded = False
++        self.device = "lazy"
++        self.checkpoint_path = str(self.cfg["checkpoint"])
+ 
+     @staticmethod
+@@ -245,4 +320,8 @@
+     # ---------------- 推理 ----------------
+     def predict(self, audio_path: Path) -> dict[str, Any]:
++        # ---- 阶段2：有适配器时统一走适配器（懒加载模型在此触发首次加载）----
++        if self._adapter is not None:
++            return self._adapter.predict(audio_path)
++
+         if not self.loaded or self.model is None:
+             raise RuntimeError(f"模型 {self.name} 尚未加载")
+@@ -356,4 +435,5 @@
+             "name": self.name,
+             "display_name": self.display_name,
++            "display_name_cn": self.cfg.get("display_name_cn", self.display_name),
+             "loaded": self.loaded,
+             "load_error": self.load_error,
+@@ -361,4 +441,13 @@
+             "num_classes": self.num_classes,
+             "checkpoint_path": self.checkpoint_path,
++            # ---- 阶段2 新增（向后兼容）----
++            "family": self.family,
++            "n_params": self.n_params,
++            "size_mb": self.size_mb,
++            "lazy": self.lazy,
++            "weights_loaded": self.weights_loaded,
++            "has_test_result": bool(self.cfg.get("has_test_result", False)),
++            "eval_protocol": self.cfg.get("eval_protocol", ""),
++            "system_protocol": self.cfg.get("system_protocol", ""),
+         }
+ 
+@@ -387,26 +476,8 @@
+ 
+     def predict_compare(self, audio_path: Path, model_names: list[str]) -> list[dict[str, Any]]:
+-        results = []
+-        for name in model_names:
+-            m = self.models.get(name)
+-            if m is None or not m.loaded:
+-                results.append({
+-                    "model": name,
+-                    "display_name": m.display_name if m else name,
+-                    "error": (m.load_error if m else "未知模型") or "模型未加载",
+-                })
+-                continue
+-            try:
+-                _t0 = _perf_counter()
+-                _r = m.predict(audio_path)
+-                _r["inference_ms"] = round((_perf_counter() - _t0) * 1000, 1)
+-                results.append(_r)
+-            except Exception as e:  # noqa: BLE001
+-                results.append({
+-                    "model": name,
+-                    "display_name": m.display_name,
+-                    "error": f"{type(e).__name__}: {e}",
+-                })
+-        return results
++        # ---- 阶段2：统一调度器（单模型失败隔离，返回结构向后兼容）----
++        from backend.services.adapters.orchestrator import compare_models
++
++        return compare_models(self.models, audio_path, model_names)
+ 
+     def get_model_info(self) -> dict[str, Any]:

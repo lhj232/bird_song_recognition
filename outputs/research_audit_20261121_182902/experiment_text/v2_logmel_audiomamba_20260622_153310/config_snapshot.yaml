@@ -1,0 +1,53 @@
+experiment:
+  name: v2_logmel_audiomamba
+  description: V2：LogMel前端 + AudioMamba骨干网络的鸟声分类实验
+  output_root: experiments
+  random_seed: 42
+data:
+  raw_data_dir: data_raw/birdclef2024
+  metadata_csv: data_raw/birdclef2024/train_metadata.csv
+  audio_subdir: train_audio
+  filename_column: filename
+  label_column: primary_label
+  sample_rate: 32000
+  clip_duration: 5.0
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    random_seed: 42
+  dataloader:
+    batch_size: 8
+    num_workers: 0
+    shuffle_train: true
+    pin_memory: true
+frontend:
+  type: logmel
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 320
+  win_length: 1024
+  fmin: 0
+  fmax: 16000
+backbone:
+  type: audiomamba
+  d_model: 128
+  n_layers: 4
+  d_state: 16
+  d_conv: 4
+  expand_factor: 2
+  in_channels: 1
+  num_classes: -1
+train:
+  epochs: 30
+  device: cuda
+  optimizer:
+    type: adamw
+    learning_rate: 0.0003
+    weight_decay: 0.0001
+  scheduler:
+    type: cosine_annealing
+  mixed_precision: false
+  gradient_clip_norm: 5.0
+  checkpoint_save_interval_epochs: 5
+  log_interval_steps: 10

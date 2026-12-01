@@ -1,0 +1,210 @@
+{
+  "T1_auth": {
+    "admin_login": 200,
+    "user_register": 409,
+    "user_login": 200,
+    "admin_role": "admin",
+    "user_role": "user"
+  },
+  "T2_models": {
+    "status": 200,
+    "n": 5,
+    "default": "v6_fa2_randomcrop",
+    "ids": [
+      "v5_fa2_lnrf",
+      "v5_m0_specaug",
+      "v6_fa2_randomcrop",
+      "perch_mlp_s42",
+      "perch_fusion_s42"
+    ],
+    "loaded": true
+  },
+  "T3_mp3_single": {
+    "status": 200,
+    "windows": 7,
+    "top1": "labcro1",
+    "saved": true,
+    "ms": 65.0,
+    "wall_ms": 121.6
+  },
+  "T4_formats": {
+    "sample_20s.flac": {
+      "status": 200,
+      "windows": 7,
+      "format": "flac"
+    },
+    "sample_20s.mp3": {
+      "status": 200,
+      "windows": 7,
+      "format": "mp3"
+    },
+    "ogg": {
+      "status": 200,
+      "windows": 95,
+      "format": "ogg",
+      "sample_rate": 32000
+    }
+  },
+  "T5_preprocess": {
+    "duration": 60.0,
+    "src_sr": 48000,
+    "windows": 23,
+    "expect_windows": 23,
+    "expect_sr": 48000
+  },
+  "T6_five_models": {
+    "v5_m0_specaug": {
+      "status": 200,
+      "windows": 7,
+      "top1": "eurcoo",
+      "probs_len": 182,
+      "device": "cuda",
+      "ms": 17.1,
+      "wall_ms": 58.1
+    },
+    "v5_fa2_lnrf": {
+      "status": 200,
+      "windows": 7,
+      "top1": "grnwar1",
+      "probs_len": 182,
+      "device": "cuda",
+      "ms": 18.2,
+      "wall_ms": 62.7
+    },
+    "v6_fa2_randomcrop": {
+      "status": 200,
+      "windows": 7,
+      "top1": "labcro1",
+      "probs_len": 182,
+      "device": "cuda",
+      "ms": 18.5,
+      "wall_ms": 78.9
+    },
+    "perch_mlp_s42": {
+      "status": 200,
+      "windows": 7,
+      "top1": "crseag1",
+      "probs_len": 182,
+      "device": "mix(onnx:cpu, head:cuda)",
+      "ms": 276.9,
+      "wall_ms": 325.1
+    },
+    "perch_fusion_s42": {
+      "status": 200,
+      "windows": 7,
+      "top1": "crseag1",
+      "probs_len": 182,
+      "device": "mix(onnx:cpu, mamba+head:cuda)",
+      "ms": 273.8,
+      "wall_ms": 333.3
+    }
+  },
+  "T7_compare": {
+    "2": {
+      "status": 200,
+      "n": 2,
+      "saved": false,
+      "windows_ok": true,
+      "same_times": true
+    },
+    "3": {
+      "status": 200,
+      "n": 3,
+      "saved": false,
+      "windows_ok": true,
+      "same_times": true
+    },
+    "5": {
+      "status": 200,
+      "n": 5,
+      "saved": false,
+      "windows_ok": true,
+      "same_times": true
+    }
+  },
+  "T8_protocol_vs_frozen": {
+    "v5_m0_specaug": {
+      "n_windows": 23,
+      "aggregate_max_abs_diff": 1.1e-05,
+      "per_window_top1_agree": "23/23",
+      "starts_match": true
+    },
+    "v5_fa2_lnrf": {
+      "n_windows": 23,
+      "aggregate_max_abs_diff": 6e-06,
+      "per_window_top1_agree": "23/23",
+      "starts_match": true
+    },
+    "v6_fa2_randomcrop": {
+      "n_windows": 23,
+      "aggregate_max_abs_diff": 1.9e-05,
+      "per_window_top1_agree": "23/23",
+      "starts_match": true
+    },
+    "perch_mlp_s42": {
+      "n_windows": 23,
+      "aggregate_max_abs_diff": 6e-06,
+      "per_window_top1_agree": "23/23",
+      "starts_match": true
+    },
+    "perch_fusion_s42": {
+      "n_windows": 23,
+      "aggregate_max_abs_diff": 2.2e-05,
+      "per_window_top1_agree": "23/23",
+      "starts_match": true
+    }
+  },
+  "T9_fusion_branch": {
+    "branch": {
+      "mamba": "A42",
+      "mamba_sha256": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee"
+    },
+    "expected_a42_sha": "aabcbd0bde930e6654d5af0972220e0bfbbfb936977b3d6234e470389638b9ee"
+  },
+  "T10_long_audio": {
+    "status": 200,
+    "windows": 71,
+    "expect": 71,
+    "wall_ms": 541.9,
+    "top1": "sbeowl1"
+  },
+  "T11_determinism": {
+    "max_abs_diff": 0.0,
+    "same_top1": true
+  },
+  "T12_history": {
+    "user": {
+      "status": 200,
+      "total": 53
+    },
+    "admin": {
+      "status": 200,
+      "total": 113
+    },
+    "admin_gte_user": true
+  },
+  "T13_errors": {
+    "non_audio": {
+      "status": 400,
+      "detail": "不支持的音频格式 .txt,支持:flac, mp3, oga, ogg, wav"
+    },
+    "unknown_model": {
+      "status": 400,
+      "detail": "未知模型:not_a_model"
+    },
+    "unknown_in_compare": {
+      "status": 400,
+      "detail": "未知模型:not_a_model"
+    }
+  },
+  "T14_prob_properties": {
+    "sum": 0.99998,
+    "max": 0.2376,
+    "n": 182,
+    "note": "softmax 排序分数，未校准"
+  },
+  "env": {
+    "backend": "http://127.0.0.1:8010",
+    "audio_dir": "D:\\Projects\\MambaBird\\outputs\\final_research\\test_audio"
+  }
+}

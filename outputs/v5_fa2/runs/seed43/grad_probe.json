@@ -1,0 +1,57 @@
+{
+  "loss": "Focal(alpha=0.25,gamma=2)",
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "steps": [
+    {
+      "step": 0,
+      "loss": 1.3711910247802734,
+      "grad_norm": {
+        "lnrf.out.weight": 0.0024320173542946577,
+        "lnrf.out.bias": 0.0005149198113940656,
+        "lnrf.beta": 0.0,
+        "lnrf.local.weight": 0.0,
+        "lnrf.local.bias": 0.0
+      },
+      "delta_norm": {
+        "lnrf.out.weight": 0.0014141463907435536,
+        "lnrf.out.bias": 0.0004999901866540313,
+        "lnrf.beta": 5.960464477539063e-08,
+        "lnrf.local.weight": 1.1989217796326557e-07,
+        "lnrf.local.bias": 5.638156252985027e-08
+      },
+      "wd_only_pred": {
+        "lnrf.out.weight": 0.0,
+        "lnrf.out.bias": 0.0,
+        "lnrf.beta": 5.0000000000000004e-08,
+        "lnrf.local.weight": 7.492119669914246e-08,
+        "lnrf.local.bias": 3.229293823242188e-08
+      }
+    },
+    {
+      "step": 1,
+      "loss": 1.2777539491653442,
+      "grad_norm": {
+        "lnrf.out.weight": 0.002859934698790312,
+        "lnrf.out.bias": 0.00042013433994725347,
+        "lnrf.beta": 2.4366388515772996e-06,
+        "lnrf.local.weight": 3.748499921130133e-06,
+        "lnrf.local.bias": 5.401120120041014e-07
+      },
+      "delta_norm": {
+        "lnrf.out.weight": 0.0012466233456507325,
+        "lnrf.out.bias": 2.424506237730384e-05,
+        "lnrf.beta": 0.00036984682083129883,
+        "lnrf.local.weight": 0.002173763234168291,
+        "lnrf.local.bias": 0.0009061511373147368
+      },
+      "wd_only_pred": {
+        "lnrf.out.weight": 7.070731953717769e-11,
+        "lnrf.out.bias": 2.4999509332701566e-11,
+        "lnrf.beta": 4.9999997019767764e-08,
+        "lnrf.local.weight": 7.492119073867798e-08,
+        "lnrf.local.bias": 3.229293525218964e-08
+      }
+    }
+  ]
+}

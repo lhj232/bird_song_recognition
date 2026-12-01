@@ -1,0 +1,74 @@
+{
+  "mamba": {
+    "python": "3.10.20",
+    "executable": "D:\\python_soft\\miniconda\\envs\\mamba\\python.exe",
+    "onnxruntime": "MISSING (ModuleNotFoundError)",
+    "numpy": "1.26.4",
+    "google.protobuf": "7.35.1",
+    "torch": "2.1.1+cu118",
+    "torchaudio": "2.1.1+cu118",
+    "mamba_ssm": "1.1.3",
+    "fastapi": "0.111.0",
+    "uvicorn": "0.30.1",
+    "sqlalchemy": "2.0.51",
+    "pydantic": "2.7.4",
+    "soundfile": "0.12.1",
+    "librosa": "0.10.2.post1",
+    "scipy": "1.15.3",
+    "cuda_available": true,
+    "torch_cuda": "11.8"
+  },
+  "perch_env": {
+    "python": "3.10.20",
+    "executable": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\Scripts\\python.exe",
+    "onnxruntime": "1.23.2",
+    "numpy": "1.26.4",
+    "google.protobuf": "7.35.1",
+    "torch": "2.1.1+cu118",
+    "torchaudio": "2.1.1+cu118",
+    "mamba_ssm": "1.1.3",
+    "fastapi": "0.111.0",
+    "uvicorn": "0.30.1",
+    "sqlalchemy": "2.0.51",
+    "pydantic": "2.7.4",
+    "soundfile": "0.12.1",
+    "librosa": "0.10.2.post1",
+    "scipy": "1.15.3",
+    "cuda_available": true,
+    "torch_cuda": "11.8"
+  },
+  "mamba_ort_meta": {
+    "error": "PackageNotFoundError: No package metadata was found for onnxruntime"
+  },
+  "perch_ort_meta": {
+    "name": "onnxruntime",
+    "version": "1.23.2",
+    "location": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\env\\lib\\site-packages\\onnxruntime-1.23.2.dist-info",
+    "requires": [
+      "coloredlogs",
+      "flatbuffers",
+      "numpy>=1.21.6",
+      "packaging",
+      "protobuf",
+      "sympy"
+    ]
+  },
+  "mamba_protobuf_meta": {
+    "name": "protobuf",
+    "version": "7.35.1",
+    "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\protobuf-7.35.1.dist-info",
+    "requires": []
+  },
+  "perch_protobuf_meta": {
+    "name": "protobuf",
+    "version": "7.35.1",
+    "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\protobuf-7.35.1.dist-info",
+    "requires": []
+  },
+  "mamba_numpy_meta": {
+    "name": "numpy",
+    "version": "1.26.4",
+    "location": "D:\\python_soft\\miniconda\\envs\\mamba\\lib\\site-packages\\numpy-1.26.4.dist-info",
+    "requires": []
+  }
+}

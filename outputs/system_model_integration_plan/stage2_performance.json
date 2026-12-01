@@ -1,0 +1,42 @@
+{
+  "cold_load_all_s": 3.6,
+  "perch_mlp_s42_lazy_load_s": 0.37,
+  "perch_fusion_s42_lazy_load_s": 0.03,
+  "v5_m0_specaug": {
+    "first_ms": 227.2,
+    "warm_ms": 3.6,
+    "num_windows": 1,
+    "top1": "litspi1",
+    "device": "cuda"
+  },
+  "v5_fa2_lnrf": {
+    "first_ms": 76.1,
+    "warm_ms": 3.0,
+    "num_windows": 1,
+    "top1": "litspi1",
+    "device": "cuda"
+  },
+  "v6_fa2_randomcrop": {
+    "first_ms": 3.1,
+    "warm_ms": 4.1,
+    "num_windows": 1,
+    "top1": "vefnut1",
+    "device": "cuda"
+  },
+  "perch_mlp_s42": {
+    "first_ms": 43.6,
+    "warm_ms": 37.3,
+    "num_windows": 1,
+    "top1": "brfowl1",
+    "device": "mix(onnx:cpu, head:cuda)"
+  },
+  "perch_fusion_s42": {
+    "first_ms": 41.8,
+    "warm_ms": 37.5,
+    "num_windows": 1,
+    "top1": "sbeowl1",
+    "device": "mix(onnx:cpu, mamba+head:cuda)"
+  },
+  "gpu_peak_mb": 153.1,
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

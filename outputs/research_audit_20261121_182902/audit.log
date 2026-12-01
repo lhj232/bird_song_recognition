@@ -1,0 +1,56 @@
+﻿MambaBird 只读审计 v1.0.0
+项目根: D:\Projects\MambaBird
+报告目录(新建): D:\Projects\MambaBird\outputs\research_audit_20261121_182902
+
+=== [C01] 运行环境 / GPU / mamba_ssm ===
+[C01] 状态=PASS (5.8s) :: 环境与声明一致
+
+=== [C02] 项目目录与关键文件 ===
+[C02] 状态=PASS (0.0s) :: 关键文件齐全
+
+=== [C03] 受保护产物清单与哈希 ===
+[C03] 状态=INFO (5.7s) :: 已生成清单（224 个文件）protected_artifacts_manifest.csv
+
+=== [C04] 源码与实验文本快照（复制到报告目录） ===
+[C04] 状态=INFO (0.2s) :: 源码 97 个、实验文本 15 个已快照
+
+=== [C05] AudioMamba 静态结构（input_proj） ===
+[C05] 状态=PASS (0.0s) :: 未发现 forward 内惰性创建 input_proj
+
+=== [C06] AudioMamba 动态检查：Shape / 优化器 / 梯度 / 显存 ===
+[C06] 状态=PASS (0.5s) :: 所有参数均在优化器内（本构造方式下）
+
+=== [C07] Checkpoint 结构、优化器内容、V2→V4 加载仿真 ===
+[C07] 状态=FAIL (0.2s) :: P1:WARN; P2:FAIL
+
+=== [C08] 数据集与类别分布 ===
+[C08] 状态=PASS (2.1s) :: 24459 行, 182 类, 重建划分 19567/2445/2447, 缺失音频 0
+
+=== [C09] 拓扑缓存完整性与 filename 映射 ===
+[C09] 状态=WARN (0.2s) :: N=24459, 映射结构完整=True, 与CSV一致=False, 全零行=11, NaN/Inf=0/0, 有效秩≈2.8
+
+=== [C10] 拓扑/裁剪/映射 静态代码检查 ===
+[C10] 状态=WARN (1.2s) :: P6:WARN; P5:PASS
+
+=== [C11] 拓扑特征类别信息诊断（kNN / 噪声代理） ===
+[C11] 状态=UNKNOWN (4.6s) :: kNN 门槛通过且代理 R² 未超阈值；但“同录音不同裁剪相似度”部分尚未测，无法宣告通过 D0
+
+=== [C12] LogMel 统计（P8 前置） ===
+[C12] 状态=WARN (2.3s) :: 频带间均值极差≈全局标准差的 3.35 倍，输入未标准化且量级较大，值得做对照实验（尚未实验）
+
+=== [C13] 配置与训练代码关键参数 ===
+[C13] 状态=INFO (0.1s) :: 解析 28 个配置；训练代码关键语句已列出
+
+==============================================================================
+P1–P8 综合状态
+  P1  WARN     input_proj 惰性初始化 / 是否在优化器内
+  P2  FAIL     V2→V4 权重加载的 missing / unexpected 键
+  P3  WARN     全部参数是否受优化器管理（梯度 / 参数变化）
+  P4  WARN     拓扑缓存编码器随机初始化一致性 / 同一特征空间
+  P5  FAIL     拓扑缓存 ↔ 音频 filename 映射
+  P6  WARN     拓扑缓存音频片段 ↔ 训练裁剪方式一致性
+  P7  UNKNOWN  拓扑特征是否携带鸟种类别信息（而非录音质量/噪声）
+  P8  WARN     LogMel 是否需要逐频带标准化
+==============================================================================
+报告目录: D:\Projects\MambaBird\outputs\research_audit_20261121_182902
+请把该目录整体压缩后回传，其中 report.md / report.json / audit.log / v2_to_v4_load_simulation.txt / checkpoint_keys / source_snapshot / experiment_text 最关键。

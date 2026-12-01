@@ -1,0 +1,177 @@
+# ============================================================
+# MambaBird .gitignore
+# 原则：源码、配置、文档、报告保留；数据、实验产物、模型权重、
+#       缓存、上传文件、生成文档和压缩包不进入普通 Git 仓库。
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. 原始数据与预处理数据
+# ------------------------------------------------------------
+data_raw/
+data_processed/
+topology_cache/
+topology_feature_visualization/
+debug_output/
+
+# ------------------------------------------------------------
+# 2. 训练实验与冻结产物（体积大）
+# ------------------------------------------------------------
+/experiments/
+/experiments_v5/
+outputs/*
+
+# ------------------------------------------------------------
+# 3. outputs 中只保留少量最终交付文档
+#    （其余 checkpoint、预测数组、日志、截图、音频全部忽略）
+# ------------------------------------------------------------
+!outputs/README.md
+
+!outputs/final_project_report_20261128/
+outputs/final_project_report_20261128/*
+!outputs/final_project_report_20261128/MambaBird_结题报告_V2.0.docx
+!outputs/final_project_report_20261128/MambaBird_结题报告_V2.0.pdf
+!outputs/final_project_report_20261128/结项材料目录.md
+!outputs/final_project_report_20261128/结题报告V2.0修改记录.md
+
+!outputs/final_research/
+outputs/final_research/*
+!outputs/final_research/final_experiment_report.md
+!outputs/final_research/final_external_validation.md
+!outputs/final_research/system_acceptance_report.md
+!outputs/final_research/final_model_comparison.csv
+!outputs/final_research/V1.0_feature_scope.md
+
+!outputs/final_research/user_manual_v2.0/
+outputs/final_research/user_manual_v2.0/*
+!outputs/final_research/user_manual_v2.0/MambaBird_V1.0_用户手册_V4.docx
+!outputs/final_research/user_manual_v2.0/MambaBird_V1.0_用户手册_V4.pdf
+!outputs/final_research/user_manual_v2.0/README.md
+
+# ------------------------------------------------------------
+# 4. Web 前端依赖、构建产物
+# ------------------------------------------------------------
+web_app/frontend/node_modules/
+web_app/frontend/dist/
+web_app/frontend/.vite/
+web_app/frontend/*.log
+
+# ------------------------------------------------------------
+# 5. Web 后端运行数据与上传文件
+# ------------------------------------------------------------
+web_app/data/uploads/
+web_app/data/*.db
+web_app/data/*.sqlite
+web_app/data/*.sqlite3
+web_app/data/*.xlsx
+web_app/data/*.xls
+
+# ------------------------------------------------------------
+# 6. 软著/生成型文档与源码导出（可重新生成）
+# ------------------------------------------------------------
+web_app/source_dump.txt
+web_app/源代码文档*.docx
+web_app/源代码文档*.pdf
+web_app/model_config.py.bak_stage*
+web_app/backend/*.bak*
+web_app/backend/**/*.bak*
+web_app/frontend/scripts/*.log
+
+# ------------------------------------------------------------
+# 7. Python 缓存、测试缓存、构建产物
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+*.pyd
+*.dll
+*.dylib
+
+# ------------------------------------------------------------
+# 8. 虚拟环境 / 依赖目录
+# ------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.conda/
+miniconda3/
+anaconda3/
+
+# ------------------------------------------------------------
+# 9. IDE / 编辑器 / 操作系统
+# ------------------------------------------------------------
+.vscode/
+.idea/
+.history/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------------
+# 10. Notebook / 临时文件
+# ------------------------------------------------------------
+.ipynb_checkpoints/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.log
+
+# ------------------------------------------------------------
+# 11. 密钥与环境变量（不要提交）
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# ------------------------------------------------------------
+# 12. 压缩包（结项材料请单独归档）
+# ------------------------------------------------------------
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# ------------------------------------------------------------
+# 13. 大体积模型/音频（如未在 data_raw 下）
+# ------------------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.tflite
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# 说明：
+# - outputs/ 的最终报告和用户手册通过上面的 ! 规则保留；
+# - 其余 outputs 内容（checkpoint、预测、截图、音频、日志）默认不提交；
+# - 软件著作权证书、申请材料等请单独归档，不要依赖 Git 保存。

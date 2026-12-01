@@ -1,0 +1,38 @@
+{
+  "short": [
+    {
+      "file": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio\\rorpar\\XC688958.ogg",
+      "species_dir": "rorpar",
+      "duration": 8.7,
+      "top1": "rorpar",
+      "conf": 0.9954,
+      "demo_name": "demo1_rorpar.ogg"
+    },
+    {
+      "file": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio\\comsan\\XC607031.ogg",
+      "species_dir": "comsan",
+      "duration": 6.5,
+      "top1": "comsan",
+      "conf": 0.9928,
+      "demo_name": "demo2_comsan.ogg"
+    },
+    {
+      "file": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio\\woosan\\XC705355.ogg",
+      "species_dir": "woosan",
+      "duration": 6.6,
+      "top1": "woosan",
+      "conf": 0.9694,
+      "demo_name": "demo3_woosan.ogg"
+    }
+  ],
+  "long": [
+    {
+      "file": "D:\\Projects\\MambaBird\\data_raw\\birdclef2024\\train_audio\\houspa\\XC324840.ogg",
+      "species_dir": "houspa",
+      "duration": 46.4,
+      "top1": "houspa",
+      "conf": 0.9398,
+      "demo_name": "demo_long_houspa.ogg"
+    }
+  ]
+}

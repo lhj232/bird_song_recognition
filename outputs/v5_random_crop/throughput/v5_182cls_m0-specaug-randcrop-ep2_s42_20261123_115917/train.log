@@ -1,0 +1,39 @@
+[优化器自检] AdamW 覆盖 50/50 个参数张量；缺失 0；param_groups=[50]
+参数量: {'total': 507190, 'trainable': 507190, 'group:backbone': 507190}
+[梯度自检] 首个 batch 反向后无梯度的参数: 无
+    backbone.input_proj.weight: grad_norm=7.836e-01
+    backbone.mamba_layers.0.in_proj.weight: grad_norm=2.909e-01
+    backbone.classifier_head.weight: grad_norm=6.144e-01
+  [E0] step 50/611 loss=0.7809
+  [E0] step 100/611 loss=0.7886
+  [E0] step 150/611 loss=0.6133
+  [E0] step 200/611 loss=0.7199
+  [E0] step 250/611 loss=0.5989
+  [E0] step 300/611 loss=0.6420
+  [E0] step 350/611 loss=0.4936
+  [E0] step 400/611 loss=0.5458
+  [E0] step 450/611 loss=0.5164
+  [E0] step 500/611 loss=0.5318
+  [E0] step 550/611 loss=0.6234
+  [E0] step 600/611 loss=0.6262
+[参数更新自检] 关键参数 训练前 -> 第1个epoch后 L2（是否变化）:
+    backbone.input_proj.weight: 9.36344 -> 9.48087  changed=True
+    backbone.mamba_layers.0.in_proj.weight: 21.52201 -> 21.88401  changed=True
+    backbone.classifier_head.weight: 7.76997 -> 9.18579  changed=True
+[参数更新自检] 第1个epoch后完全未变化的可训练参数: 无
+[Epoch 0] train_loss=0.6190 val_loss=0.5611 val_acc=0.4360 val_f1=0.2121 82s *best*
+  [E1] step 50/611 loss=0.3965
+  [E1] step 100/611 loss=0.5114
+  [E1] step 150/611 loss=0.3703
+  [E1] step 200/611 loss=0.3765
+  [E1] step 250/611 loss=0.5347
+  [E1] step 300/611 loss=0.4895
+  [E1] step 350/611 loss=0.3958
+  [E1] step 400/611 loss=0.4965
+  [E1] step 450/611 loss=0.4771
+  [E1] step 500/611 loss=0.4902
+  [E1] step 550/611 loss=0.5170
+  [E1] step 600/611 loss=0.5412
+[Epoch 1] train_loss=0.4911 val_loss=0.5307 val_acc=0.4601 val_f1=0.2483 28s *best*
+训练完成：best epoch=1 best val f1_macro=0.2483；训练耗时 1.8 min；显存峰值 467 MB
+[val] acc=0.4601 P_macro=0.2691 R_macro=0.2644 F1_macro=0.2483

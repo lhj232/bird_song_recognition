@@ -1,0 +1,22 @@
+﻿id,stage,model,params,val_accuracy_pct,val_f1_182_pct,test_accuracy_pct,test_f1_182_pct,note,evidence_level
+1,V1,ResNet18,11339914,71.33,,,,单 seed42；F1 未保存,B
+2,V2,AudioMamba（旧）,590390,48.3,,,,单 seed42；F1 未保存；state_dict 参数,B
+3,V2,AudioMamba（fixed input_proj）,573878,51.45,,,,单 seed42；F1 未保存；state_dict 参数,B
+4,V5 拓扑,M0+SpecAug,507190,54.64,36.34,,,seed42；无测试,C
+5,V5 拓扑,M1 TopoConcat+SpecAug,903126,55.34,34.81,,,seed42；负结果,C
+6,V5 拓扑,M2-normal+SpecAug,871575,54.07,35.9,,,seed42；负结果,C
+7,V5 拓扑,M2-shuffle+SpecAug,871575,54.64,35.92,,,对照,C
+8,V5 主线,A42（HeadCrop）,507248,64.36,41.07,64.77,43.43,2444/174 val；2444/169 test,A
+9,V5 主线,B42（RandomCrop）,507248,65.38,44.61,65.92,43.81,系统默认；seed42,A
+10,V5 主线,B43,507248,66.04,43.61,65.75,43.87,seed43,A
+11,V5 主线,B44,507248,66.41,44.45,67.02,44.84,seed44；非预注册代表,A
+12,V5 主线,B-ensemble(3),1521744,66.9,45.0,67.64,45.38,非默认；延迟x3,A
+13,V3,A（LogMel）,507190,59.51,38.54,,,3 seeds val；无 test,B
+14,V3,B（自由滤波器）,572854,64.01,41.86,,,3 seeds；B-A CI 跨0,B
+15,V3,C（mCAF+矩形OT）,572854,64.39,42.4,65.5,42.68,仅 C test 2447 条,B
+16,V4,D0（A42基线）,507190,59.59,38.34,,,单 seed42,C
+17,V4,D1（eta=0.05）,507190,59.67,37.33,,,单 seed42,C
+18,V4,D2（eta=0.10）,507190,58.81,37.1,,,单 seed42,C
+19,V4,D3（eta=0.20）,507190,58.28,37.29,,,单 seed42,C
+20,V6,Perch-MLP,883382,89.48,76.97,,,无 test；第三方编码器,A
+21,V6,Mamba+Perch Fusion,984872,89.61,77.52,,,无 test；相对 Perch 无稳定增益,A

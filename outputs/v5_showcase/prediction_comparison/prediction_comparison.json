@@ -1,0 +1,856 @@
+{
+  "protocol": {
+    "window_s": 5.0,
+    "hop_s": 2.5,
+    "sr": 32000,
+    "aggregation": "mean of per-window softmax probabilities",
+    "preprocessing": "librosa/torchaudio resample to 32k, mono, same for both models",
+    "models": {
+      "M0": "v5_m0_specaug (A' seed42)",
+      "FA2": "v5_fa2_lnrf (seed42)"
+    },
+    "timing": "CUDA synchronized, 5 warmup batches before measurement"
+  },
+  "results": [
+    {
+      "id": "S01",
+      "group": "A",
+      "filename": "litegr/XC734480.ogg",
+      "true_label": "litegr",
+      "duration_s": 34.176,
+      "n_windows": 13,
+      "selection_rule": "periodicity=0.679、flux_mean 低于中位、seg5 活跃度达标（A 组放宽后排序第 3；前两名为 C 组候选/复杂样本）",
+      "visual_review": "5/10/17–22/25–30 s 有清晰重复的窄带鸣声（约 3.7–5.6 kHz），背景干净",
+      "scene": "清晰单一鸣叫（背景低）",
+      "M0_infer_ms": 20.415800012415275,
+      "FA2_infer_ms": 9.7239000024274,
+      "M0_top1": "gloibi",
+      "M0_top1_conf": 0.1006467342376709,
+      "M0_top5": [
+        {
+          "label": "gloibi",
+          "conf": 0.1006467342376709
+        },
+        {
+          "label": "grywag",
+          "conf": 0.05618087202310562
+        },
+        {
+          "label": "brakit1",
+          "conf": 0.04655298963189125
+        },
+        {
+          "label": "blakit1",
+          "conf": 0.031996507197618484
+        },
+        {
+          "label": "comkin1",
+          "conf": 0.030439861118793488
+        }
+      ],
+      "M0_correct": false,
+      "M0_margin": 0.04446586221456528,
+      "M0_true_rank": 35,
+      "M0_true_prob": 0.006270743906497955,
+      "FA2_top1": "gloibi",
+      "FA2_top1_conf": 0.10941547900438309,
+      "FA2_top5": [
+        {
+          "label": "gloibi",
+          "conf": 0.10941547900438309
+        },
+        {
+          "label": "hoopoe",
+          "conf": 0.056950945407152176
+        },
+        {
+          "label": "grywag",
+          "conf": 0.04178152605891228
+        },
+        {
+          "label": "commoo3",
+          "conf": 0.04090658202767372
+        },
+        {
+          "label": "eucdov",
+          "conf": 0.030538026243448257
+        }
+      ],
+      "FA2_correct": false,
+      "FA2_margin": 0.05246453359723091,
+      "FA2_true_rank": 32,
+      "FA2_true_prob": 0.008243946358561516,
+      "agree": true
+    },
+    {
+      "id": "S02",
+      "group": "A",
+      "filename": "grewar3/XC182937.ogg",
+      "true_label": "grewar3",
+      "duration_s": 123.0,
+      "n_windows": 49,
+      "selection_rule": "periodicity=0.610、flux_mean 低于中位；频谱最干净（稀疏高信噪比哨音）",
+      "visual_review": "约每 5–8 s 一次纤细哨音（约 5.8–6.2 kHz），其余时段安静",
+      "scene": "清晰单一鸣叫（极稀疏）",
+      "M0_infer_ms": 33.396000013453886,
+      "FA2_infer_ms": 26.56669999123551,
+      "M0_top1": "grewar3",
+      "M0_top1_conf": 0.513186514377594,
+      "M0_top5": [
+        {
+          "label": "grewar3",
+          "conf": 0.513186514377594
+        },
+        {
+          "label": "gybpri1",
+          "conf": 0.050500866025686264
+        },
+        {
+          "label": "hoopoe",
+          "conf": 0.037635963410139084
+        },
+        {
+          "label": "comior1",
+          "conf": 0.03522440046072006
+        },
+        {
+          "label": "grnwar1",
+          "conf": 0.032999902963638306
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.46268564462661743,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.513186514377594,
+      "FA2_top1": "grewar3",
+      "FA2_top1_conf": 0.5161898732185364,
+      "FA2_top5": [
+        {
+          "label": "grewar3",
+          "conf": 0.5161898732185364
+        },
+        {
+          "label": "gybpri1",
+          "conf": 0.041774921119213104
+        },
+        {
+          "label": "comior1",
+          "conf": 0.03381233662366867
+        },
+        {
+          "label": "hoopoe",
+          "conf": 0.033243075013160706
+        },
+        {
+          "label": "labcro1",
+          "conf": 0.03105497546494007
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.4744149446487427,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.5161898732185364,
+      "agree": true
+    },
+    {
+      "id": "S03",
+      "group": "B",
+      "filename": "woosan/XC140651.ogg",
+      "true_label": "woosan",
+      "duration_s": 8.2024375,
+      "n_windows": 3,
+      "selection_rule": "centroid=7825 Hz、band_high+vhigh 高于中位、flux_std 高于中位",
+      "visual_review": "7 次清晰下扫频（约 7.5→4.0 kHz），单次 <0.3 s，局部频率变化明显",
+      "scene": "短促高频（快速扫频）",
+      "M0_infer_ms": 2.9895000043325126,
+      "FA2_infer_ms": 8.444499981123954,
+      "M0_top1": "ashpri1",
+      "M0_top1_conf": 0.7281805872917175,
+      "M0_top5": [
+        {
+          "label": "ashpri1",
+          "conf": 0.7281805872917175
+        },
+        {
+          "label": "plapri1",
+          "conf": 0.09585388749837875
+        },
+        {
+          "label": "rutfly6",
+          "conf": 0.042517270892858505
+        },
+        {
+          "label": "houspa",
+          "conf": 0.03567691519856453
+        },
+        {
+          "label": "woosan",
+          "conf": 0.019150400534272194
+        }
+      ],
+      "M0_correct": false,
+      "M0_margin": 0.6323267221450806,
+      "M0_true_rank": 5,
+      "M0_true_prob": 0.019150400534272194,
+      "FA2_top1": "ashpri1",
+      "FA2_top1_conf": 0.4342121183872223,
+      "FA2_top5": [
+        {
+          "label": "ashpri1",
+          "conf": 0.4342121183872223
+        },
+        {
+          "label": "woosan",
+          "conf": 0.336681991815567
+        },
+        {
+          "label": "plapri1",
+          "conf": 0.12532775104045868
+        },
+        {
+          "label": "gybpri1",
+          "conf": 0.03017326444387436
+        },
+        {
+          "label": "houspa",
+          "conf": 0.015127954073250294
+        }
+      ],
+      "FA2_correct": false,
+      "FA2_margin": 0.09753012657165527,
+      "FA2_true_rank": 2,
+      "FA2_true_prob": 0.336681991815567,
+      "agree": true
+    },
+    {
+      "id": "S04",
+      "group": "B",
+      "filename": "comkin1/XC397189.ogg",
+      "true_label": "comkin1",
+      "duration_s": 6.68734375,
+      "n_windows": 2,
+      "selection_rule": "centroid=8526 Hz（B 组最高）、band_high+vhigh 高",
+      "visual_review": "0.5–1.2 s 与 5.0–6.0 s 极短高频脉冲（约 4.5–6 kHz），背景近乎静音",
+      "scene": "短促高频（稀疏脉冲）",
+      "M0_infer_ms": 5.58259998797439,
+      "FA2_infer_ms": 6.861000001663342,
+      "M0_top1": "comkin1",
+      "M0_top1_conf": 0.859447717666626,
+      "M0_top5": [
+        {
+          "label": "comkin1",
+          "conf": 0.859447717666626
+        },
+        {
+          "label": "grywag",
+          "conf": 0.044738058000802994
+        },
+        {
+          "label": "eurcoo",
+          "conf": 0.04045945405960083
+        },
+        {
+          "label": "comsan",
+          "conf": 0.01637113094329834
+        },
+        {
+          "label": "zitcis1",
+          "conf": 0.015423269011080265
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.8147096633911133,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.859447717666626,
+      "FA2_top1": "comkin1",
+      "FA2_top1_conf": 0.8267645835876465,
+      "FA2_top5": [
+        {
+          "label": "comkin1",
+          "conf": 0.8267645835876465
+        },
+        {
+          "label": "grywag",
+          "conf": 0.040316566824913025
+        },
+        {
+          "label": "eurcoo",
+          "conf": 0.031173154711723328
+        },
+        {
+          "label": "vehpar1",
+          "conf": 0.02280515618622303
+        },
+        {
+          "label": "zitcis1",
+          "conf": 0.021147647872567177
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.7864480018615723,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.8267645835876465,
+      "agree": true
+    },
+    {
+      "id": "S05",
+      "group": "C",
+      "filename": "lirplo/XC642220.ogg",
+      "true_label": "lirplo",
+      "duration_s": 17.972,
+      "n_windows": 7,
+      "selection_rule": "centroid=1019 Hz、band_low 高、periodicity=0.767（C 组最高）",
+      "visual_review": "0–1 kHz 持续低频带 + 约 5.5/8.8/12 s 周期性上扫哨音",
+      "scene": "低频持续 + 周期性鸣叫",
+      "M0_infer_ms": 4.223199997795746,
+      "FA2_infer_ms": 7.706699980190024,
+      "M0_top1": "lirplo",
+      "M0_top1_conf": 0.4778626263141632,
+      "M0_top5": [
+        {
+          "label": "lirplo",
+          "conf": 0.4778626263141632
+        },
+        {
+          "label": "woosan",
+          "conf": 0.2206534892320633
+        },
+        {
+          "label": "kenplo1",
+          "conf": 0.06278900057077408
+        },
+        {
+          "label": "greegr",
+          "conf": 0.040260281413793564
+        },
+        {
+          "label": "litgre1",
+          "conf": 0.02429288439452648
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.2572091221809387,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.4778626263141632,
+      "FA2_top1": "lirplo",
+      "FA2_top1_conf": 0.49179863929748535,
+      "FA2_top5": [
+        {
+          "label": "lirplo",
+          "conf": 0.49179863929748535
+        },
+        {
+          "label": "woosan",
+          "conf": 0.25611597299575806
+        },
+        {
+          "label": "grnsan",
+          "conf": 0.038033757358789444
+        },
+        {
+          "label": "hoopoe",
+          "conf": 0.02986930124461651
+        },
+        {
+          "label": "kenplo1",
+          "conf": 0.024715738371014595
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.2356826663017273,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.49179863929748535,
+      "agree": true
+    },
+    {
+      "id": "S06",
+      "group": "C",
+      "filename": "comsan/XC492978.ogg",
+      "true_label": "comsan",
+      "duration_s": 20.928,
+      "n_windows": 8,
+      "selection_rule": "centroid=1039 Hz、band_low 高、periodicity=0.717",
+      "visual_review": "15–600 Hz 强而连续的低频带，带内能量随时间起伏，高频偶有零星成分",
+      "scene": "低频为主（连续起伏）",
+      "M0_infer_ms": 4.024199995910749,
+      "FA2_infer_ms": 7.838699995772913,
+      "M0_top1": "comsan",
+      "M0_top1_conf": 0.41392430663108826,
+      "M0_top5": [
+        {
+          "label": "comsan",
+          "conf": 0.41392430663108826
+        },
+        {
+          "label": "lirplo",
+          "conf": 0.11847330629825592
+        },
+        {
+          "label": "eurcoo",
+          "conf": 0.08250518888235092
+        },
+        {
+          "label": "comkin1",
+          "conf": 0.053784362971782684
+        },
+        {
+          "label": "graher1",
+          "conf": 0.05189388245344162
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.29545098543167114,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.41392430663108826,
+      "FA2_top1": "comsan",
+      "FA2_top1_conf": 0.480637788772583,
+      "FA2_top5": [
+        {
+          "label": "comsan",
+          "conf": 0.480637788772583
+        },
+        {
+          "label": "comkin1",
+          "conf": 0.08853919059038162
+        },
+        {
+          "label": "lirplo",
+          "conf": 0.0650157481431961
+        },
+        {
+          "label": "woosan",
+          "conf": 0.05491635948419571
+        },
+        {
+          "label": "graher1",
+          "conf": 0.047657810151576996
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.392098605632782,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.480637788772583,
+      "agree": true
+    },
+    {
+      "id": "S07",
+      "group": "D",
+      "filename": "bladro1/XC152449.ogg",
+      "true_label": "bladro1",
+      "duration_s": 29.928,
+      "n_windows": 11,
+      "selection_rule": "peak_count 与 complexity 均 ≥75 分位（仅提名，判定靠人工复核）",
+      "visual_review": "复核：≥2 类可分离成分——(i) 1.5/8/9.5/12.5/22/25/27 s 宽带短脉冲；(ii) 约 1.5 kHz 的窄带节奏（3–5 s）",
+      "scene": "多声源重叠（两类成分）",
+      "M0_infer_ms": 5.6139999942388386,
+      "FA2_infer_ms": 7.6367000001482666,
+      "M0_top1": "bladro1",
+      "M0_top1_conf": 0.3910428285598755,
+      "M0_top5": [
+        {
+          "label": "bladro1",
+          "conf": 0.3910428285598755
+        },
+        {
+          "label": "rorpar",
+          "conf": 0.19768093526363373
+        },
+        {
+          "label": "spoowl1",
+          "conf": 0.0510668009519577
+        },
+        {
+          "label": "commyn",
+          "conf": 0.048498593270778656
+        },
+        {
+          "label": "comros",
+          "conf": 0.034769490361213684
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.19336189329624176,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.3910428285598755,
+      "FA2_top1": "bladro1",
+      "FA2_top1_conf": 0.42628222703933716,
+      "FA2_top5": [
+        {
+          "label": "bladro1",
+          "conf": 0.42628222703933716
+        },
+        {
+          "label": "rorpar",
+          "conf": 0.21795715391635895
+        },
+        {
+          "label": "commyn",
+          "conf": 0.06044716760516167
+        },
+        {
+          "label": "grtdro1",
+          "conf": 0.0359644740819931
+        },
+        {
+          "label": "ingori1",
+          "conf": 0.026817603036761284
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.2083250731229782,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.42628222703933716,
+      "agree": true
+    },
+    {
+      "id": "S08",
+      "group": "D",
+      "filename": "pursun3/XC653681.ogg",
+      "true_label": "pursun3",
+      "duration_s": 22.595,
+      "n_windows": 9,
+      "selection_rule": "peak_count 与 complexity 均 ≥75 分位（仅提名）",
+      "visual_review": "复核：5–15 s 可见 ≥3 条平行谐波轨迹（频率间隔不同），另有贯穿性高频带",
+      "scene": "多声源重叠（多谐波族）",
+      "M0_infer_ms": 4.591400007484481,
+      "FA2_infer_ms": 6.807199999457225,
+      "M0_top1": "lobsun2",
+      "M0_top1_conf": 0.30345869064331055,
+      "M0_top5": [
+        {
+          "label": "lobsun2",
+          "conf": 0.30345869064331055
+        },
+        {
+          "label": "pursun3",
+          "conf": 0.2365909218788147
+        },
+        {
+          "label": "bwfshr1",
+          "conf": 0.14904934167861938
+        },
+        {
+          "label": "pursun4",
+          "conf": 0.07181227952241898
+        },
+        {
+          "label": "grewar3",
+          "conf": 0.06314881145954132
+        }
+      ],
+      "M0_correct": false,
+      "M0_margin": 0.06686776876449585,
+      "M0_true_rank": 2,
+      "M0_true_prob": 0.2365909218788147,
+      "FA2_top1": "lobsun2",
+      "FA2_top1_conf": 0.2606907784938812,
+      "FA2_top5": [
+        {
+          "label": "lobsun2",
+          "conf": 0.2606907784938812
+        },
+        {
+          "label": "bwfshr1",
+          "conf": 0.26016664505004883
+        },
+        {
+          "label": "pursun4",
+          "conf": 0.12082057446241379
+        },
+        {
+          "label": "pursun3",
+          "conf": 0.09376998990774155
+        },
+        {
+          "label": "eaywag1",
+          "conf": 0.05640001595020294
+        }
+      ],
+      "FA2_correct": false,
+      "FA2_margin": 0.0005241334438323975,
+      "FA2_true_rank": 4,
+      "FA2_true_prob": 0.09376998990774155,
+      "agree": true
+    },
+    {
+      "id": "S09",
+      "group": "E",
+      "filename": "piekin1/XC608939.ogg",
+      "true_label": "piekin1",
+      "duration_s": 10.57959375,
+      "n_windows": 4,
+      "selection_rule": "flatness ≥ 中位、band_low ≥ 中位（仅提名）",
+      "visual_review": "复核：贯穿全频带的宽带底噪 + 4–4.6 kHz 鸣声脉冲串（0.6–1.5 s、8–10.5 s）",
+      "scene": "鸟鸣 + 宽带背景干扰（疑似雨/虫/风，未判定具体类型）",
+      "M0_infer_ms": 4.499500006204471,
+      "FA2_infer_ms": 5.692999984603375,
+      "M0_top1": "plapri1",
+      "M0_top1_conf": 0.28292909264564514,
+      "M0_top5": [
+        {
+          "label": "plapri1",
+          "conf": 0.28292909264564514
+        },
+        {
+          "label": "grywag",
+          "conf": 0.17468786239624023
+        },
+        {
+          "label": "grewar3",
+          "conf": 0.08477021753787994
+        },
+        {
+          "label": "comsan",
+          "conf": 0.06989457458257675
+        },
+        {
+          "label": "eaywag1",
+          "conf": 0.05455688014626503
+        }
+      ],
+      "M0_correct": false,
+      "M0_margin": 0.10824123024940491,
+      "M0_true_rank": 17,
+      "M0_true_prob": 0.00826366525143385,
+      "FA2_top1": "plapri1",
+      "FA2_top1_conf": 0.32461172342300415,
+      "FA2_top5": [
+        {
+          "label": "plapri1",
+          "conf": 0.32461172342300415
+        },
+        {
+          "label": "grywag",
+          "conf": 0.13999149203300476
+        },
+        {
+          "label": "grewar3",
+          "conf": 0.12506656348705292
+        },
+        {
+          "label": "comsan",
+          "conf": 0.08103644102811813
+        },
+        {
+          "label": "comros",
+          "conf": 0.057162631303071976
+        }
+      ],
+      "FA2_correct": false,
+      "FA2_margin": 0.1846202313899994,
+      "FA2_true_rank": 13,
+      "FA2_true_prob": 0.012814952991902828,
+      "agree": true
+    },
+    {
+      "id": "S10",
+      "group": "E",
+      "filename": "grywag/XC135337.ogg",
+      "true_label": "grywag",
+      "duration_s": 35.28,
+      "n_windows": 14,
+      "selection_rule": "flatness ≥ 中位、band_low ≥ 中位（仅提名）",
+      "visual_review": "复核：贯穿性中低频底噪 + 约每 7 s 一次的 5–6.5 kHz 鸣声元素",
+      "scene": "鸟鸣 + 宽带背景干扰（疑似环境/虫声，未判定具体类型）",
+      "M0_infer_ms": 6.33529998594895,
+      "FA2_infer_ms": 8.728699991479516,
+      "M0_top1": "grywag",
+      "M0_top1_conf": 0.5394877791404724,
+      "M0_top5": [
+        {
+          "label": "grywag",
+          "conf": 0.5394877791404724
+        },
+        {
+          "label": "grewar3",
+          "conf": 0.049022573977708817
+        },
+        {
+          "label": "pursun3",
+          "conf": 0.03720242530107498
+        },
+        {
+          "label": "comkin1",
+          "conf": 0.030517086386680603
+        },
+        {
+          "label": "pabflo1",
+          "conf": 0.029885901138186455
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.4904651939868927,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.5394877791404724,
+      "FA2_top1": "grywag",
+      "FA2_top1_conf": 0.5308222770690918,
+      "FA2_top5": [
+        {
+          "label": "grywag",
+          "conf": 0.5308222770690918
+        },
+        {
+          "label": "pabflo1",
+          "conf": 0.10187183320522308
+        },
+        {
+          "label": "pursun3",
+          "conf": 0.06372099369764328
+        },
+        {
+          "label": "eurbla2",
+          "conf": 0.03656888008117676
+        },
+        {
+          "label": "asbfly",
+          "conf": 0.02244439907371998
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.4289504289627075,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.5308222770690918,
+      "agree": true
+    },
+    {
+      "id": "S11",
+      "group": "F",
+      "filename": "graher1/XC528653.ogg",
+      "true_label": "graher1",
+      "duration_s": 23.832,
+      "n_windows": 9,
+      "selection_rule": "bird_position=tail、thirds_high=0.983、thirds_low≈0",
+      "visual_review": "复核：0–15.5 s 基本无目标频带能量，16–20 s 出现明确高频鸣声（3.5–6 kHz）",
+      "scene": "鸟鸣位于后段",
+      "M0_infer_ms": 4.182500008028001,
+      "FA2_infer_ms": 4.279499989934266,
+      "M0_top1": "graher1",
+      "M0_top1_conf": 0.44500240683555603,
+      "M0_top5": [
+        {
+          "label": "graher1",
+          "conf": 0.44500240683555603
+        },
+        {
+          "label": "comsan",
+          "conf": 0.14137105643749237
+        },
+        {
+          "label": "eucdov",
+          "conf": 0.09418129920959473
+        },
+        {
+          "label": "bcnher",
+          "conf": 0.0733439177274704
+        },
+        {
+          "label": "commoo3",
+          "conf": 0.04946790635585785
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.30363136529922485,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.44500240683555603,
+      "FA2_top1": "graher1",
+      "FA2_top1_conf": 0.4372025728225708,
+      "FA2_top5": [
+        {
+          "label": "graher1",
+          "conf": 0.4372025728225708
+        },
+        {
+          "label": "comsan",
+          "conf": 0.18990664184093475
+        },
+        {
+          "label": "bcnher",
+          "conf": 0.05309281498193741
+        },
+        {
+          "label": "commoo3",
+          "conf": 0.04572317376732826
+        },
+        {
+          "label": "houcro1",
+          "conf": 0.03556480258703232
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.24729593098163605,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.4372025728225708,
+      "agree": true
+    },
+    {
+      "id": "S12",
+      "group": "F",
+      "filename": "comsan/XC721325.ogg",
+      "true_label": "comsan",
+      "duration_s": 18.546,
+      "n_windows": 7,
+      "selection_rule": "bird_position=tail、thirds_high=0.994",
+      "visual_review": "复核：0–12 s 仅微弱底噪（4.5 s 一个短音），12.5–13.5 s 出现清晰 4.5–6 kHz 元素",
+      "scene": "鸟鸣位于后段（单次）",
+      "M0_infer_ms": 3.420699998969212,
+      "FA2_infer_ms": 3.4635000047273934,
+      "M0_top1": "comsan",
+      "M0_top1_conf": 0.5965100526809692,
+      "M0_top5": [
+        {
+          "label": "comsan",
+          "conf": 0.5965100526809692
+        },
+        {
+          "label": "bcnher",
+          "conf": 0.06941734999418259
+        },
+        {
+          "label": "woosan",
+          "conf": 0.05996512621641159
+        },
+        {
+          "label": "commoo3",
+          "conf": 0.04999136924743652
+        },
+        {
+          "label": "litgre1",
+          "conf": 0.045004043728113174
+        }
+      ],
+      "M0_correct": true,
+      "M0_margin": 0.527092695236206,
+      "M0_true_rank": 1,
+      "M0_true_prob": 0.5965100526809692,
+      "FA2_top1": "comsan",
+      "FA2_top1_conf": 0.6990339159965515,
+      "FA2_top5": [
+        {
+          "label": "comsan",
+          "conf": 0.6990339159965515
+        },
+        {
+          "label": "woosan",
+          "conf": 0.07604944705963135
+        },
+        {
+          "label": "litgre1",
+          "conf": 0.0713476687669754
+        },
+        {
+          "label": "bcnher",
+          "conf": 0.03416884317994118
+        },
+        {
+          "label": "commoo3",
+          "conf": 0.021469509229063988
+        }
+      ],
+      "FA2_correct": true,
+      "FA2_margin": 0.6229844689369202,
+      "FA2_true_rank": 1,
+      "FA2_true_prob": 0.6990339159965515,
+      "agree": true
+    }
+  ]
+}

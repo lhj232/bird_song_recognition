@@ -1,0 +1,118 @@
+"""多模型接入配置。
+
+本文件是唯一需要你根据本地项目实际情况填写的配置文件。
+已确认的值已填好；标注 TODO 的项如与本地不一致请修改。
+
+设计：每个模型一个 dict，字段含义：
+    name          : 唯一标识（前端下拉/接口参数用），建议英文小写
+    display_name  : 展示名
+    checkpoint    : checkpoint 绝对路径或相对 PROJECT_ROOT 的路径
+    experiment_yaml: 训练用 YAML（用于重建 frontend/backbone/data 配置）
+    metadata_csv  : 用于恢复 label 映射的训练元数据，必须与训练时一致
+    build         : 构建方式
+                    "bird_sound_classifier" = 复用 build_frontend+build_backbone+BirdSoundClassifier（V1）
+                    "topology_fusion"       = 复用 V4 的 TopologyFusion 模型构建（mamba / mamba+拓扑）
+    extra         : 该模型专属参数（可空）
+"""
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# 通用滑窗参数
+WINDOW_SECONDS = 5.0
+HOP_SECONDS = 2.5
+
+# 推理设备："cuda" / "cpu" / "auto"
+DEVICE = "auto"
+
+# ============================================================
+# 模型注册表
+# ============================================================
+MODELS = {
+    "v1_resnet18": {
+        "display_name": "V1 ResNet18（LogMel）",
+        "checkpoint": PROJECT_ROOT / "experiments" / "v1_logmel_resnet18_20260621_130845" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "configs" / "experiments" / "v1_logmel_resnet18.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "bird_sound_classifier",
+        "extra": {},
+    },
+    
+    "audiomamba": {
+        "display_name": "V2 AudioMamba（LogMel）",
+        "checkpoint": PROJECT_ROOT / "experiments" / "v2_logmel_audiomamba_20260622_153310" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "configs" / "experiments" / "v2_logmel_audiomamba.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "legacy_audiomamba",   # ← 改成这个
+        "extra": {},
+    },
+    
+    "v4_baseline": {
+        "display_name": "V4 基线（AudioMamba，无拓扑）",
+        "checkpoint": PROJECT_ROOT / "experiments" / "v4_topology_fusion_baseline_20261028_112422" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "experiments" / "v4_topology_fusion_baseline_20261028_112422" / "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "topology_fusion",
+        "extra": {
+            "topology_cache_dir": None,
+            "use_topology": False,
+        },
+    },
+    
+    "v4_fusion": {
+        "display_name": "V4 融合（AudioMamba + 拓扑）",
+        "checkpoint": PROJECT_ROOT / "experiments" / "v4_topology_fusion_topology_fusion_20261028_122959" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "experiments" / "v4_topology_fusion_topology_fusion_20261028_122959" / "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "topology_fusion",
+        "extra": {
+            "topology_cache_dir": str(PROJECT_ROOT / "outputs" / "topology_cache"),
+            "use_topology": True,
+        },
+    },
+
+    # ============================================================
+    # V5 FA-2 / LNRF（频率局部非线性残差滤波，+58 参数）
+    #   build = "v5_fa2" → 由 mambabird.v5.deploy.build_fa2_model 构建
+    #   注意：Mamba 主干仅支持 CUDA（mamba_ssm 的 causal_conv1d 限制），与 A′ 相同
+    # ============================================================
+    "fa2_seed42": {
+        "display_name": "V5 FA-2 / LNRF（seed42，五窗口 F1 41.05%）",
+        "checkpoint": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
+                      "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" /
+                           "V5_FA2_LNRF_seed42_m0lnrf_s42_20261123_163105" / "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "v5_fa2",
+        "extra": {"seed": 42, "eval_crop": "head", "train_crop": "head"},
+    },
+
+    "fa2_seed43": {
+        "display_name": "V5 FA-2 / LNRF（seed43，五窗口 F1 39.98%）",
+        "checkpoint": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" / "seed43" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" / "seed43" / "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "v5_fa2",
+        "extra": {"seed": 43, "eval_crop": "head", "train_crop": "head"},
+    },
+
+    "fa2_seed44": {
+        "display_name": "V5 FA-2 / LNRF（seed44，五窗口 F1 43.14%）",
+        "checkpoint": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" / "seed44" / "checkpoints" / "best.pt",
+        "experiment_yaml": PROJECT_ROOT / "outputs" / "v5_fa2" / "runs" / "seed44" / "config_snapshot.yaml",
+        "metadata_csv": PROJECT_ROOT / "data_raw" / "birdclef2024" / "train_metadata.csv",
+        "build": "v5_fa2",
+        "extra": {"seed": 44, "eval_crop": "head", "train_crop": "head"},
+    },
+}
+
+# 默认模型（识别页默认选中）
+DEFAULT_MODEL = "v1_resnet18"
+
+# ---- 展示用（非推理参数） ----
+REPORTED_VAL_ACCURACY = {
+    "v1_resnet18": {"accuracy": 0.7133, "f1_macro": 0.5620},
+    "audiomamba": {"accuracy": 0.4830, "f1_macro": 0.3296},
+    "v4_baseline": {"accuracy": 0.5333, "f1_macro": None}, 
+    "v4_fusion": {"accuracy": 0.5186, "f1_macro": None},  
+}

@@ -1,0 +1,1034 @@
+{
+  "asbfly": {
+    "scientific_name": "Muscicapa dauurica",
+    "taxon_id": 512431,
+    "attribution": "(c) Kim, Hyun-tae, some rights reserved (CC BY), uploaded by Kim, Hyun-tae",
+    "license_code": "cc-by"
+  },
+  "ashdro1": {
+    "scientific_name": "Dicrurus leucophaeus",
+    "taxon_id": 8264,
+    "attribution": "(c) Jay Pruett, some rights reserved (CC BY), uploaded by Jay Pruett",
+    "license_code": "cc-by"
+  },
+  "ashpri1": {
+    "scientific_name": "Prinia socialis",
+    "taxon_id": 7711,
+    "attribution": "(c) Ramesh Desai, all rights reserved, uploaded by Ramesh Desai",
+    "license_code": null
+  },
+  "ashwoo2": {
+    "scientific_name": "Artamus fuscus",
+    "taxon_id": 8079,
+    "attribution": "(c) Sergey Yeliseev, some rights reserved (CC BY-NC-ND)",
+    "license_code": "cc-by-nc-nd"
+  },
+  "asikoe2": {
+    "scientific_name": "Eudynamys scolopaceus",
+    "taxon_id": 204510,
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "license_code": "cc-by"
+  },
+  "asiope1": {
+    "scientific_name": "Anastomus oscitans",
+    "taxon_id": 4775,
+    "attribution": "(c) J. Maughn, some rights reserved (CC BY-NC), uploaded by J. Maughn",
+    "license_code": "cc-by-nc"
+  },
+  "aspfly1": {
+    "scientific_name": "Terpsiphone paradisi",
+    "taxon_id": 549464,
+    "attribution": "(c) DCP Expeditions, all rights reserved, uploaded by DCP Expeditions",
+    "license_code": null
+  },
+  "aspswi1": {
+    "scientific_name": "Cypsiurus balasiensis",
+    "taxon_id": 6676,
+    "attribution": "(c) hdmiller, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "barfly1": {
+    "scientific_name": "Ficedula nigrorufa",
+    "taxon_id": 13116,
+    "attribution": "(c) Antony Grossy, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "barswa": {
+    "scientific_name": "Hirundo rustica",
+    "taxon_id": 11901,
+    "attribution": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    "license_code": "cc-by-nc"
+  },
+  "bcnher": {
+    "scientific_name": "Nycticorax nycticorax",
+    "taxon_id": 4981,
+    "attribution": "no rights reserved, uploaded by Kyle Nessen",
+    "license_code": "cc0"
+  },
+  "bkcbul1": {
+    "scientific_name": "Rubigula gularis",
+    "taxon_id": 793155,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "bkrfla1": {
+    "scientific_name": "Dinopium benghalense",
+    "taxon_id": 979697,
+    "attribution": "(c) Vijay Vanaparthy, some rights reserved (CC BY), uploaded by Vijay Vanaparthy",
+    "license_code": "cc-by"
+  },
+  "bkskit1": {
+    "scientific_name": "Elanus caeruleus",
+    "taxon_id": 5275,
+    "attribution": "(c) Daniel Liepack, some rights reserved (CC BY-NC), uploaded by Daniel Liepack",
+    "license_code": "cc-by-nc"
+  },
+  "bkwsti": {
+    "scientific_name": "Himantopus himantopus",
+    "taxon_id": 4835,
+    "attribution": "(c) Paolo Zucca, some rights reserved (CC BY), uploaded by Paolo Zucca",
+    "license_code": "cc-by"
+  },
+  "bladro1": {
+    "scientific_name": "Dicrurus macrocercus",
+    "taxon_id": 8277,
+    "attribution": "(c) Guru Prasad, all rights reserved, uploaded by Guru Prasad",
+    "license_code": null
+  },
+  "blaeag1": {
+    "scientific_name": "Ictinaetus malaiensis",
+    "taxon_id": 367472,
+    "attribution": "(c) 尹若宇, some rights reserved (CC BY-SA), uploaded by 尹若宇",
+    "license_code": "cc-by-sa"
+  },
+  "blakit1": {
+    "scientific_name": "Milvus migrans",
+    "taxon_id": 5268,
+    "attribution": "no rights reserved, uploaded by Joshua S. Martin",
+    "license_code": "cc0"
+  },
+  "blhori1": {
+    "scientific_name": "Oriolus xanthornus",
+    "taxon_id": 7875,
+    "attribution": "(c) ankit bhasker, all rights reserved, uploaded by ankit bhasker",
+    "license_code": null
+  },
+  "blnmon1": {
+    "scientific_name": "Hypothymis azurea",
+    "taxon_id": 204523,
+    "attribution": "(c) Nephrurus, all rights reserved, uploaded by Nephrurus",
+    "license_code": null
+  },
+  "blrwar1": {
+    "scientific_name": "Acrocephalus dumetorum",
+    "taxon_id": 116797,
+    "attribution": "(c) Olavi60, some rights reserved (CC BY-NC), uploaded by Olavi60",
+    "license_code": "cc-by-nc"
+  },
+  "bncwoo3": {
+    "scientific_name": "Yungipicus nanus",
+    "taxon_id": 792949,
+    "attribution": "(c) Antony Grossy, all rights reserved, uploaded by Antony Grossy",
+    "license_code": null
+  },
+  "brakit1": {
+    "scientific_name": "Haliastur indus",
+    "taxon_id": 5406,
+    "attribution": "(c) Dougal Townsend, some rights reserved (CC BY-NC), uploaded by Dougal Townsend",
+    "license_code": "cc-by-nc"
+  },
+  "brasta1": {
+    "scientific_name": "Sturnia pagodarum",
+    "taxon_id": 512092,
+    "attribution": "(c) Aradhana Rangachar, all rights reserved, uploaded by Aradhana Rangachar",
+    "license_code": null
+  },
+  "brcful1": {
+    "scientific_name": "Alcippe poioicephala",
+    "taxon_id": 15118,
+    "attribution": "(c) David Beadle, all rights reserved, uploaded by David Beadle",
+    "license_code": null
+  },
+  "brfowl1": {
+    "scientific_name": "Ketupa zeylonensis",
+    "taxon_id": 20343,
+    "attribution": "(c) Шальнов Кирилл, some rights reserved (CC BY), uploaded by Шальнов Кирилл",
+    "license_code": "cc-by"
+  },
+  "brnhao1": {
+    "scientific_name": "Ninox scutulata",
+    "taxon_id": 204550,
+    "attribution": "(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "brnshr": {
+    "scientific_name": "Lanius cristatus",
+    "taxon_id": 12021,
+    "attribution": "(c) Илья Уколов, some rights reserved (CC BY-NC), uploaded by Илья Уколов",
+    "license_code": "cc-by-nc"
+  },
+  "brodro1": {
+    "scientific_name": "Dicrurus aeneus",
+    "taxon_id": 8265,
+    "attribution": "(c) Sam Hambly, some rights reserved (CC BY-NC), uploaded by Sam Hambly",
+    "license_code": "cc-by-nc"
+  },
+  "brwjac1": {
+    "scientific_name": "Metopidius indicus",
+    "taxon_id": 4576,
+    "attribution": "(c) Chan Chee Keong, all rights reserved, uploaded by Chan Chee Keong",
+    "license_code": null
+  },
+  "brwowl1": {
+    "scientific_name": "Strix leptogrammica",
+    "taxon_id": 19922,
+    "attribution": "(c) Natthaphat Chotjuckdikul, all rights reserved, uploaded by Natthaphat Chotjuckdikul",
+    "license_code": null
+  },
+  "btbeat1": {
+    "scientific_name": "Merops philippinus",
+    "taxon_id": 2212,
+    "attribution": "(c) Vijay Vanaparthy, some rights reserved (CC BY), uploaded by Vijay Vanaparthy",
+    "license_code": "cc-by"
+  },
+  "bwfshr1": {
+    "scientific_name": "Hemipus picatus",
+    "taxon_id": 7847,
+    "attribution": "(c) Martin Walsh, some rights reserved (CC BY-NC-ND), uploaded by Martin Walsh",
+    "license_code": "cc-by-nc-nd"
+  },
+  "chbeat1": {
+    "scientific_name": "Merops leschenaulti",
+    "taxon_id": 2208,
+    "attribution": "(c) Udaya Kumar, some rights reserved (CC BY-NC), uploaded by Udaya Kumar",
+    "license_code": "cc-by-nc"
+  },
+  "cohcuc1": {
+    "scientific_name": "Hierococcyx varius",
+    "taxon_id": 144575,
+    "attribution": "(c) avi_chat, some rights reserved (CC BY-NC), uploaded by avi_chat",
+    "license_code": "cc-by-nc"
+  },
+  "comfla1": {
+    "scientific_name": "Dinopium javanense",
+    "taxon_id": 204504,
+    "attribution": "(c) Chan Chee Keong, all rights reserved, uploaded by Chan Chee Keong",
+    "license_code": null
+  },
+  "comgre": {
+    "scientific_name": "Tringa nebularia",
+    "taxon_id": 3878,
+    "attribution": "(c) Ximo Galarza, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "comior1": {
+    "scientific_name": "Aegithina tiphia",
+    "taxon_id": 7938,
+    "attribution": "(c) Ayim Mushahril, all rights reserved, uploaded by Ayim Mushahril",
+    "license_code": null
+  },
+  "comkin1": {
+    "scientific_name": "Alcedo atthis",
+    "taxon_id": 2599,
+    "attribution": "(c) Mark Kilner, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "commoo3": {
+    "scientific_name": "Gallinula chloropus",
+    "taxon_id": 201282,
+    "attribution": "(c) Erik Eckstein, some rights reserved (CC BY-NC), uploaded by Erik Eckstein",
+    "license_code": "cc-by-nc"
+  },
+  "commyn": {
+    "scientific_name": "Acridotheres tristis",
+    "taxon_id": 204454,
+    "attribution": "(c) Paul, all rights reserved, uploaded by Paul",
+    "license_code": null
+  },
+  "compea": {
+    "scientific_name": "Pavo cristatus",
+    "taxon_id": 1204,
+    "attribution": "(c) Cloudtail the Snow Leopard, some rights reserved (CC BY-NC-ND)",
+    "license_code": "cc-by-nc-nd"
+  },
+  "comros": {
+    "scientific_name": "Carpodacus erythrinus",
+    "taxon_id": 9639,
+    "attribution": "(c) Геннадий, some rights reserved (CC BY-NC), uploaded by Геннадий",
+    "license_code": "cc-by-nc"
+  },
+  "comsan": {
+    "scientific_name": "Actitis hypoleucos",
+    "taxon_id": 3978,
+    "attribution": "(c) Sergey Pisarevskiy, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "comtai1": {
+    "scientific_name": "Orthotomus sutorius",
+    "taxon_id": 15347,
+    "attribution": "(c) Palmiro Do Rosário, all rights reserved, uploaded by Palmiro Do Rosário",
+    "license_code": null
+  },
+  "copbar1": {
+    "scientific_name": "Psilopogon haemacephalus",
+    "taxon_id": 367521,
+    "attribution": "(c) Sam Hambly, some rights reserved (CC BY-NC), uploaded by Sam Hambly",
+    "license_code": "cc-by-nc"
+  },
+  "crbsun2": {
+    "scientific_name": "Leptocoma minima",
+    "taxon_id": 145147,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "crfbar1": {
+    "scientific_name": "Psilopogon malabaricus",
+    "taxon_id": 367519,
+    "attribution": "(c) Renjith Jacob Mathews, some rights reserved (CC BY), uploaded by Renjith Jacob Mathews",
+    "license_code": "cc-by"
+  },
+  "crseag1": {
+    "scientific_name": "Spilornis cheela",
+    "taxon_id": 5158,
+    "attribution": "(c) Jono Dashper, all rights reserved, uploaded by Jono Dashper",
+    "license_code": null
+  },
+  "dafbab1": {
+    "scientific_name": "Dumetia atriceps",
+    "taxon_id": 1289446,
+    "attribution": "(c) Melvin Jaison, some rights reserved (CC BY-NC), uploaded by Melvin Jaison",
+    "license_code": "cc-by-nc"
+  },
+  "darter2": {
+    "scientific_name": "Anhinga melanogaster",
+    "taxon_id": 5062,
+    "attribution": "(c) Kumaresan Chandrabose, all rights reserved, uploaded by Kumaresan Chandrabose",
+    "license_code": null
+  },
+  "eaywag1": {
+    "scientific_name": "Motacilla flava",
+    "taxon_id": 204545,
+    "attribution": "(c) Francisco Clamote, all rights reserved, uploaded by Francisco Clamote",
+    "license_code": null
+  },
+  "emedov2": {
+    "scientific_name": "Chalcophaps indica",
+    "taxon_id": 508097,
+    "attribution": "(c) Murugesh Nateshan, some rights reserved (CC BY-NC), uploaded by Murugesh Nateshan",
+    "license_code": "cc-by-nc"
+  },
+  "eucdov": {
+    "scientific_name": "Streptopelia decaocto",
+    "taxon_id": 2969,
+    "attribution": "(c) Daniel, all rights reserved, uploaded by Daniel",
+    "license_code": null
+  },
+  "eurbla2": {
+    "scientific_name": "Turdus simillimus",
+    "taxon_id": 145085,
+    "attribution": "(c) Alastair Rae from London, United Kingdom, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "eurcoo": {
+    "scientific_name": "Fulica atra",
+    "taxon_id": 482,
+    "attribution": "(c) Wei Li Jiang, some rights reserved (CC BY-NC), uploaded by Wei Li Jiang",
+    "license_code": "cc-by-nc"
+  },
+  "forwag1": {
+    "scientific_name": "Dendronanthus indicus",
+    "taxon_id": 14146,
+    "attribution": "(c) richardchong0560, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "gargan": {
+    "scientific_name": "Spatula querquedula",
+    "taxon_id": 558429,
+    "attribution": "(c) Ксения Соварцева, some rights reserved (CC BY-NC), uploaded by Ксения Соварцева",
+    "license_code": "cc-by-nc"
+  },
+  "gloibi": {
+    "scientific_name": "Plegadis falcinellus",
+    "taxon_id": 3756,
+    "attribution": "(c) Marc Henrion, some rights reserved (CC BY-NC), uploaded by Marc Henrion",
+    "license_code": "cc-by-nc"
+  },
+  "goflea1": {
+    "scientific_name": "Chloropsis aurifrons",
+    "taxon_id": 12007,
+    "attribution": "(c) Vijay Anand Ismavel, all rights reserved",
+    "license_code": null
+  },
+  "graher1": {
+    "scientific_name": "Ardea cinerea",
+    "taxon_id": 4954,
+    "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
+    "license_code": "cc-by"
+  },
+  "grbeat1": {
+    "scientific_name": "Merops orientalis",
+    "taxon_id": 2229,
+    "attribution": "(c) Saurabh Agrawal, some rights reserved (CC BY-NC), uploaded by Saurabh Agrawal",
+    "license_code": "cc-by-nc"
+  },
+  "grecou1": {
+    "scientific_name": "Centropus sinensis",
+    "taxon_id": 1677,
+    "attribution": "(c) Uday Agashe, some rights reserved (CC BY-NC), uploaded by Uday Agashe",
+    "license_code": "cc-by-nc"
+  },
+  "greegr": {
+    "scientific_name": "Ardea alba",
+    "taxon_id": 144455,
+    "attribution": "(c) daverowe, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "grefla1": {
+    "scientific_name": "Chrysocolaptes guttacristatus",
+    "taxon_id": 201081,
+    "attribution": "(c) Chan Chee Keong, all rights reserved, uploaded by Chan Chee Keong",
+    "license_code": null
+  },
+  "grehor1": {
+    "scientific_name": "Buceros bicornis",
+    "taxon_id": 5536,
+    "attribution": "(c) Keon Chiew, all rights reserved, uploaded by Keon Chiew",
+    "license_code": null
+  },
+  "grejun2": {
+    "scientific_name": "Gallus sonneratii",
+    "taxon_id": 880,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "grenig1": {
+    "scientific_name": "Lyncornis macrotis",
+    "taxon_id": 201064,
+    "attribution": "(c) Chien Lee, all rights reserved, uploaded by Chien Lee",
+    "license_code": null
+  },
+  "grewar3": {
+    "scientific_name": "Phylloscopus trochiloides",
+    "taxon_id": 117054,
+    "attribution": "(c) Александр, some rights reserved (CC BY-NC-SA), uploaded by Александр",
+    "license_code": "cc-by-nc-sa"
+  },
+  "grnsan": {
+    "scientific_name": "Tringa ochropus",
+    "taxon_id": 3885,
+    "attribution": "(c) Gabi Rusu, some rights reserved (CC BY-NC), uploaded by Gabi Rusu",
+    "license_code": "cc-by-nc"
+  },
+  "grnwar1": {
+    "scientific_name": "Phylloscopus nitidus",
+    "taxon_id": 144925,
+    "attribution": "(c) Геннадий, some rights reserved (CC BY-NC), uploaded by Геннадий",
+    "license_code": "cc-by-nc"
+  },
+  "grtdro1": {
+    "scientific_name": "Dicrurus paradiseus",
+    "taxon_id": 204502,
+    "attribution": "(c) Dmitry Ivanov, some rights reserved (CC BY-NC), uploaded by Dmitry Ivanov",
+    "license_code": "cc-by-nc"
+  },
+  "gryfra": {
+    "scientific_name": "Ortygornis pondicerianus",
+    "taxon_id": 1289691,
+    "attribution": "(c) kingmaphotos, all rights reserved, uploaded by kingmaphotos",
+    "license_code": null
+  },
+  "grynig2": {
+    "scientific_name": "Caprimulgus indicus",
+    "taxon_id": 19404,
+    "attribution": "(c) Christian Artuso, some rights reserved (CC BY-NC-ND), uploaded by Christian Artuso",
+    "license_code": "cc-by-nc-nd"
+  },
+  "grywag": {
+    "scientific_name": "Motacilla cinerea",
+    "taxon_id": 13688,
+    "attribution": "(c) kellyr115, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "gybpri1": {
+    "scientific_name": "Prinia hodgsonii",
+    "taxon_id": 7724,
+    "attribution": "(c) Sundara Pandiyan, all rights reserved, uploaded by Sundara Pandiyan",
+    "license_code": null
+  },
+  "gyhcaf1": {
+    "scientific_name": "Culicicapa ceylonensis",
+    "taxon_id": 116875,
+    "attribution": "(c) Ingeborg van Leeuwen, all rights reserved",
+    "license_code": null
+  },
+  "heswoo1": {
+    "scientific_name": "Hemicircus canente",
+    "taxon_id": 18481,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "hoopoe": {
+    "scientific_name": "Upupa epops",
+    "taxon_id": 20969,
+    "attribution": "(c) Andrej Chudý, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "houcro1": {
+    "scientific_name": "Corvus splendens",
+    "taxon_id": 8031,
+    "attribution": "(c) HUANG QIN, all rights reserved, uploaded by HUANG QIN",
+    "license_code": null
+  },
+  "houspa": {
+    "scientific_name": "Passer domesticus",
+    "taxon_id": 13858,
+    "attribution": "(c) Ximo Galarza, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "inbrob1": {
+    "scientific_name": "Larvivora brunnea",
+    "taxon_id": 145059,
+    "attribution": "(c) Wikimedia Commons, some rights reserved (CC BY)",
+    "license_code": "cc-by"
+  },
+  "indpit1": {
+    "scientific_name": "Pitta brachyura",
+    "taxon_id": 14388,
+    "attribution": "(c) Daniel George, some rights reserved (CC BY-NC), uploaded by Daniel George",
+    "license_code": "cc-by-nc"
+  },
+  "indrob1": {
+    "scientific_name": "Copsychus fulicatus",
+    "taxon_id": 145031,
+    "attribution": "(c) Craig Evans, all rights reserved, uploaded by Craig Evans",
+    "license_code": null
+  },
+  "indrol2": {
+    "scientific_name": "Coracias benghalensis",
+    "taxon_id": 979665,
+    "attribution": "(c) Håvard Rosenlund, all rights reserved, uploaded by Håvard Rosenlund",
+    "license_code": null
+  },
+  "indtit1": {
+    "scientific_name": "Machlolophus aplonotus",
+    "taxon_id": 513970,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "ingori1": {
+    "scientific_name": "Oriolus kundoo",
+    "taxon_id": 144733,
+    "attribution": "(c) Sriram Reddy, all rights reserved, uploaded by Sriram Reddy",
+    "license_code": null
+  },
+  "inpher1": {
+    "scientific_name": "Ardeola grayii",
+    "taxon_id": 4993,
+    "attribution": "(c) Atanu Modak, all rights reserved, uploaded by Atanu Modak",
+    "license_code": null
+  },
+  "insbab1": {
+    "scientific_name": "Pomatorhinus horsfieldii",
+    "taxon_id": 15270,
+    "attribution": "(c) VINOD UDHWANI, some rights reserved (CC BY-NC), uploaded by VINOD UDHWANI",
+    "license_code": "cc-by-nc"
+  },
+  "insowl1": {
+    "scientific_name": "Otus bakkamoena",
+    "taxon_id": 204559,
+    "attribution": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+    "license_code": "cc-by-nc"
+  },
+  "integr": {
+    "scientific_name": "Ardea intermedia",
+    "taxon_id": 558445,
+    "attribution": "(c) ­이상윤/Sangyoon Lee, some rights reserved (CC BY-NC), uploaded by ­이상윤/Sangyoon Lee",
+    "license_code": "cc-by-nc"
+  },
+  "isbduc1": {
+    "scientific_name": "Anas poecilorhyncha",
+    "taxon_id": 6925,
+    "attribution": "(c) sanjaydate, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "junbab2": {
+    "scientific_name": "Argya striata",
+    "taxon_id": 1289423,
+    "attribution": "(c) Karthik, some rights reserved (CC BY-NC), uploaded by Karthik",
+    "license_code": "cc-by-nc"
+  },
+  "junmyn1": {
+    "scientific_name": "Acridotheres fuscus",
+    "taxon_id": 14869,
+    "attribution": "(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "junowl1": {
+    "scientific_name": "Glaucidium radiatum",
+    "taxon_id": 19871,
+    "attribution": "(c) Hasheed, some rights reserved (CC BY-NC), uploaded by Hasheed",
+    "license_code": "cc-by-nc"
+  },
+  "kerlau2": {
+    "scientific_name": "Montecincla fairbanki",
+    "taxon_id": 602392,
+    "attribution": "(c) Sourav Halder, some rights reserved (CC BY-NC), uploaded by Sourav Halder",
+    "license_code": "cc-by-nc"
+  },
+  "labcro1": {
+    "scientific_name": "Corvus macrorhynchos",
+    "taxon_id": 8026,
+    "attribution": "(c) Joe Bourget, some rights reserved (CC BY-NC), uploaded by Joe Bourget",
+    "license_code": "cc-by-nc"
+  },
+  "lblwar1": {
+    "scientific_name": "Phylloscopus magnirostris",
+    "taxon_id": 117033,
+    "attribution": "(c) markus lilje, some rights reserved (CC BY-NC-ND), uploaded by markus lilje",
+    "license_code": "cc-by-nc-nd"
+  },
+  "lesyel1": {
+    "scientific_name": "Picus chlorolophus",
+    "taxon_id": 18337,
+    "attribution": "(c) rharris70, some rights reserved (CC BY-NC), uploaded by rharris70",
+    "license_code": "cc-by-nc"
+  },
+  "lewduc1": {
+    "scientific_name": "Dendrocygna javanica",
+    "taxon_id": 6891,
+    "attribution": "(c) Saurabh Agrawal, some rights reserved (CC BY-NC), uploaded by Saurabh Agrawal",
+    "license_code": "cc-by-nc"
+  },
+  "litegr": {
+    "scientific_name": "Egretta garzetta",
+    "taxon_id": 4943,
+    "attribution": "(c) Bengt Nyman, some rights reserved (CC BY)",
+    "license_code": "cc-by"
+  },
+  "litgre1": {
+    "scientific_name": "Tachybaptus ruficollis",
+    "taxon_id": 4237,
+    "attribution": "(c) jjulio2000, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "litspi1": {
+    "scientific_name": "Arachnothera longirostra",
+    "taxon_id": 202484,
+    "attribution": "(c) nujo, all rights reserved",
+    "license_code": null
+  },
+  "litswi1": {
+    "scientific_name": "Apus affinis",
+    "taxon_id": 6612,
+    "attribution": "(c) Niall Perrins, some rights reserved (CC BY-NC), uploaded by Niall Perrins",
+    "license_code": "cc-by-nc"
+  },
+  "lobsun2": {
+    "scientific_name": "Cinnyris lotenius",
+    "taxon_id": 145203,
+    "attribution": "(c) Abhishek Nair, some rights reserved (CC BY-NC), uploaded by Abhishek Nair",
+    "license_code": "cc-by-nc"
+  },
+  "maghor2": {
+    "scientific_name": "Ocyceros griseus",
+    "taxon_id": 5538,
+    "attribution": "(c) Jayakrishnan InfoLab, all rights reserved, uploaded by Jayakrishnan InfoLab",
+    "license_code": null
+  },
+  "malpar1": {
+    "scientific_name": "Psittacula columboides",
+    "taxon_id": 18912,
+    "attribution": "(c) Manuel Ruedi, some rights reserved (CC BY-NC), uploaded by Manuel Ruedi",
+    "license_code": "cc-by-nc"
+  },
+  "maltro1": {
+    "scientific_name": "Harpactes fasciatus",
+    "taxon_id": 20800,
+    "attribution": "no rights reserved, uploaded by Sushant More",
+    "license_code": "cc0"
+  },
+  "malwoo1": {
+    "scientific_name": "Tephrodornis sylvicola",
+    "taxon_id": 144718,
+    "attribution": "(c) Ambady Sasi, all rights reserved, uploaded by Ambady Sasi",
+    "license_code": null
+  },
+  "marsan": {
+    "scientific_name": "Tringa stagnatilis",
+    "taxon_id": 3881,
+    "attribution": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+    "license_code": "cc-by-nc"
+  },
+  "mawthr1": {
+    "scientific_name": "Myophonus horsfieldii",
+    "taxon_id": 59848,
+    "attribution": "(c) PJeganathan, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "moipig1": {
+    "scientific_name": "Ducula badia",
+    "taxon_id": 3246,
+    "attribution": "(c) David Bishop, some rights reserved (CC BY-NC), uploaded by David Bishop",
+    "license_code": "cc-by-nc"
+  },
+  "nilfly2": {
+    "scientific_name": "Eumyias albicaudatus",
+    "taxon_id": 72846,
+    "attribution": "(c) antonygrossy, some rights reserved (CC BY-NC), uploaded by antonygrossy",
+    "license_code": "cc-by-nc"
+  },
+  "niwpig1": {
+    "scientific_name": "Columba elphinstonii",
+    "taxon_id": 3042,
+    "attribution": "(c) harshithjv, some rights reserved (CC BY-NC-SA), uploaded by harshithjv",
+    "license_code": "cc-by-nc-sa"
+  },
+  "nutman": {
+    "scientific_name": "Lonchura punctulata",
+    "taxon_id": 13893,
+    "attribution": "(c) Daniel Raposo, some rights reserved (CC BY-NC), uploaded by Daniel Raposo",
+    "license_code": "cc-by-nc"
+  },
+  "orihob2": {
+    "scientific_name": "Pernis ptilorhynchus",
+    "taxon_id": 144458,
+    "attribution": "(c) Håvard Rosenlund, all rights reserved, uploaded by Håvard Rosenlund",
+    "license_code": null
+  },
+  "oripip1": {
+    "scientific_name": "Anthus rufulus",
+    "taxon_id": 13709,
+    "attribution": "(c) Ramu Alluri, all rights reserved, uploaded by Ramu Alluri",
+    "license_code": null
+  },
+  "pabflo1": {
+    "scientific_name": "Dicaeum erythrorhynchos",
+    "taxon_id": 13380,
+    "attribution": "(c) Aniruddha Singhamahapatra, some rights reserved (CC BY-NC), uploaded by Aniruddha Singhamahapatra",
+    "license_code": "cc-by-nc"
+  },
+  "paisto1": {
+    "scientific_name": "Mycteria leucocephala",
+    "taxon_id": 4743,
+    "attribution": "(c) Rujuta Vinod, some rights reserved (CC BY-NC), uploaded by Rujuta Vinod",
+    "license_code": "cc-by-nc"
+  },
+  "piebus1": {
+    "scientific_name": "Saxicola caprata",
+    "taxon_id": 12910,
+    "attribution": "(c) Markus  Lilje, some rights reserved (CC BY-NC-ND), uploaded by Markus  Lilje",
+    "license_code": "cc-by-nc-nd"
+  },
+  "piekin1": {
+    "scientific_name": "Ceryle rudis",
+    "taxon_id": 2662,
+    "attribution": "(c) Heinrich Human, some rights reserved (CC BY-NC), uploaded by Heinrich Human",
+    "license_code": "cc-by-nc"
+  },
+  "placuc3": {
+    "scientific_name": "Cacomantis passerinus",
+    "taxon_id": 96386,
+    "attribution": "(c) A Emmerson, some rights reserved (CC BY-NC), uploaded by A Emmerson",
+    "license_code": "cc-by-nc"
+  },
+  "plaflo1": {
+    "scientific_name": "Dicaeum concolor",
+    "taxon_id": 204501,
+    "attribution": "(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos",
+    "license_code": null
+  },
+  "plapri1": {
+    "scientific_name": "Prinia inornata",
+    "taxon_id": 7710,
+    "attribution": "(c) Sam Hambly, some rights reserved (CC BY-NC), uploaded by Sam Hambly",
+    "license_code": "cc-by-nc"
+  },
+  "plhpar1": {
+    "scientific_name": "Psittacula cyanocephala",
+    "taxon_id": 68499,
+    "attribution": "(c) Hari K  Patibanda, some rights reserved (CC BY)",
+    "license_code": "cc-by"
+  },
+  "pomgrp2": {
+    "scientific_name": "Treron affinis",
+    "taxon_id": 201048,
+    "attribution": "(c) Pkspks, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "purher1": {
+    "scientific_name": "Ardea purpurea",
+    "taxon_id": 4951,
+    "attribution": "(c) Uday Agashe, some rights reserved (CC BY-NC), uploaded by Uday Agashe",
+    "license_code": "cc-by-nc"
+  },
+  "pursun3": {
+    "scientific_name": "Leptocoma zeylonica",
+    "taxon_id": 145146,
+    "attribution": "(c) Uday Tarphe, all rights reserved, uploaded by Uday Tarphe",
+    "license_code": null
+  },
+  "pursun4": {
+    "scientific_name": "Cinnyris asiaticus",
+    "taxon_id": 145193,
+    "attribution": "(c) Andaman Kaosung, all rights reserved, uploaded by Andaman Kaosung",
+    "license_code": null
+  },
+  "purswa3": {
+    "scientific_name": "Porphyrio poliocephalus",
+    "taxon_id": 474332,
+    "attribution": "(c) cdewerowe, some rights reserved (CC BY-NC), uploaded by cdewerowe",
+    "license_code": "cc-by-nc"
+  },
+  "putbab1": {
+    "scientific_name": "Pellorneum ruficeps",
+    "taxon_id": 15093,
+    "attribution": "(c) Chan Chee Keong, all rights reserved, uploaded by Chan Chee Keong",
+    "license_code": null
+  },
+  "redspu1": {
+    "scientific_name": "Galloperdix spadicea",
+    "taxon_id": 1134,
+    "attribution": "(c) Uday Agashe, some rights reserved (CC BY-NC), uploaded by Uday Agashe",
+    "license_code": "cc-by-nc"
+  },
+  "rerswa1": {
+    "scientific_name": "Cecropis daurica",
+    "taxon_id": 144792,
+    "attribution": "(c) matthewkwan, some rights reserved (CC BY-NC-ND), uploaded by matthewkwan",
+    "license_code": "cc-by-nc-nd"
+  },
+  "revbul": {
+    "scientific_name": "Pycnonotus cafer",
+    "taxon_id": 14593,
+    "attribution": "(c) Chien Lee, all rights reserved, uploaded by Chien Lee",
+    "license_code": null
+  },
+  "rewbul": {
+    "scientific_name": "Pycnonotus jocosus",
+    "taxon_id": 14591,
+    "attribution": "(c) Dhruva Punde, some rights reserved (CC BY-NC), uploaded by Dhruva Punde",
+    "license_code": "cc-by-nc"
+  },
+  "rewlap1": {
+    "scientific_name": "Vanellus indicus",
+    "taxon_id": 4871,
+    "attribution": "(c) Matthieu Gauvain, some rights reserved (CC BY-NC), uploaded by Matthieu Gauvain",
+    "license_code": "cc-by-nc"
+  },
+  "rocpig": {
+    "scientific_name": "Columba livia",
+    "taxon_id": 3017,
+    "attribution": "(c) Birds of Gilgit-Baltistan, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "rorpar": {
+    "scientific_name": "Psittacula krameri",
+    "taxon_id": 18911,
+    "attribution": "(c) Mousam Ray, some rights reserved (CC BY-NC), uploaded by Mousam Ray",
+    "license_code": "cc-by-nc"
+  },
+  "rossta2": {
+    "scientific_name": "Pastor roseus",
+    "taxon_id": 145108,
+    "attribution": "(c) Бобаченко Елена, some rights reserved (CC BY-NC), uploaded by Бобаченко Елена",
+    "license_code": "cc-by-nc"
+  },
+  "rufbab3": {
+    "scientific_name": "Argya subrufa",
+    "taxon_id": 1289425,
+    "attribution": "(c) Faisalmagnet, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "ruftre2": {
+    "scientific_name": "Dendrocitta vagabunda",
+    "taxon_id": 8305,
+    "attribution": "(c) Sharma BC, some rights reserved (CC BY-NC), uploaded by Sharma BC",
+    "license_code": "cc-by-nc"
+  },
+  "rufwoo2": {
+    "scientific_name": "Micropternus brachyurus",
+    "taxon_id": 367550,
+    "attribution": "(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  },
+  "rutfly6": {
+    "scientific_name": "Ficedula ruficauda",
+    "taxon_id": 522881,
+    "attribution": "(c) Christian Artuso, some rights reserved (CC BY-NC-ND), uploaded by Christian Artuso",
+    "license_code": "cc-by-nc-nd"
+  },
+  "scamin3": {
+    "scientific_name": "Pericrocotus flammeus",
+    "taxon_id": 717333,
+    "attribution": "(c) Antony Grossy, all rights reserved, uploaded by Antony Grossy",
+    "license_code": null
+  },
+  "smamin1": {
+    "scientific_name": "Pericrocotus cinnamomeus",
+    "taxon_id": 7852,
+    "attribution": "(c) Sam Hambly, some rights reserved (CC BY-NC), uploaded by Sam Hambly",
+    "license_code": "cc-by-nc"
+  },
+  "sohmyn1": {
+    "scientific_name": "Gracula indica",
+    "taxon_id": 145092,
+    "attribution": "(c) PJeganathan, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "spepic1": {
+    "scientific_name": "Picumnus innominatus",
+    "taxon_id": 17802,
+    "attribution": "(c) John Clough, some rights reserved (CC BY-NC), uploaded by John Clough",
+    "license_code": "cc-by-nc"
+  },
+  "spoowl1": {
+    "scientific_name": "Athene brama",
+    "taxon_id": 20012,
+    "attribution": "(c) Ananya Mondal, some rights reserved (CC BY-SA), uploaded by Ananya Mondal",
+    "license_code": "cc-by-sa"
+  },
+  "sqtbul1": {
+    "scientific_name": "Hypsipetes ganeesa",
+    "taxon_id": 144909,
+    "attribution": "(c) Martin Walsh, some rights reserved (CC BY-NC-ND), uploaded by Martin Walsh",
+    "license_code": "cc-by-nc-nd"
+  },
+  "stbkin1": {
+    "scientific_name": "Pelargopsis capensis",
+    "taxon_id": 2366,
+    "attribution": "(c) Razis Nasri, all rights reserved, uploaded by Razis Nasri",
+    "license_code": null
+  },
+  "sttwoo1": {
+    "scientific_name": "Picus xanthopygaeus",
+    "taxon_id": 18300,
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "license_code": "cc-by"
+  },
+  "thbwar1": {
+    "scientific_name": "Arundinax aedon",
+    "taxon_id": 793194,
+    "attribution": "(c) Md. Zaber Ansary, some rights reserved (CC BY-NC), uploaded by Md. Zaber Ansary",
+    "license_code": "cc-by-nc"
+  },
+  "tibfly3": {
+    "scientific_name": "Cyornis tickelliae",
+    "taxon_id": 979677,
+    "attribution": "(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "tilwar1": {
+    "scientific_name": "Phylloscopus affinis",
+    "taxon_id": 117005,
+    "attribution": "(c) Nik Borrow, some rights reserved (CC BY-NC), uploaded by Nik Borrow",
+    "license_code": "cc-by-nc"
+  },
+  "vefnut1": {
+    "scientific_name": "Sitta frontalis",
+    "taxon_id": 14813,
+    "attribution": "(c) Antony Grossy, all rights reserved, uploaded by Antony Grossy",
+    "license_code": null
+  },
+  "vehpar1": {
+    "scientific_name": "Loriculus vernalis",
+    "taxon_id": 18974,
+    "attribution": "(c) prajath, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "wbbfly1": {
+    "scientific_name": "Cyornis pallidipes",
+    "taxon_id": 793242,
+    "attribution": "(c) Ajit Hegde, all rights reserved, uploaded by Ajit Hegde",
+    "license_code": null
+  },
+  "wemhar1": {
+    "scientific_name": "Circus aeruginosus",
+    "taxon_id": 5173,
+    "attribution": "(c) Radovan Václav, some rights reserved (CC BY-NC)",
+    "license_code": "cc-by-nc"
+  },
+  "whbbul2": {
+    "scientific_name": "Pycnonotus luteolus",
+    "taxon_id": 14610,
+    "attribution": "(c) QuestaGame, some rights reserved (CC BY-NC-ND), uploaded by QuestaGame",
+    "license_code": "cc-by-nc-nd"
+  },
+  "whbsho3": {
+    "scientific_name": "Sholicola albiventris",
+    "taxon_id": 558545,
+    "attribution": "(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos",
+    "license_code": null
+  },
+  "whbtre1": {
+    "scientific_name": "Dendrocitta leucogastra",
+    "taxon_id": 8308,
+    "attribution": "(c) Lip Kee Yap, some rights reserved (CC BY-SA)",
+    "license_code": "cc-by-sa"
+  },
+  "whbwag1": {
+    "scientific_name": "Motacilla maderaspatensis",
+    "taxon_id": 558550,
+    "attribution": "(c) Dattatraya Langhi., all rights reserved, uploaded by Dattatraya Langhi.",
+    "license_code": null
+  },
+  "whbwat1": {
+    "scientific_name": "Amaurornis phoenicurus",
+    "taxon_id": 199,
+    "attribution": "(c) Burak Doğansoysal, some rights reserved (CC BY-NC), uploaded by Burak Doğansoysal",
+    "license_code": "cc-by-nc"
+  },
+  "whbwoo2": {
+    "scientific_name": "Dryocopus javensis",
+    "taxon_id": 17839,
+    "attribution": "(c) antonygrossy, some rights reserved (CC BY-NC), uploaded by antonygrossy",
+    "license_code": "cc-by-nc"
+  },
+  "whcbar1": {
+    "scientific_name": "Psilopogon viridis",
+    "taxon_id": 367536,
+    "attribution": "(c) Sandeep, some rights reserved (CC BY)",
+    "license_code": "cc-by"
+  },
+  "whiter2": {
+    "scientific_name": "Chlidonias hybrida",
+    "taxon_id": 62148,
+    "attribution": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools",
+    "license_code": "cc-by-nc"
+  },
+  "whrmun": {
+    "scientific_name": "Lonchura striata",
+    "taxon_id": 13887,
+    "attribution": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
+    "license_code": "cc-by"
+  },
+  "whtkin2": {
+    "scientific_name": "Halcyon smyrnensis",
+    "taxon_id": 204519,
+    "attribution": "(c) Mohammad Tarik Hasan, all rights reserved, uploaded by Mohammad Tarik Hasan",
+    "license_code": null
+  },
+  "woosan": {
+    "scientific_name": "Tringa glareola",
+    "taxon_id": 3888,
+    "attribution": "(c) Saurabh Agrawal, some rights reserved (CC BY-NC), uploaded by Saurabh Agrawal",
+    "license_code": "cc-by-nc"
+  },
+  "wynlau1": {
+    "scientific_name": "Pterorhinus delesserti",
+    "taxon_id": 1289411,
+    "attribution": "(c) Afsar Nayakkan, some rights reserved (CC BY), uploaded by Afsar Nayakkan",
+    "license_code": "cc-by"
+  },
+  "yebbab1": {
+    "scientific_name": "Argya affinis",
+    "taxon_id": 1289422,
+    "attribution": "(c) dhanapal, some rights reserved (CC BY-NC), uploaded by dhanapal",
+    "license_code": "cc-by-nc"
+  },
+  "zitcis1": {
+    "scientific_name": "Cisticola juncidis",
+    "taxon_id": 7697,
+    "attribution": "(c) Ximo Galarza, some rights reserved (CC BY-NC-SA)",
+    "license_code": "cc-by-nc-sa"
+  }
+}

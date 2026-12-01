@@ -1,0 +1,40 @@
+<template>
+  <div class="analysis">
+    <RecognitionTimeline
+      :analysis="analysis"
+      :results="results"
+      :file="file"
+      @select="onSelect"
+    />
+    <SpectrumViewer :analysis="analysis" :window="sel" />
+    <AcousticsPanel :analysis="analysis" />
+    <AdvancedDiagnostics :record-id="recordId" :file="file" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import RecognitionTimeline from '@/components/RecognitionTimeline.vue'
+import SpectrumViewer from '@/components/SpectrumViewer.vue'
+import AcousticsPanel from '@/components/AcousticsPanel.vue'
+import AdvancedDiagnostics from '@/components/AdvancedDiagnostics.vue'
+
+defineProps<{
+  analysis: any
+  results?: any[]
+  file?: File | null
+  recordId?: number
+}>()
+
+const sel = ref<{ start: number; end: number; index: number } | null>(null)
+function onSelect(w: { start: number; end: number; index: number }) {
+  sel.value = w
+}
+</script>
+
+<style scoped>
+.analysis {
+  display: flex;
+  flex-direction: column;
+}
+</style>

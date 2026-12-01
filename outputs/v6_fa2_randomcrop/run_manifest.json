@@ -1,0 +1,51 @@
+{
+  "generated": "2026-11-24 22:40",
+  "python": "3.10.20",
+  "platform": "Windows-10-10.0.26340-SP0",
+  "experiment": "V6-FA2-RandomCrop",
+  "only_variable": "train crop head → random",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "checkpoints": {
+    "42": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s42_20261124_204936\\checkpoints\\best.pt",
+      "sha256": "171038164da3b21e5a6d9667381856422bbf70827d2cd49fdbf027833e66b89b"
+    },
+    "43": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s43_20261124_210631\\checkpoints\\best.pt",
+      "sha256": "6d463bc7285dd4acce2fd13dc7c435a4d9f0b20957a073c5bacde9b055fa63d0"
+    },
+    "44": {
+      "path": "D:\\Projects\\MambaBird\\outputs\\v6_fa2_randomcrop\\runs\\V5_FA2_RANDCROP_m0lnrf_s44_20261124_212456\\checkpoints\\best.pt",
+      "sha256": "a3dda5413abb2b2d7c25edba3b57361cc59140de89f141b80639706fbd3445d4"
+    }
+  },
+  "inputs": {
+    "a_group_probs": "D:\\Projects\\MambaBird\\outputs\\v5_fa2\\eval\\predictions.npz",
+    "a_group_probs_sha256": "25e1ae765588762493f6cfdc36de3e21fddea443580f85b7c45a4ceedffba7de",
+    "clean_manifest": "D:\\Projects\\MambaBird\\outputs\\v6_perch_fusion\\provenance\\clean_split_manifest.csv",
+    "clean_manifest_sha256": "849820d8c99153d29c22c478d94208980c7031d93fd7e91c0b6b9c7e43ffbff8"
+  },
+  "validation": {
+    "n": 2444,
+    "windows": 5,
+    "offsets": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "aggregation": "softmax 概率算术平均",
+    "test_used": false
+  },
+  "operations": {
+    "a_group_retrained": false,
+    "new_modules": false,
+    "data_modified": false,
+    "frontend_backend_modified": false
+  }
+}

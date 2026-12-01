@@ -1,0 +1,8 @@
+{
+  "perch_mlp_cuda_ms": 0.161,
+  "perch_mlp_cpu_ms": 0.243,
+  "perch_mlp_params": 883382,
+  "perch_fusion_cuda_ms": 0.251,
+  "perch_fusion_cpu_ms": 0.422,
+  "perch_fusion_params": 477624
+}

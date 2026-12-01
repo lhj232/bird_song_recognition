@@ -1,0 +1,18 @@
+{
+  "A": {
+    "run": "experiments_v5\\v5_182cls_m0-specaug_s42_20261122_153246",
+    "ckpt": "D:\\Projects\\MambaBird\\experiments_v5\\v5_182cls_m0-specaug_s42_20261122_153246\\checkpoints\\best.pt",
+    "sha256": "b59a6a5468c004ba6add9dfec8bb7a18e5e05dd22687606aa4d4730224dee278",
+    "epoch": 21,
+    "params": 507190,
+    "n_state_dict": 52
+  },
+  "B": {
+    "run": "outputs\\v5_random_crop\\runs\\v5_182cls_m0-specaug-randcrop-ep30_s42_20261123_122417",
+    "ckpt": "D:\\Projects\\MambaBird\\outputs\\v5_random_crop\\runs\\v5_182cls_m0-specaug-randcrop-ep30_s42_20261123_122417\\checkpoints\\best.pt",
+    "sha256": "f497bec9ee5d687d48c23fe7b96504280386f3cb71cd4cc3634201b76a000739",
+    "epoch": 17,
+    "params": 507190,
+    "n_state_dict": 52
+  }
+}
